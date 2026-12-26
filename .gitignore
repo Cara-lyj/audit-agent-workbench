@@ -36,3 +36,17 @@ experiments/archive/results/*.miora
 experiments/results/研究生期末实验报告_*.md
 experiments/results/评分标准逐条对照表.md
 .workbuddy/
+
+# 历史归档、编辑器配置、写作草稿与带时间戳的评测快照（本地保留，不进代码仓库）
+.vscode/
+experiments/archive/
+docs/*
+!docs/uml/
+experiments/results/*-20261225-*.json
+experiments/results/可投稿论文_差距清单.md
+experiments/results/实验现状与后续测试路线.md
+experiments/results/论文_可投稿版_*.md
+experiments/results/论文写作方案_*.md
+experiments/results/课程论文初稿_*.md
+experiments/results/查重自查报告.md
+experiments/results/引用溯源示例问答.md
