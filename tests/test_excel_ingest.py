@@ -22,9 +22,19 @@ from agent.sql_tool import ALLOWED_TABLES, execute_sql, scope_sql  # noqa: E402
 from agent.tools import ToolRegistry  # noqa: E402
 from client.ingest_excel import (excel_date, ingest_excel_dir,  # noqa: E402
                                  read_xlsx, verify_links)
+from client.sample_data import build_dataset, export_xlsx  # noqa: E402
 from db.config import connect_path, db_path  # noqa: E402
 
-DATA_DIR = Path(r"C:/Users/Cara/WorkBuddy/2026-11-27-17-05-15/测试数据")
+# 测试数据由固定种子在临时目录现场生成，不依赖任何本机绝对路径。
+_TMP_DATA = tempfile.TemporaryDirectory(prefix="audit_excel_test_")
+DATA_DIR = Path(_TMP_DATA.name)
+export_xlsx(build_dataset(seed=20260724), DATA_DIR)
+
+
+def tearDownModule() -> None:
+    _TMP_DATA.cleanup()
+
+
 SCHEMA = ROOT / "db" / "schemas" / "client.sql"
 
 ENTITY_A = "第一工程公司"

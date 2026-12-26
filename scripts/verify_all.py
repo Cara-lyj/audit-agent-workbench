@@ -32,9 +32,21 @@ def check_agent_deps() -> int:
     return 0
 
 
+def ensure_dbs() -> int:
+    """从 GitHub 克隆的仓库不含本地 .db；首次校验前自动建库，保证一键跑通。"""
+    if (ROOT / "db" / "audit_internal.db").exists() and (ROOT / "db" / "audit_client.db").exists():
+        return 0
+    print("$ 首次运行：构建双库（build_db.py）")
+    return run([sys.executable, "scripts/build_db.py"])
+
+
 def main() -> int:
     code = check_agent_deps()
     if code != 0:
+        return code
+    code = ensure_dbs()
+    if code != 0:
+        print("[FAIL] 双库构建失败", file=sys.stderr)
         return code
     steps = [
         [sys.executable, "scripts/build_assets.py", "--check-only"],

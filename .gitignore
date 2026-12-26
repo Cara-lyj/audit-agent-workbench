@@ -42,6 +42,7 @@ experiments/results/评分标准逐条对照表.md
 experiments/archive/
 docs/*
 !docs/uml/
+!docs/标注准则.md
 experiments/results/*-20261225-*.json
 experiments/results/可投稿论文_差距清单.md
 experiments/results/实验现状与后续测试路线.md
@@ -53,3 +54,14 @@ experiments/results/引用溯源示例问答.md
 scripts/check_balance.py
 scripts/probe_llm.py
 scripts/recycle_bin.py
+scripts/audit_rubric.py
+scripts/build_papers.py
+scripts/md_to_body_html.py
+scripts/package_delivery.py
+evaluation/plagiarism_selfcheck.py
+tests/test_eval_benchmark_v2.py
+tests/test_hypothesis_eval.py
+tests/test_llm_eval_v2.py
+tests/test_ontology_evolve.py
+tests/test_ontology_gate.py
+tests/test_version_aware_eval.py

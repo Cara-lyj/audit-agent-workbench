@@ -177,7 +177,17 @@ def build_client(check_only: bool = False, with_demo: bool = True) -> None:
 
     if with_demo:
         n = mart_build.load_demo(target)
-        print(f"客户库已生成并灌入演示数据：{target}（{n} 行）")
+        # 预算三表由固定种子生成的三张 Excel 走正式接入流程灌入，
+        # 保证从 GitHub 克隆后无需外部测试数据目录即可开箱复现。
+        import tempfile
+
+        from client.ingest_excel import ingest_excel_dir
+        from client.sample_data import build_dataset, export_xlsx
+
+        with tempfile.TemporaryDirectory(prefix="audit_budget_seed_") as td:
+            export_xlsx(build_dataset(seed=20260724), Path(td))
+            excel_report = ingest_excel_dir(target, td)
+        print(f"客户库已生成并灌入演示数据：{target}（DWD {n} 行 + Excel 预算三表 {excel_report['total']} 行）")
         print("  表：" + "、".join(sorted(expected)) + "（DWD 单层）；演示主体为虚构公司")
         return
 
