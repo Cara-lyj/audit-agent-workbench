@@ -30,3 +30,9 @@ experiments/archive/results/*.miora
 
 # 本地历史快照目录（.workbuddy/backup_* 已改为压缩留档，不再保留展开目录）
 .workbuddy/backup_*/
+
+# 写作交付物与工作区内部记忆：只交 Word/邮件，不进代码仓库
+*.docx
+experiments/results/研究生期末实验报告_*.md
+experiments/results/评分标准逐条对照表.md
+.workbuddy/
