@@ -161,4 +161,19 @@ assert(!html.includes('案件性质') && !html.includes('当事人所在地区')
 assert(!html.includes('pcResult') && !html.includes('公开真实案例'),
   '不应再保留独立的公开案例分区');
 
-console.log('[OK] DOM 冒烟测试通过：卡片 → 生命周期 → 266 条完整原文 → 返回/跳转/关闭 → 统一往期案例库');
+// Agent 问答页（web/static/qa.html）：须同时提供 SQL 流与 LangGraph 状态机两条链路，
+// 且状态机链路的节点定义、两个接口与人在回路确认入口都要在页面里。
+const qaHtml = fs.readFileSync(path.join(root, 'web', 'static', 'qa.html'), 'utf8');
+assert(qaHtml.includes('data-mode="graph"') && qaHtml.includes('data-mode="sql"'),
+  'Agent 页应提供 SQL 流 / LangGraph 状态机两种运行模式');
+assert(qaHtml.includes('/api/graph/draft') && qaHtml.includes('/api/graph/confirm'),
+  'Agent 页应调用 LangGraph 状态机的草稿与确认接口');
+assert(qaHtml.includes('/api/agent/draft') && qaHtml.includes('/api/agent/execute'),
+  'Agent 页应保留原有 SQL 流链路');
+['observe', 'plan_draft', 'preview', 'human_confirm', 'execute', 'finalize'].forEach((node) => {
+  assert(qaHtml.includes("'" + node + "'"), '状态机节点 ' + node + ' 应出现在页面节点定义中');
+});
+assert(qaHtml.includes('确认并执行') && qaHtml.includes('resume'),
+  '状态机链路应提供人在回路的确认入口');
+
+console.log('[OK] DOM 冒烟测试通过：卡片 → 生命周期 → 266 条完整原文 → 返回/跳转/关闭 → 统一往期案例库 → Agent 页双模式（SQL 流 + LangGraph 状态机）');

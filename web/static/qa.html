@@ -139,6 +139,14 @@
   /* 底部输入区（固定在对话视图底部） */
   .composer{border-top:1px solid var(--line);background:#fff;padding:14px 20px 18px}
   .composer-inner{max-width:860px;margin:0 auto}
+  .modes{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .mode{border:1px solid var(--line);background:#f7f9fb;color:var(--sub);border-radius:999px;
+        padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;line-height:1.4}
+  .mode:hover{border-color:#85b7eb;color:var(--brand)}
+  .mode.on{border-color:var(--brand);background:#eaf3fd;color:var(--brand);font-weight:700}
+  .stage .s em{font-style:normal;font-size:10px;opacity:.75}
+  .stage .s.cur{border-color:var(--brand);color:var(--brand);font-weight:700}
+  .stage .s b{font-weight:700}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
   .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px;font-size:11px;
         color:var(--sub);cursor:pointer}
@@ -275,12 +283,16 @@
   </div>
   <div class="composer">
     <div class="composer-inner">
+      <div class="modes" id="modes">
+        <button class="mode on" data-mode="sql">SQL 流：草稿 → 改 → 查</button>
+        <button class="mode" data-mode="graph">LangGraph 状态机：含人在回路确认</button>
+      </div>
       <div class="chips" id="chips"></div>
       <div class="inputrow">
         <textarea id="q" placeholder="例如：现在数据里面有什么问题？当年法规和现在法规有什么区别？或：查一下虚增收入的手法" rows="1"></textarea>
         <button class="send" id="send">发送</button>
       </div>
-      <div class="hint">Enter 发送 · Shift+Enter 换行。发送后系统先生成并自检 SQL 草稿，你确认无误点「按此 SQL 检索」，随后一次给出：我司目前的问题、往期案例、审计署外部检索。</div>
+      <div class="hint" id="hintMode">Enter 发送 · Shift+Enter 换行。发送后系统先生成并自检 SQL 草稿，你确认无误点「按此 SQL 检索」，随后一次给出：我司目前的问题、往期案例、审计署外部检索。</div>
     </div>
   </div>
 </div>
@@ -825,11 +837,114 @@ SELECT id, title, decision_no FROM case_record WHERE risk_level='重大' LIMIT 1
     return h;
   }
 
+  // ---- 运行模式：SQL 流 / LangGraph 状态机（人在回路）----
+  var agentMode='sql';
+  var GRAPH_NODES=[['observe','观察'],['plan_draft','规划'],['preview','预览自检'],
+                   ['human_confirm','人工确认'],['execute','执行'],['finalize','收尾']];
+  function bindModes(){
+    var box=$('modes');if(!box)return;
+    box.querySelectorAll('[data-mode]').forEach(function(b){
+      b.onclick=function(){
+        agentMode=b.dataset.mode;
+        box.querySelectorAll('[data-mode]').forEach(function(x){
+          x.classList.toggle('on',x===b)});
+        $('q').placeholder=agentMode==='graph'
+          ?'状态机模式：例如 查一下虚增收入的手法（observe→plan→preview→确认→执行→收尾）'
+          :'例如：现在数据里面有什么问题？当年法规和现在法规有什么区别？或：查一下虚增收入的手法';
+        $('hintMode').innerHTML=agentMode==='graph'
+          ?'LangGraph 状态机模式：observe → plan_draft → preview → <b>human_confirm（人在回路中断）</b> → execute → finalize。SQL 草稿可改，确认后从中断处继续跑完剩余节点。'
+          :'Enter 发送 · Shift+Enter 换行。发送后系统先生成并自检 SQL 草稿，你确认无误点「按此 SQL 检索」，随后一次给出：我司目前的问题、往期案例、审计署外部检索。';
+      };
+    });
+  }
+  // 状态机节点条：已执行节点打勾并显示耗时，当前中断节点高亮
+  function graphTraceHtml(trace,stopAt){
+    var done={};(trace||[]).forEach(function(t){done[t.node]=t});
+    var h='<div class="stage">';
+    GRAPH_NODES.forEach(function(x,i){
+      var hit=done[x[0]],cls=hit?' done':'';
+      if(stopAt===x[0])cls+=' cur';
+      h+=(i?'<span class="arrow">→</span>':'')+'<span class="s'+cls+'">'+(hit?'✓ ':'')+x[1]+
+         (hit&&hit.ms!=null?' <em>'+esc(hit.ms)+'ms</em>':'')+
+         (stopAt===x[0]?' <b>· 中断，等你确认</b>':'')+'</span>';
+    });
+    return h+'</div>';
+  }
+  function graphDraftCard(d){
+    var u='g'+Math.random().toString(36).slice(2,8);
+    var h='<div class="draftcard"><div><span class="step">LANGGRAPH</span>'+
+      '<b>状态机已运行至 human_confirm 中断</b></div>'+
+      graphTraceHtml(d.trace,'human_confirm')+
+      '<div class="draft-note">'+esc(d.note||'')+'</div>'+
+      '<div class="sqlbox"><textarea id="'+u+'">'+esc(d.sql||'')+'</textarea>'+
+      '<div class="sqlbar"><span class="btn" style="pointer-events:none">LangGraph · '+
+      esc(d.account||'internal')+'</span>'+
+      '<button class="btn pri sm" id="'+u+'go">✓ 确认并执行</button>'+
+      '<span style="font-size:11px;color:var(--sub)">确认后 resume 中断，继续 execute → finalize</span>'+
+      '</div></div>';
+    if(d.preview_error){
+      h+='<div class="limit" style="margin-top:8px">预览自检未通过：'+esc(d.preview_error)+'</div>';
+    }else if((d.preview||[]).length){
+      h+='<div class="sqlcheck ok">✓ 预览自检通过 · 预览 '+d.count+' 行（只读白名单）</div>'+
+         '<div class="preview-wrap"><div class="preview-bar">预览：共 '+d.count+
+         ' 行，先显示前 '+d.preview.length+' 行</div>'+
+         resultTable(d.preview_columns,d.preview)+'</div>';
+    }else{
+      h+='<div class="sqlcheck ok">✓ 预览自检通过 · 0 行结果，可放宽 WHERE 条件后重试。</div>';
+    }
+    return {html:h,uid:u};
+  }
+  // 状态机模式 STEP 1：跑到 human_confirm 中断，把草稿与预览交给人
+  function askGraph(q){
+    var box=addMsg('ai','<div class="loading">状态机运行中：observe → plan_draft → preview …</div>');
+    $('send').disabled=true;
+    currentTrace=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+    fetch('/api/graph/draft?q='+encodeURIComponent(q)+'&trace='+encodeURIComponent(currentTrace))
+      .then(function(r){return r.json()}).then(function(d){
+        if(d.error){box.innerHTML='<div class="limit">'+esc(d.error)+'</div>';return}
+        d.trace_id=d.trace_id||currentTrace;currentTrace=d.trace_id;
+        currentDraft=d.sql||'';
+        var card=graphDraftCard(d);
+        box.innerHTML=card.html;
+        var go=$(card.uid+'go');
+        if(go)go.onclick=function(){confirmGraph(box,d,card.uid,q)};
+        $('chat').scrollTop=$('chat').scrollHeight;
+      }).catch(function(e){
+        box.innerHTML='<div class="limit">请求失败：'+esc(e.message||e)+'。请确认服务在运行，且从 http 地址进入。</div>';
+      }).finally(function(){$('send').disabled=false});
+  }
+  // 状态机模式 STEP 2：确认 SQL → resume 中断 → execute → finalize
+  function confirmGraph(box,d,uid,q){
+    var sql=$(uid).value;
+    box.innerHTML='<div class="loading">已确认，正在从中断处恢复 → execute → finalize …</div>';
+    fetch('/api/graph/confirm',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({thread_id:d.thread_id,sql:sql})})
+      .then(function(r){return r.json()}).then(function(d2){
+        if(d2.error){box.innerHTML='<div class="limit">执行失败：'+esc(d2.error)+'</div>';return}
+        lastAnswer=d2;
+        var h='<div class="meta"><span class="tag">LangGraph</span>'+
+          '<span class="tag">状态 '+esc(d2.status||'')+'</span>'+
+          ((d2.matched_cases||[]).length?'<span>匹配案例：'+esc(d2.matched_cases.join('、'))+'</span>':'')+
+          ((d2.matched_laws||[]).length?'<span>匹配法规：'+esc(d2.matched_laws.join('、'))+'</span>':'')+
+          '<span class="tag '+((d2.evidence||[]).length?'g':'a')+'">证据 '+
+          ((d2.evidence||[]).length)+' 条</span></div>';
+        h+=graphTraceHtml(d2.trace,null);
+        h+=renderAnswer(d2);
+        h+='<div class="limit" style="margin-top:8px">上方节点条为本次真实执行轨迹（节点 + 耗时），来自 LangGraph checkpointer 的 trace 字段，可与报告 §6.5 的节点定义逐项对照。</div>';
+        box.innerHTML=h;
+        var e=$('expWord');if(e)e.onclick=function(){exportWord()};
+        $('chat').scrollTop=$('chat').scrollHeight;
+      }).catch(function(e){
+        box.innerHTML='<div class="limit">请求失败：'+esc(e.message||e)+'</div>';
+      });
+  }
+
   // STEP 1：提问 → 系统生成 SQL 草稿并自检（唯一入口，不再按关键词分流）
   function ask(){
     var q=$('q').value.trim();if(!q)return;
     $('q').value='';
     addMsg('user',q);
+    if(agentMode==='graph'){askGraph(q);return}
     var box=addMsg('ai','<div class="loading">正在生成 SQL 草稿并自检…</div>');
     $('send').disabled=true;
     currentTrace=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));
@@ -947,6 +1062,7 @@ SELECT id, title, decision_no FROM case_record WHERE risk_level='重大' LIMIT 1
   }
 
   $('send').onclick=ask;
+  bindModes();
   $('q').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
 
   // 支持 /agent?q=问题 直接提问；/agent?view=dict|sql 直达页签（分享链接即可复现）
