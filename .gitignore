@@ -50,3 +50,6 @@ experiments/results/论文写作方案_*.md
 experiments/results/课程论文初稿_*.md
 experiments/results/查重自查报告.md
 experiments/results/引用溯源示例问答.md
+scripts/check_balance.py
+scripts/probe_llm.py
+scripts/recycle_bin.py
