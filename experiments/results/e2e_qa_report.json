@@ -1,0 +1,5949 @@
+{
+  "n_cases": 33,
+  "n_questions": 151,
+  "overall": {
+    "n": 151,
+    "ok": 142,
+    "rate": 0.9404,
+    "top1_rate": 0.9139,
+    "mean_rank": 1.21,
+    "by_item": {
+      "检索命中目标案例": {
+        "n": 151,
+        "ok": 151,
+        "rate": 1.0
+      },
+      "目标案例排首位": {
+        "n": 151,
+        "ok": 138,
+        "rate": 0.9139
+      },
+      "给出当年有效版本": {
+        "n": 56,
+        "ok": 55,
+        "rate": 0.9821
+      },
+      "条号命中当年版条号": {
+        "n": 56,
+        "ok": 54,
+        "rate": 0.9643
+      },
+      "未误用现行版条号": {
+        "n": 56,
+        "ok": 56,
+        "rate": 1.0
+      },
+      "定性关键词齐备": {
+        "n": 62,
+        "ok": 62,
+        "rate": 1.0
+      },
+      "决定书文号正确": {
+        "n": 33,
+        "ok": 26,
+        "rate": 0.7879
+      }
+    }
+  },
+  "version_sensitive": {
+    "n": 56,
+    "ok": 54,
+    "rate": 0.9643,
+    "top1_rate": 0.9464,
+    "mean_rank": 1.16,
+    "by_item": {
+      "检索命中目标案例": {
+        "n": 56,
+        "ok": 56,
+        "rate": 1.0
+      },
+      "目标案例排首位": {
+        "n": 56,
+        "ok": 53,
+        "rate": 0.9464
+      },
+      "给出当年有效版本": {
+        "n": 56,
+        "ok": 55,
+        "rate": 0.9821
+      },
+      "条号命中当年版条号": {
+        "n": 56,
+        "ok": 54,
+        "rate": 0.9643
+      },
+      "未误用现行版条号": {
+        "n": 56,
+        "ok": 56,
+        "rate": 1.0
+      }
+    }
+  },
+  "factual": {
+    "n": 95,
+    "ok": 88,
+    "rate": 0.9263,
+    "top1_rate": 0.8947,
+    "mean_rank": 1.24,
+    "by_item": {
+      "检索命中目标案例": {
+        "n": 95,
+        "ok": 95,
+        "rate": 1.0
+      },
+      "目标案例排首位": {
+        "n": 95,
+        "ok": 85,
+        "rate": 0.8947
+      },
+      "定性关键词齐备": {
+        "n": 62,
+        "ok": 62,
+        "rate": 1.0
+      },
+      "决定书文号正确": {
+        "n": 33,
+        "ok": 26,
+        "rate": 0.7879
+      }
+    }
+  },
+  "rows": [
+    {
+      "qid": "V-RCA01-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA01",
+      "violation_id": "RCA01-V01",
+      "question": "康美药业：虚增收入、虚增货币资金与关联方资金占用案中，披露的定期报告存在虚假记载和重大遗漏这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条",
+            "第六十五条",
+            "第六十六条"
+          ],
+          "want": [
+            "第六十三条",
+            "第六十五条",
+            "第六十六条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 1,
+      "hits": [
+        "RCA01"
+      ]
+    },
+    {
+      "qid": "L-RCA01-V01",
+      "type": "factual",
+      "case_id": "RCA01",
+      "violation_id": "RCA01-V01",
+      "question": "康美药业：虚增收入、虚增货币资金与关联方资金占用案中，披露的定期报告存在虚假记载和重大遗漏这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 1,
+      "hits": [
+        "RCA01"
+      ]
+    },
+    {
+      "qid": "V-RCA01-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA01",
+      "violation_id": "RCA01-V02",
+      "question": "康美药业：虚增收入、虚增货币资金与关联方资金占用案中，董事、监事、高级管理人员签字保证报告真实准确完整这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十八条"
+          ],
+          "want": [
+            "第六十八条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 1,
+      "hits": [
+        "RCA01"
+      ]
+    },
+    {
+      "qid": "L-RCA01-V02",
+      "type": "factual",
+      "case_id": "RCA01",
+      "violation_id": "RCA01-V02",
+      "question": "康美药业：虚增收入、虚增货币资金与关联方资金占用案中，董事、监事、高级管理人员签字保证报告真实准确完整这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 1,
+      "hits": [
+        "RCA01"
+      ]
+    },
+    {
+      "qid": "D-RCA01",
+      "type": "factual",
+      "case_id": "RCA01",
+      "violation_id": "",
+      "question": "康美药业：虚增收入、虚增货币资金与关联方资金占用的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2020〕24号",
+          "want": "〔2020〕24号"
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 1,
+      "hits": [
+        "RCA01"
+      ]
+    },
+    {
+      "qid": "V-RCA01-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA01",
+      "violation_id": "RCA01-V01",
+      "question": "康美药业：虚增收入、虚增货币资金与关联方资金占用案中，披露的定期报告存在虚假记载和重大遗漏这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条",
+            "第六十五条",
+            "第六十六条"
+          ],
+          "want": [
+            "第六十三条",
+            "第六十五条",
+            "第六十六条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 1,
+      "hits": [
+        "RCA01"
+      ]
+    },
+    {
+      "qid": "L-RCA01-V01",
+      "type": "factual",
+      "case_id": "RCA01",
+      "violation_id": "RCA01-V01",
+      "question": "康美药业：虚增收入、虚增货币资金与关联方资金占用案中，披露的定期报告存在虚假记载和重大遗漏这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 1,
+      "hits": [
+        "RCA01"
+      ]
+    },
+    {
+      "qid": "V-RCA01-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA01",
+      "violation_id": "RCA01-V02",
+      "question": "康美药业：虚增收入、虚增货币资金与关联方资金占用案中，董事、监事、高级管理人员签字保证报告真实准确完整这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十八条"
+          ],
+          "want": [
+            "第六十八条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 1,
+      "hits": [
+        "RCA01"
+      ]
+    },
+    {
+      "qid": "L-RCA01-V02",
+      "type": "factual",
+      "case_id": "RCA01",
+      "violation_id": "RCA01-V02",
+      "question": "康美药业：虚增收入、虚增货币资金与关联方资金占用案中，董事、监事、高级管理人员签字保证报告真实准确完整这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 1,
+      "hits": [
+        "RCA01"
+      ]
+    },
+    {
+      "qid": "D-RCA01",
+      "type": "factual",
+      "case_id": "RCA01",
+      "violation_id": "",
+      "question": "康美药业：虚增收入、虚增货币资金与关联方资金占用的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2020〕24号",
+          "want": "〔2020〕24号"
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 1,
+      "hits": [
+        "RCA01"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V01",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1998年度会计资料虚假这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@1993-12-29",
+          "want": "L02@1993-12-29"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十条",
+            "第四条"
+          ],
+          "want": [
+            "第十条",
+            "第四条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V01",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V01",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1998年度会计资料虚假这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V02",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1999年后会计资料虚假这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@2000-07-01",
+          "want": "L02@2000-07-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V02",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V02",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1999年后会计资料虚假这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V03",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V03",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，作出虚假陈述这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@1999-07-01",
+          "want": "L09@1999-07-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第一百七十七条"
+          ],
+          "want": [
+            "第一百七十七条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V03",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V03",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，作出虚假陈述这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V04",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V04",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，虚假陈述这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L10@1993-04-22",
+          "want": "L10@1993-04-22"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第七十四条"
+          ],
+          "want": [
+            "第七十四条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V04",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V04",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，虚假陈述这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "D-RCA02",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "证监罚字[2002]10号",
+          "want": "证监罚字[2002]10号"
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V01",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1998年度会计资料虚假这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@1993-12-29",
+          "want": "L02@1993-12-29"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十条",
+            "第四条"
+          ],
+          "want": [
+            "第十条",
+            "第四条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V01",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V01",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1998年度会计资料虚假这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V02",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1999年后会计资料虚假这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@2000-07-01",
+          "want": "L02@2000-07-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V02",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V02",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1999年后会计资料虚假这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V03",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V03",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，作出虚假陈述这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@1999-07-01",
+          "want": "L09@1999-07-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第一百七十七条"
+          ],
+          "want": [
+            "第一百七十七条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V03",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V03",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，作出虚假陈述这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V04",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V04",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，虚假陈述这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L10@1993-04-22",
+          "want": "L10@1993-04-22"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第七十四条"
+          ],
+          "want": [
+            "第七十四条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V04",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V04",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，虚假陈述这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "D-RCA02",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "证监罚字[2002]10号",
+          "want": "证监罚字[2002]10号"
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V01",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1998年度会计资料虚假这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@1993-12-29",
+          "want": "L02@1993-12-29"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十条",
+            "第四条"
+          ],
+          "want": [
+            "第十条",
+            "第四条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V01",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V01",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1998年度会计资料虚假这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V02",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1999年后会计资料虚假这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@2000-07-01",
+          "want": "L02@2000-07-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V02",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V02",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，1999年后会计资料虚假这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V03",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V03",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，作出虚假陈述这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@1999-07-01",
+          "want": "L09@1999-07-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第一百七十七条"
+          ],
+          "want": [
+            "第一百七十七条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V03",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V03",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，作出虚假陈述这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA02-V04",
+      "type": "version_sensitive",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V04",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，虚假陈述这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L10@1993-04-22",
+          "want": "L10@1993-04-22"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第七十四条"
+          ],
+          "want": [
+            "第七十四条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "L-RCA02-V04",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "RCA02-V04",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润案中，虚假陈述这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "D-RCA02",
+      "type": "factual",
+      "case_id": "RCA02",
+      "violation_id": "",
+      "question": "银广夏：1998—2001年虚构销售收入7.71亿元利润的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "证监罚字[2002]10号",
+          "want": "证监罚字[2002]10号"
+        }
+      ],
+      "top_hit": "RCA02",
+      "target_rank": 1,
+      "hits": [
+        "RCA02"
+      ]
+    },
+    {
+      "qid": "V-RCA03-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA03",
+      "violation_id": "RCA03-V01",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万案中，证券服务机构制作出具文件未勤勉尽责、核查验证不足这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第一百七十三条"
+          ],
+          "want": [
+            "第一百七十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "L-RCA03-V01",
+      "type": "factual",
+      "case_id": "RCA03",
+      "violation_id": "RCA03-V01",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万案中，证券服务机构制作出具文件未勤勉尽责、核查验证不足这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "V-RCA03-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA03",
+      "violation_id": "RCA03-V02",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万案中，证券服务机构未勤勉尽责出具文件存在虚假记载这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第二百二十三条"
+          ],
+          "want": [
+            "第二百二十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "L-RCA03-V02",
+      "type": "factual",
+      "case_id": "RCA03",
+      "violation_id": "RCA03-V02",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万案中，证券服务机构未勤勉尽责出具文件存在虚假记载这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "L-RCA03-V03",
+      "type": "factual",
+      "case_id": "RCA03",
+      "violation_id": "RCA03-V03",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万案中，未按照审计准则执行审计程序这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "D-RCA03",
+      "type": "factual",
+      "case_id": "RCA03",
+      "violation_id": "",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2021〕11号",
+          "want": "〔2021〕11号"
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "V-RCA03-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA03",
+      "violation_id": "RCA03-V01",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万案中，证券服务机构制作出具文件未勤勉尽责、核查验证不足这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第一百七十三条"
+          ],
+          "want": [
+            "第一百七十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "L-RCA03-V01",
+      "type": "factual",
+      "case_id": "RCA03",
+      "violation_id": "RCA03-V01",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万案中，证券服务机构制作出具文件未勤勉尽责、核查验证不足这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "V-RCA03-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA03",
+      "violation_id": "RCA03-V02",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万案中，证券服务机构未勤勉尽责出具文件存在虚假记载这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第二百二十三条"
+          ],
+          "want": [
+            "第二百二十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "L-RCA03-V02",
+      "type": "factual",
+      "case_id": "RCA03",
+      "violation_id": "RCA03-V02",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万案中，证券服务机构未勤勉尽责出具文件存在虚假记载这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "L-RCA03-V03",
+      "type": "factual",
+      "case_id": "RCA03",
+      "violation_id": "RCA03-V03",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万案中，未按照审计准则执行审计程序这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "D-RCA03",
+      "type": "factual",
+      "case_id": "RCA03",
+      "violation_id": "",
+      "question": "正中珠江：康美药业审计未勤勉尽责，没收收入1425万罚4275万的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2021〕11号",
+          "want": "〔2021〕11号"
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 1,
+      "hits": [
+        "RCA03"
+      ]
+    },
+    {
+      "qid": "V-RCA04-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA04",
+      "violation_id": "RCA04-V01",
+      "question": "中兴财光华：斯太尔虚构技术许可收入，审计机构未勤勉尽责案中，未获取充分适当审计证据，出具虚假记载的审计报告这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第一百七十三条"
+          ],
+          "want": [
+            "第一百七十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA04",
+      "target_rank": 1,
+      "hits": [
+        "RCA04"
+      ]
+    },
+    {
+      "qid": "L-RCA04-V01",
+      "type": "factual",
+      "case_id": "RCA04",
+      "violation_id": "RCA04-V01",
+      "question": "中兴财光华：斯太尔虚构技术许可收入，审计机构未勤勉尽责案中，未获取充分适当审计证据，出具虚假记载的审计报告这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA04",
+      "target_rank": 1,
+      "hits": [
+        "RCA04"
+      ]
+    },
+    {
+      "qid": "L-RCA04-V02",
+      "type": "factual",
+      "case_id": "RCA04",
+      "violation_id": "RCA04-V02",
+      "question": "中兴财光华：斯太尔虚构技术许可收入，审计机构未勤勉尽责案中，未保持职业怀疑、未审慎评价审计证据这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA04",
+      "target_rank": 1,
+      "hits": [
+        "RCA04"
+      ]
+    },
+    {
+      "qid": "D-RCA04",
+      "type": "factual",
+      "case_id": "RCA04",
+      "violation_id": "",
+      "question": "中兴财光华：斯太尔虚构技术许可收入，审计机构未勤勉尽责的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2021〕52号",
+          "want": "〔2021〕52号"
+        }
+      ],
+      "top_hit": "RCA04",
+      "target_rank": 1,
+      "hits": [
+        "RCA04"
+      ]
+    },
+    {
+      "qid": "V-RCA05-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA05",
+      "violation_id": "RCA05-V01",
+      "question": "康得新：四年虚增利润约115亿元，货币资金真实性存疑案中，定期报告虚假记载、未披露重大担保这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第一百九十三条",
+            "第六十三条",
+            "第六十六条"
+          ],
+          "want": [
+            "第一百九十三条",
+            "第六十三条",
+            "第六十六条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA05",
+      "target_rank": 1,
+      "hits": [
+        "RCA05"
+      ]
+    },
+    {
+      "qid": "L-RCA05-V01",
+      "type": "factual",
+      "case_id": "RCA05",
+      "violation_id": "RCA05-V01",
+      "question": "康得新：四年虚增利润约115亿元，货币资金真实性存疑案中，定期报告虚假记载、未披露重大担保这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA05",
+      "target_rank": 1,
+      "hits": [
+        "RCA05"
+      ]
+    },
+    {
+      "qid": "D-RCA05",
+      "type": "factual",
+      "case_id": "RCA05",
+      "violation_id": "",
+      "question": "康得新：四年虚增利润约115亿元，货币资金真实性存疑的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2020〕71号",
+          "want": "〔2020〕71号"
+        }
+      ],
+      "top_hit": "RCA05",
+      "target_rank": 1,
+      "hits": [
+        "RCA05"
+      ]
+    },
+    {
+      "qid": "L-RCA06-V01",
+      "type": "factual",
+      "case_id": "RCA06",
+      "violation_id": "RCA06-V01",
+      "question": "瑞幸咖啡：虚构商品券虚增收入21.19亿元，多部门分别处罚案中，虚构业务导致会计资料不真实这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA06",
+      "target_rank": 1,
+      "hits": [
+        "RCA06"
+      ]
+    },
+    {
+      "qid": "V-RCA06-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA06",
+      "violation_id": "RCA06-V02",
+      "question": "瑞幸咖啡：虚构商品券虚增收入21.19亿元，多部门分别处罚案中，境内关联方信息披露违法这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条"
+          ],
+          "want": [
+            "第六十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA06",
+      "target_rank": 1,
+      "hits": [
+        "RCA06"
+      ]
+    },
+    {
+      "qid": "L-RCA06-V02",
+      "type": "factual",
+      "case_id": "RCA06",
+      "violation_id": "RCA06-V02",
+      "question": "瑞幸咖啡：虚构商品券虚增收入21.19亿元，多部门分别处罚案中，境内关联方信息披露违法这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA06",
+      "target_rank": 1,
+      "hits": [
+        "RCA06"
+      ]
+    },
+    {
+      "qid": "D-RCA06",
+      "type": "factual",
+      "case_id": "RCA06",
+      "violation_id": "",
+      "question": "瑞幸咖啡：虚构商品券虚增收入21.19亿元，多部门分别处罚的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "财政部会计信息质量检查通报（2020-07-31）；市场监管总局2020-09-22；证监会〔2020〕99号、100号",
+          "want": "财政部会计信息质量检查通报（2020-07-31）；市场监管总局2020-09-22；证监会〔2020〕99号、100号"
+        }
+      ],
+      "top_hit": "RCA06",
+      "target_rank": 1,
+      "hits": [
+        "RCA06"
+      ]
+    },
+    {
+      "qid": "L-RCA06-V01",
+      "type": "factual",
+      "case_id": "RCA06",
+      "violation_id": "RCA06-V01",
+      "question": "瑞幸咖啡：虚构商品券虚增收入21.19亿元，多部门分别处罚案中，虚构业务导致会计资料不真实这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA06",
+      "target_rank": 1,
+      "hits": [
+        "RCA06"
+      ]
+    },
+    {
+      "qid": "V-RCA06-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA06",
+      "violation_id": "RCA06-V02",
+      "question": "瑞幸咖啡：虚构商品券虚增收入21.19亿元，多部门分别处罚案中，境内关联方信息披露违法这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条"
+          ],
+          "want": [
+            "第六十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA06",
+      "target_rank": 1,
+      "hits": [
+        "RCA06"
+      ]
+    },
+    {
+      "qid": "L-RCA06-V02",
+      "type": "factual",
+      "case_id": "RCA06",
+      "violation_id": "RCA06-V02",
+      "question": "瑞幸咖啡：虚构商品券虚增收入21.19亿元，多部门分别处罚案中，境内关联方信息披露违法这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA06",
+      "target_rank": 1,
+      "hits": [
+        "RCA06"
+      ]
+    },
+    {
+      "qid": "D-RCA06",
+      "type": "factual",
+      "case_id": "RCA06",
+      "violation_id": "",
+      "question": "瑞幸咖啡：虚构商品券虚增收入21.19亿元，多部门分别处罚的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "财政部会计信息质量检查通报（2020-07-31）；市场监管总局2020-09-22；证监会〔2020〕99号、100号",
+          "want": "财政部会计信息质量检查通报（2020-07-31）；市场监管总局2020-09-22；证监会〔2020〕99号、100号"
+        }
+      ],
+      "top_hit": "RCA06",
+      "target_rank": 1,
+      "hits": [
+        "RCA06"
+      ]
+    },
+    {
+      "qid": "V-RCA07-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA07",
+      "violation_id": "RCA07-V01",
+      "question": "乐视网：十年财务造假与欺诈发行，贾跃亭被罚2.41亿元案中，IPO文件及定期报告虚假记载、未披露关联交易与担保这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2006-01-01",
+          "want": "L09@2006-01-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条",
+            "第六十六条"
+          ],
+          "want": [
+            "第六十三条",
+            "第六十六条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA07",
+      "target_rank": 1,
+      "hits": [
+        "RCA07"
+      ]
+    },
+    {
+      "qid": "L-RCA07-V01",
+      "type": "factual",
+      "case_id": "RCA07",
+      "violation_id": "RCA07-V01",
+      "question": "乐视网：十年财务造假与欺诈发行，贾跃亭被罚2.41亿元案中，IPO文件及定期报告虚假记载、未披露关联交易与担保这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA07",
+      "target_rank": 1,
+      "hits": [
+        "RCA07"
+      ]
+    },
+    {
+      "qid": "D-RCA07",
+      "type": "factual",
+      "case_id": "RCA07",
+      "violation_id": "",
+      "question": "乐视网：十年财务造假与欺诈发行，贾跃亭被罚2.41亿元的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2021〕16号",
+          "want": "〔2021〕16号"
+        }
+      ],
+      "top_hit": "RCA07",
+      "target_rank": 1,
+      "hits": [
+        "RCA07"
+      ]
+    },
+    {
+      "qid": "V-RCA08-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA08",
+      "violation_id": "RCA08-V01",
+      "question": "獐子岛：存货监盘数据失实，两年度利润一虚增一虚减案中，定期报告与公告虚假记载这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条"
+          ],
+          "want": [
+            "第六十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA08",
+      "target_rank": 1,
+      "hits": [
+        "RCA08"
+      ]
+    },
+    {
+      "qid": "L-RCA08-V01",
+      "type": "factual",
+      "case_id": "RCA08",
+      "violation_id": "RCA08-V01",
+      "question": "獐子岛：存货监盘数据失实，两年度利润一虚增一虚减案中，定期报告与公告虚假记载这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA08",
+      "target_rank": 1,
+      "hits": [
+        "RCA08"
+      ]
+    },
+    {
+      "qid": "D-RCA08",
+      "type": "factual",
+      "case_id": "RCA08",
+      "violation_id": "",
+      "question": "獐子岛：存货监盘数据失实，两年度利润一虚增一虚减的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2020〕29号",
+          "want": "〔2020〕29号"
+        }
+      ],
+      "top_hit": "RCA08",
+      "target_rank": 1,
+      "hits": [
+        "RCA08"
+      ]
+    },
+    {
+      "qid": "V-RCA09-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA09",
+      "violation_id": "RCA09-V01",
+      "question": "尔康制药：子公司间循环交易虚增收入，2016年虚增净利2.32亿元案中，定期报告虚增收入与净利润这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条"
+          ],
+          "want": [
+            "第六十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA09",
+      "target_rank": 1,
+      "hits": [
+        "RCA09"
+      ]
+    },
+    {
+      "qid": "L-RCA09-V01",
+      "type": "factual",
+      "case_id": "RCA09",
+      "violation_id": "RCA09-V01",
+      "question": "尔康制药：子公司间循环交易虚增收入，2016年虚增净利2.32亿元案中，定期报告虚增收入与净利润这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA09",
+      "target_rank": 1,
+      "hits": [
+        "RCA09"
+      ]
+    },
+    {
+      "qid": "D-RCA09",
+      "type": "factual",
+      "case_id": "RCA09",
+      "violation_id": "",
+      "question": "尔康制药：子公司间循环交易虚增收入，2016年虚增净利2.32亿元的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2018〕2号",
+          "want": "〔2018〕2号"
+        }
+      ],
+      "top_hit": "RCA09",
+      "target_rank": 1,
+      "hits": [
+        "RCA09"
+      ]
+    },
+    {
+      "qid": "V-RCA10-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA10",
+      "violation_id": "RCA10-V01",
+      "question": "雅百特：虚构巴基斯坦海外工程，跨境造假虚增利润近2.6亿元案中，定期报告虚假记载这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条"
+          ],
+          "want": [
+            "第六十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA10",
+      "target_rank": 1,
+      "hits": [
+        "RCA10"
+      ]
+    },
+    {
+      "qid": "L-RCA10-V01",
+      "type": "factual",
+      "case_id": "RCA10",
+      "violation_id": "RCA10-V01",
+      "question": "雅百特：虚构巴基斯坦海外工程，跨境造假虚增利润近2.6亿元案中，定期报告虚假记载这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA10",
+      "target_rank": 1,
+      "hits": [
+        "RCA10"
+      ]
+    },
+    {
+      "qid": "D-RCA10",
+      "type": "factual",
+      "case_id": "RCA10",
+      "violation_id": "",
+      "question": "雅百特：虚构巴基斯坦海外工程，跨境造假虚增利润近2.6亿元的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2017〕102号",
+          "want": "〔2017〕102号"
+        }
+      ],
+      "top_hit": "RCA10",
+      "target_rank": 1,
+      "hits": [
+        "RCA10"
+      ]
+    },
+    {
+      "qid": "V-RCA11-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA11",
+      "violation_id": "RCA11-V01",
+      "question": "大智慧：提前确认收入并少计年终奖，2013年虚增利润1.21亿元案中，定期报告虚增利润这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2006-01-01",
+          "want": "L09@2006-01-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条"
+          ],
+          "want": [
+            "第六十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA11",
+      "target_rank": 1,
+      "hits": [
+        "RCA11"
+      ]
+    },
+    {
+      "qid": "L-RCA11-V01",
+      "type": "factual",
+      "case_id": "RCA11",
+      "violation_id": "RCA11-V01",
+      "question": "大智慧：提前确认收入并少计年终奖，2013年虚增利润1.21亿元案中，定期报告虚增利润这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA11",
+      "target_rank": 1,
+      "hits": [
+        "RCA11"
+      ]
+    },
+    {
+      "qid": "D-RCA11",
+      "type": "factual",
+      "case_id": "RCA11",
+      "violation_id": "",
+      "question": "大智慧：提前确认收入并少计年终奖，2013年虚增利润1.21亿元的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2016〕88号",
+          "want": "〔2016〕88号"
+        }
+      ],
+      "top_hit": "RCA11",
+      "target_rank": 1,
+      "hits": [
+        "RCA11"
+      ]
+    },
+    {
+      "qid": "V-RCA12-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA12",
+      "violation_id": "RCA12-V01",
+      "question": "万家文化：空壳公司高杠杆收购，信息披露严重误导市场案中，控制权转让信息披露误导性陈述与重大遗漏这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条",
+            "第六十六条"
+          ],
+          "want": [
+            "第六十三条",
+            "第六十六条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA12",
+      "target_rank": 1,
+      "hits": [
+        "RCA12"
+      ]
+    },
+    {
+      "qid": "L-RCA12-V01",
+      "type": "factual",
+      "case_id": "RCA12",
+      "violation_id": "RCA12-V01",
+      "question": "万家文化：空壳公司高杠杆收购，信息披露严重误导市场案中，控制权转让信息披露误导性陈述与重大遗漏这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA12",
+      "target_rank": 1,
+      "hits": [
+        "RCA12"
+      ]
+    },
+    {
+      "qid": "D-RCA12",
+      "type": "factual",
+      "case_id": "RCA12",
+      "violation_id": "",
+      "question": "万家文化：空壳公司高杠杆收购，信息披露严重误导市场的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2018〕32号",
+          "want": "〔2018〕32号"
+        }
+      ],
+      "top_hit": "RCA12",
+      "target_rank": 1,
+      "hits": [
+        "RCA12"
+      ]
+    },
+    {
+      "qid": "L-RCA13-V01",
+      "type": "factual",
+      "case_id": "RCA13",
+      "violation_id": "RCA13-V01",
+      "question": "绿大地：IPO及年报虚增资产收入，刑事与行政处罚衔接案中，发行文件与年报虚假记载这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA13",
+      "target_rank": 1,
+      "hits": [
+        "RCA13"
+      ]
+    },
+    {
+      "qid": "D-RCA13",
+      "type": "factual",
+      "case_id": "RCA13",
+      "violation_id": "",
+      "question": "绿大地：IPO及年报虚增资产收入，刑事与行政处罚衔接的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2013〕23号",
+          "want": "〔2013〕23号"
+        }
+      ],
+      "top_hit": "RCA13",
+      "target_rank": 1,
+      "hits": [
+        "RCA13"
+      ]
+    },
+    {
+      "qid": "V-RCA14-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA14",
+      "violation_id": "RCA14-V01",
+      "question": "万福生科：IPO造假虚增收入，保荐机构被罚没7665万元案中，发行文件与定期报告虚假记载、未披露停产事项这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2006-01-01",
+          "want": "L09@2006-01-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条",
+            "第六十六条"
+          ],
+          "want": [
+            "第六十三条",
+            "第六十六条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA14",
+      "target_rank": 1,
+      "hits": [
+        "RCA14"
+      ]
+    },
+    {
+      "qid": "L-RCA14-V01",
+      "type": "factual",
+      "case_id": "RCA14",
+      "violation_id": "RCA14-V01",
+      "question": "万福生科：IPO造假虚增收入，保荐机构被罚没7665万元案中，发行文件与定期报告虚假记载、未披露停产事项这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA14",
+      "target_rank": 1,
+      "hits": [
+        "RCA14"
+      ]
+    },
+    {
+      "qid": "D-RCA14",
+      "type": "factual",
+      "case_id": "RCA14",
+      "violation_id": "",
+      "question": "万福生科：IPO造假虚增收入，保荐机构被罚没7665万元的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2013〕47号",
+          "want": "〔2013〕47号"
+        }
+      ],
+      "top_hit": "RCA14",
+      "target_rank": 1,
+      "hits": [
+        "RCA14"
+      ]
+    },
+    {
+      "qid": "V-RCA15-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA15",
+      "violation_id": "RCA15-V01",
+      "question": "新中基：借空壳公司连续六年虚构购销，虚增利润约2.2亿元案中，定期报告虚假记载、隐瞒关联方交易这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2006-01-01",
+          "want": "L09@2006-01-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条",
+            "第六十六条"
+          ],
+          "want": [
+            "第六十三条",
+            "第六十六条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA15",
+      "target_rank": 1,
+      "hits": [
+        "RCA15"
+      ]
+    },
+    {
+      "qid": "L-RCA15-V01",
+      "type": "factual",
+      "case_id": "RCA15",
+      "violation_id": "RCA15-V01",
+      "question": "新中基：借空壳公司连续六年虚构购销，虚增利润约2.2亿元案中，定期报告虚假记载、隐瞒关联方交易这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA15",
+      "target_rank": 1,
+      "hits": [
+        "RCA15"
+      ]
+    },
+    {
+      "qid": "D-RCA15",
+      "type": "factual",
+      "case_id": "RCA15",
+      "violation_id": "",
+      "question": "新中基：借空壳公司连续六年虚构购销，虚增利润约2.2亿元的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2014〕68号",
+          "want": "〔2014〕68号"
+        }
+      ],
+      "top_hit": "RCA15",
+      "target_rank": 1,
+      "hits": [
+        "RCA15"
+      ]
+    },
+    {
+      "qid": "V-RCA16-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA16",
+      "violation_id": "RCA16-V01",
+      "question": "风华高科：应收账款假转让，2016年半年报虚增利润6192万元案中，定期报告虚假记载、少计提减值这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 4",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 4"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条",
+            "第六十五条",
+            "第六十六条"
+          ],
+          "want": [
+            "第六十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 4,
+      "hits": [
+        "RCA01",
+        "RCA03",
+        "RCA07",
+        "RCA16"
+      ]
+    },
+    {
+      "qid": "L-RCA16-V01",
+      "type": "factual",
+      "case_id": "RCA16",
+      "violation_id": "RCA16-V01",
+      "question": "风华高科：应收账款假转让，2016年半年报虚增利润6192万元案中，定期报告虚假记载、少计提减值这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 4",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 4"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 4,
+      "hits": [
+        "RCA01",
+        "RCA03",
+        "RCA07",
+        "RCA16"
+      ]
+    },
+    {
+      "qid": "D-RCA16",
+      "type": "factual",
+      "case_id": "RCA16",
+      "violation_id": "",
+      "question": "风华高科：应收账款假转让，2016年半年报虚增利润6192万元的行政处罚决定书文号是什么？",
+      "ok": false,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 4",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 4"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": false,
+          "got": "〔2020〕24号",
+          "want": "〔2019〕13号"
+        }
+      ],
+      "top_hit": "RCA01",
+      "target_rank": 4,
+      "hits": [
+        "RCA01",
+        "RCA03",
+        "RCA07",
+        "RCA16"
+      ]
+    },
+    {
+      "qid": "V-RCA17-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA17",
+      "violation_id": "RCA17-V01",
+      "question": "紫晶存储：科创板首批欺诈发行，虚增收入约2.2亿元案中，招股书虚假记载构成欺诈发行这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第一百八十九条"
+          ],
+          "want": [
+            "第一百八十九条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA17",
+      "target_rank": 1,
+      "hits": [
+        "RCA17"
+      ]
+    },
+    {
+      "qid": "L-RCA17-V01",
+      "type": "factual",
+      "case_id": "RCA17",
+      "violation_id": "RCA17-V01",
+      "question": "紫晶存储：科创板首批欺诈发行，虚增收入约2.2亿元案中，招股书虚假记载构成欺诈发行这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA17",
+      "target_rank": 1,
+      "hits": [
+        "RCA17"
+      ]
+    },
+    {
+      "qid": "V-RCA17-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA17",
+      "violation_id": "RCA17-V02",
+      "question": "紫晶存储：科创板首批欺诈发行，虚增收入约2.2亿元案中，上市后信息披露违法这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2020-03-01",
+          "want": "L09@2020-03-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第一百九十七条",
+            "第七十八条"
+          ],
+          "want": [
+            "第一百九十七条",
+            "第七十八条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA17",
+      "target_rank": 1,
+      "hits": [
+        "RCA17"
+      ]
+    },
+    {
+      "qid": "L-RCA17-V02",
+      "type": "factual",
+      "case_id": "RCA17",
+      "violation_id": "RCA17-V02",
+      "question": "紫晶存储：科创板首批欺诈发行，虚增收入约2.2亿元案中，上市后信息披露违法这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA17",
+      "target_rank": 1,
+      "hits": [
+        "RCA17"
+      ]
+    },
+    {
+      "qid": "D-RCA17",
+      "type": "factual",
+      "case_id": "RCA17",
+      "violation_id": "",
+      "question": "紫晶存储：科创板首批欺诈发行，虚增收入约2.2亿元的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2023〕30号",
+          "want": "〔2023〕30号"
+        }
+      ],
+      "top_hit": "RCA17",
+      "target_rank": 1,
+      "hits": [
+        "RCA17"
+      ]
+    },
+    {
+      "qid": "V-RCA19-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA19",
+      "violation_id": "RCA19-V01",
+      "question": "金通灵：伪造EPC进度确认表，六年年报虚增虚减利润案中，2017—2019年定期报告虚假记载这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条"
+          ],
+          "want": [
+            "第六十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA19",
+      "target_rank": 1,
+      "hits": [
+        "RCA19"
+      ]
+    },
+    {
+      "qid": "L-RCA19-V01",
+      "type": "factual",
+      "case_id": "RCA19",
+      "violation_id": "RCA19-V01",
+      "question": "金通灵：伪造EPC进度确认表，六年年报虚增虚减利润案中，2017—2019年定期报告虚假记载这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA19",
+      "target_rank": 1,
+      "hits": [
+        "RCA19"
+      ]
+    },
+    {
+      "qid": "V-RCA19-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA19",
+      "violation_id": "RCA19-V02",
+      "question": "金通灵：伪造EPC进度确认表，六年年报虚增虚减利润案中，2020—2022年定期报告虚假记载这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2020-03-01",
+          "want": "L09@2020-03-01"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第一百九十七条",
+            "第七十八条"
+          ],
+          "want": [
+            "第一百九十七条",
+            "第七十八条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA19",
+      "target_rank": 1,
+      "hits": [
+        "RCA19"
+      ]
+    },
+    {
+      "qid": "L-RCA19-V02",
+      "type": "factual",
+      "case_id": "RCA19",
+      "violation_id": "RCA19-V02",
+      "question": "金通灵：伪造EPC进度确认表，六年年报虚增虚减利润案中，2020—2022年定期报告虚假记载这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA19",
+      "target_rank": 1,
+      "hits": [
+        "RCA19"
+      ]
+    },
+    {
+      "qid": "D-RCA19",
+      "type": "factual",
+      "case_id": "RCA19",
+      "violation_id": "",
+      "question": "金通灵：伪造EPC进度确认表，六年年报虚增虚减利润的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2023〕13号",
+          "want": "〔2023〕13号"
+        }
+      ],
+      "top_hit": "RCA19",
+      "target_rank": 1,
+      "hits": [
+        "RCA19"
+      ]
+    },
+    {
+      "qid": "V-RCA20-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA20",
+      "violation_id": "RCA20-V01",
+      "question": "航天通信：子公司智慧海派虚构业务，三年虚假收入69亿元案中，年报虚假记载（子公司虚构业务）这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L09@2014-08-31",
+          "want": "L09@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第六十三条"
+          ],
+          "want": [
+            "第六十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA20",
+      "target_rank": 1,
+      "hits": [
+        "RCA20"
+      ]
+    },
+    {
+      "qid": "L-RCA20-V01",
+      "type": "factual",
+      "case_id": "RCA20",
+      "violation_id": "RCA20-V01",
+      "question": "航天通信：子公司智慧海派虚构业务，三年虚假收入69亿元案中，年报虚假记载（子公司虚构业务）这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA20",
+      "target_rank": 1,
+      "hits": [
+        "RCA20"
+      ]
+    },
+    {
+      "qid": "D-RCA20",
+      "type": "factual",
+      "case_id": "RCA20",
+      "violation_id": "",
+      "question": "航天通信：子公司智慧海派虚构业务，三年虚假收入69亿元的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "〔2023〕9号",
+          "want": "〔2023〕9号"
+        }
+      ],
+      "top_hit": "RCA20",
+      "target_rank": 1,
+      "hits": [
+        "RCA20"
+      ]
+    },
+    {
+      "qid": "V-RCA24-V01",
+      "type": "version_sensitive",
+      "case_id": "RCA24",
+      "violation_id": "RCA24-V01",
+      "question": "深圳中炘国际：函证交被审计单位代寄代收、私刻28家公章虚假回函案中，函证过程失控、未获取充分适当审计证据这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": false,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 4",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 4"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L03@2014-08-31",
+          "want": "L03@2014-08-31"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": false,
+          "got": [],
+          "want": [
+            "第三十一条",
+            "第二十一条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 4,
+      "hits": [
+        "RCA03",
+        "RCA04",
+        "RCA05",
+        "RCA24"
+      ]
+    },
+    {
+      "qid": "L-RCA24-V01",
+      "type": "factual",
+      "case_id": "RCA24",
+      "violation_id": "RCA24-V01",
+      "question": "深圳中炘国际：函证交被审计单位代寄代收、私刻28家公章虚假回函案中，函证过程失控、未获取充分适当审计证据这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 4",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 4"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 4,
+      "hits": [
+        "RCA03",
+        "RCA04",
+        "RCA05",
+        "RCA24"
+      ]
+    },
+    {
+      "qid": "V-RCA24-V02",
+      "type": "version_sensitive",
+      "case_id": "RCA24",
+      "violation_id": "RCA24-V02",
+      "question": "深圳中炘国际：函证交被审计单位代寄代收、私刻28家公章虚假回函案中，被审计单位虚列研发费用、会计资料不真实这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": false,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 4",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 4"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": false,
+          "got": "L09@2014-08-31",
+          "want": "L02@2017-11-04"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": false,
+          "got": [
+            "第一百七十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 4,
+      "hits": [
+        "RCA03",
+        "RCA04",
+        "RCA05",
+        "RCA24"
+      ]
+    },
+    {
+      "qid": "L-RCA24-V02",
+      "type": "factual",
+      "case_id": "RCA24",
+      "violation_id": "RCA24-V02",
+      "question": "深圳中炘国际：函证交被审计单位代寄代收、私刻28家公章虚假回函案中，被审计单位虚列研发费用、会计资料不真实这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 4",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 4"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 4,
+      "hits": [
+        "RCA03",
+        "RCA04",
+        "RCA05",
+        "RCA24"
+      ]
+    },
+    {
+      "qid": "D-RCA24",
+      "type": "factual",
+      "case_id": "RCA24",
+      "violation_id": "",
+      "question": "深圳中炘国际：函证交被审计单位代寄代收、私刻28家公章虚假回函的行政处罚决定书文号是什么？",
+      "ok": false,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 4",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 4"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": false,
+          "got": "〔2021〕11号",
+          "want": "财政部财会监督检查公告（第四十七号）典型案例（二）"
+        }
+      ],
+      "top_hit": "RCA03",
+      "target_rank": 4,
+      "hits": [
+        "RCA03",
+        "RCA04",
+        "RCA05",
+        "RCA24"
+      ]
+    },
+    {
+      "qid": "V-PRC-A-2022-OV-V01",
+      "type": "version_sensitive",
+      "case_id": "PRC-A-2022-OV",
+      "violation_id": "PRC-A-2022-OV-V01",
+      "question": "第一工程公司2022年度超预算使用问题专项审计案中，2022年度第一工程公司以超预算使用方式列支费用 21,006.64 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@2017-11-04",
+          "want": "L02@2017-11-04"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第三十七条"
+          ],
+          "want": [
+            "第三十七条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-A-2022-OV",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2022-OV"
+      ]
+    },
+    {
+      "qid": "L-PRC-A-2022-OV-V01",
+      "type": "factual",
+      "case_id": "PRC-A-2022-OV",
+      "violation_id": "PRC-A-2022-OV-V01",
+      "question": "第一工程公司2022年度超预算使用问题专项审计案中，2022年度第一工程公司以超预算使用方式列支费用 21,006.64 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-A-2022-OV",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2022-OV"
+      ]
+    },
+    {
+      "qid": "V-PRC-A-2022-OV-V02",
+      "type": "version_sensitive",
+      "case_id": "PRC-A-2022-OV",
+      "violation_id": "PRC-A-2022-OV-V02",
+      "question": "第一工程公司2022年度超预算使用问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 21,006.64 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L04@2018-12-29",
+          "want": "L04@2018-12-29"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-A-2022-OV",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2022-OV"
+      ]
+    },
+    {
+      "qid": "L-PRC-A-2022-OV-V02",
+      "type": "factual",
+      "case_id": "PRC-A-2022-OV",
+      "violation_id": "PRC-A-2022-OV-V02",
+      "question": "第一工程公司2022年度超预算使用问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 21,006.64 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-A-2022-OV",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2022-OV"
+      ]
+    },
+    {
+      "qid": "D-PRC-A-2022-OV",
+      "type": "factual",
+      "case_id": "PRC-A-2022-OV",
+      "violation_id": "",
+      "question": "第一工程公司2022年度超预算使用问题专项审计的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "内审字〔2022〕第 AOV 号",
+          "want": "内审字〔2022〕第 AOV 号"
+        }
+      ],
+      "top_hit": "PRC-A-2022-OV",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2022-OV",
+        "PRC-A-2022-NB"
+      ]
+    },
+    {
+      "qid": "V-PRC-A-2022-NB-V01",
+      "type": "version_sensitive",
+      "case_id": "PRC-A-2022-NB",
+      "violation_id": "PRC-A-2022-NB-V01",
+      "question": "第一工程公司2022年度无预算支出问题专项审计案中，2022年度第一工程公司以无预算支出方式列支费用 15,733.30 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@2017-11-04",
+          "want": "L02@2017-11-04"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第三十七条"
+          ],
+          "want": [
+            "第三十七条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-A-2022-NB",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2022-NB"
+      ]
+    },
+    {
+      "qid": "L-PRC-A-2022-NB-V01",
+      "type": "factual",
+      "case_id": "PRC-A-2022-NB",
+      "violation_id": "PRC-A-2022-NB-V01",
+      "question": "第一工程公司2022年度无预算支出问题专项审计案中，2022年度第一工程公司以无预算支出方式列支费用 15,733.30 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-A-2022-NB",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2022-NB"
+      ]
+    },
+    {
+      "qid": "V-PRC-A-2022-NB-V02",
+      "type": "version_sensitive",
+      "case_id": "PRC-A-2022-NB",
+      "violation_id": "PRC-A-2022-NB-V02",
+      "question": "第一工程公司2022年度无预算支出问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 15,733.30 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L04@2018-12-29",
+          "want": "L04@2018-12-29"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-A-2022-NB",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2022-NB"
+      ]
+    },
+    {
+      "qid": "L-PRC-A-2022-NB-V02",
+      "type": "factual",
+      "case_id": "PRC-A-2022-NB",
+      "violation_id": "PRC-A-2022-NB-V02",
+      "question": "第一工程公司2022年度无预算支出问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 15,733.30 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-A-2022-NB",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2022-NB"
+      ]
+    },
+    {
+      "qid": "D-PRC-A-2022-NB",
+      "type": "factual",
+      "case_id": "PRC-A-2022-NB",
+      "violation_id": "",
+      "question": "第一工程公司2022年度无预算支出问题专项审计的行政处罚决定书文号是什么？",
+      "ok": false,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 2",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 2"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": false,
+          "got": "内审字〔2022〕第 AOV 号",
+          "want": "内审字〔2022〕第 ANB 号"
+        }
+      ],
+      "top_hit": "PRC-A-2022-OV",
+      "target_rank": 2,
+      "hits": [
+        "PRC-A-2022-OV",
+        "PRC-A-2022-NB"
+      ]
+    },
+    {
+      "qid": "V-PRC-A-2023-CA-V01",
+      "type": "version_sensitive",
+      "case_id": "PRC-A-2023-CA",
+      "violation_id": "PRC-A-2023-CA-V01",
+      "question": "第一工程公司2023年度跨科目列支问题专项审计案中，2023年度第一工程公司以跨科目列支方式列支费用 32,275.25 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@2017-11-04",
+          "want": "L02@2017-11-04"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第三十七条"
+          ],
+          "want": [
+            "第三十七条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-A-2023-CA",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2023-CA"
+      ]
+    },
+    {
+      "qid": "L-PRC-A-2023-CA-V01",
+      "type": "factual",
+      "case_id": "PRC-A-2023-CA",
+      "violation_id": "PRC-A-2023-CA-V01",
+      "question": "第一工程公司2023年度跨科目列支问题专项审计案中，2023年度第一工程公司以跨科目列支方式列支费用 32,275.25 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-A-2023-CA",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2023-CA"
+      ]
+    },
+    {
+      "qid": "V-PRC-A-2023-CA-V02",
+      "type": "version_sensitive",
+      "case_id": "PRC-A-2023-CA",
+      "violation_id": "PRC-A-2023-CA-V02",
+      "question": "第一工程公司2023年度跨科目列支问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 32,275.25 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L04@2018-12-29",
+          "want": "L04@2018-12-29"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-A-2023-CA",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2023-CA"
+      ]
+    },
+    {
+      "qid": "L-PRC-A-2023-CA-V02",
+      "type": "factual",
+      "case_id": "PRC-A-2023-CA",
+      "violation_id": "PRC-A-2023-CA-V02",
+      "question": "第一工程公司2023年度跨科目列支问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 32,275.25 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-A-2023-CA",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2023-CA"
+      ]
+    },
+    {
+      "qid": "D-PRC-A-2023-CA",
+      "type": "factual",
+      "case_id": "PRC-A-2023-CA",
+      "violation_id": "",
+      "question": "第一工程公司2023年度跨科目列支问题专项审计的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "内审字〔2023〕第 ACA 号",
+          "want": "内审字〔2023〕第 ACA 号"
+        }
+      ],
+      "top_hit": "PRC-A-2023-CA",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2023-CA",
+        "PRC-A-2023-DP"
+      ]
+    },
+    {
+      "qid": "V-PRC-A-2023-DP-V01",
+      "type": "version_sensitive",
+      "case_id": "PRC-A-2023-DP",
+      "violation_id": "PRC-A-2023-DP-V01",
+      "question": "第一工程公司2023年度重复报销问题专项审计案中，2023年度第一工程公司以重复报销方式列支费用 9,941.56 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@2017-11-04",
+          "want": "L02@2017-11-04"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第三十七条"
+          ],
+          "want": [
+            "第三十七条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-A-2023-DP",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2023-DP"
+      ]
+    },
+    {
+      "qid": "L-PRC-A-2023-DP-V01",
+      "type": "factual",
+      "case_id": "PRC-A-2023-DP",
+      "violation_id": "PRC-A-2023-DP-V01",
+      "question": "第一工程公司2023年度重复报销问题专项审计案中，2023年度第一工程公司以重复报销方式列支费用 9,941.56 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-A-2023-DP",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2023-DP"
+      ]
+    },
+    {
+      "qid": "V-PRC-A-2023-DP-V02",
+      "type": "version_sensitive",
+      "case_id": "PRC-A-2023-DP",
+      "violation_id": "PRC-A-2023-DP-V02",
+      "question": "第一工程公司2023年度重复报销问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 9,941.56 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L04@2018-12-29",
+          "want": "L04@2018-12-29"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-A-2023-DP",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2023-DP"
+      ]
+    },
+    {
+      "qid": "L-PRC-A-2023-DP-V02",
+      "type": "factual",
+      "case_id": "PRC-A-2023-DP",
+      "violation_id": "PRC-A-2023-DP-V02",
+      "question": "第一工程公司2023年度重复报销问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 9,941.56 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-A-2023-DP",
+      "target_rank": 1,
+      "hits": [
+        "PRC-A-2023-DP"
+      ]
+    },
+    {
+      "qid": "D-PRC-A-2023-DP",
+      "type": "factual",
+      "case_id": "PRC-A-2023-DP",
+      "violation_id": "",
+      "question": "第一工程公司2023年度重复报销问题专项审计的行政处罚决定书文号是什么？",
+      "ok": false,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 2",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 2"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": false,
+          "got": "内审字〔2023〕第 ACA 号",
+          "want": "内审字〔2023〕第 ADP 号"
+        }
+      ],
+      "top_hit": "PRC-A-2023-CA",
+      "target_rank": 2,
+      "hits": [
+        "PRC-A-2023-CA",
+        "PRC-A-2023-DP"
+      ]
+    },
+    {
+      "qid": "V-PRC-B-2022-CA-V01",
+      "type": "version_sensitive",
+      "case_id": "PRC-B-2022-CA",
+      "violation_id": "PRC-B-2022-CA-V01",
+      "question": "第二工程公司2022年度跨科目列支问题专项审计案中，2022年度第二工程公司以跨科目列支方式列支费用 17,882.47 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@2017-11-04",
+          "want": "L02@2017-11-04"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第三十七条"
+          ],
+          "want": [
+            "第三十七条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-B-2022-CA",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2022-CA"
+      ]
+    },
+    {
+      "qid": "L-PRC-B-2022-CA-V01",
+      "type": "factual",
+      "case_id": "PRC-B-2022-CA",
+      "violation_id": "PRC-B-2022-CA-V01",
+      "question": "第二工程公司2022年度跨科目列支问题专项审计案中，2022年度第二工程公司以跨科目列支方式列支费用 17,882.47 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-B-2022-CA",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2022-CA"
+      ]
+    },
+    {
+      "qid": "V-PRC-B-2022-CA-V02",
+      "type": "version_sensitive",
+      "case_id": "PRC-B-2022-CA",
+      "violation_id": "PRC-B-2022-CA-V02",
+      "question": "第二工程公司2022年度跨科目列支问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 17,882.47 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L04@2018-12-29",
+          "want": "L04@2018-12-29"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-B-2022-CA",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2022-CA"
+      ]
+    },
+    {
+      "qid": "L-PRC-B-2022-CA-V02",
+      "type": "factual",
+      "case_id": "PRC-B-2022-CA",
+      "violation_id": "PRC-B-2022-CA-V02",
+      "question": "第二工程公司2022年度跨科目列支问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 17,882.47 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-B-2022-CA",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2022-CA"
+      ]
+    },
+    {
+      "qid": "D-PRC-B-2022-CA",
+      "type": "factual",
+      "case_id": "PRC-B-2022-CA",
+      "violation_id": "",
+      "question": "第二工程公司2022年度跨科目列支问题专项审计的行政处罚决定书文号是什么？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": true,
+          "got": "内审字〔2022〕第 BCA 号",
+          "want": "内审字〔2022〕第 BCA 号"
+        }
+      ],
+      "top_hit": "PRC-B-2022-CA",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2022-CA",
+        "PRC-B-2022-DP",
+        "PRC-B-2023-OV",
+        "PRC-B-2023-NB",
+        "PRC-B-2024-CA"
+      ]
+    },
+    {
+      "qid": "V-PRC-B-2022-DP-V01",
+      "type": "version_sensitive",
+      "case_id": "PRC-B-2022-DP",
+      "violation_id": "PRC-B-2022-DP-V01",
+      "question": "第二工程公司2022年度重复报销问题专项审计案中，2022年度第二工程公司以重复报销方式列支费用 19,736.03 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@2017-11-04",
+          "want": "L02@2017-11-04"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第三十七条"
+          ],
+          "want": [
+            "第三十七条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-B-2022-DP",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2022-DP"
+      ]
+    },
+    {
+      "qid": "L-PRC-B-2022-DP-V01",
+      "type": "factual",
+      "case_id": "PRC-B-2022-DP",
+      "violation_id": "PRC-B-2022-DP-V01",
+      "question": "第二工程公司2022年度重复报销问题专项审计案中，2022年度第二工程公司以重复报销方式列支费用 19,736.03 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-B-2022-DP",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2022-DP"
+      ]
+    },
+    {
+      "qid": "V-PRC-B-2022-DP-V02",
+      "type": "version_sensitive",
+      "case_id": "PRC-B-2022-DP",
+      "violation_id": "PRC-B-2022-DP-V02",
+      "question": "第二工程公司2022年度重复报销问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 19,736.03 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L04@2018-12-29",
+          "want": "L04@2018-12-29"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-B-2022-DP",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2022-DP"
+      ]
+    },
+    {
+      "qid": "L-PRC-B-2022-DP-V02",
+      "type": "factual",
+      "case_id": "PRC-B-2022-DP",
+      "violation_id": "PRC-B-2022-DP-V02",
+      "question": "第二工程公司2022年度重复报销问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 19,736.03 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-B-2022-DP",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2022-DP"
+      ]
+    },
+    {
+      "qid": "D-PRC-B-2022-DP",
+      "type": "factual",
+      "case_id": "PRC-B-2022-DP",
+      "violation_id": "",
+      "question": "第二工程公司2022年度重复报销问题专项审计的行政处罚决定书文号是什么？",
+      "ok": false,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 2",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 2"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": false,
+          "got": "内审字〔2022〕第 BCA 号",
+          "want": "内审字〔2022〕第 BDP 号"
+        }
+      ],
+      "top_hit": "PRC-B-2022-CA",
+      "target_rank": 2,
+      "hits": [
+        "PRC-B-2022-CA",
+        "PRC-B-2022-DP",
+        "PRC-B-2023-OV",
+        "PRC-B-2023-NB",
+        "PRC-B-2024-CA"
+      ]
+    },
+    {
+      "qid": "V-PRC-B-2023-OV-V01",
+      "type": "version_sensitive",
+      "case_id": "PRC-B-2023-OV",
+      "violation_id": "PRC-B-2023-OV-V01",
+      "question": "第二工程公司2023年度超预算使用问题专项审计案中，2023年度第二工程公司以超预算使用方式列支费用 20,559.77 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@2017-11-04",
+          "want": "L02@2017-11-04"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第三十七条"
+          ],
+          "want": [
+            "第三十七条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-B-2023-OV",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2023-OV"
+      ]
+    },
+    {
+      "qid": "L-PRC-B-2023-OV-V01",
+      "type": "factual",
+      "case_id": "PRC-B-2023-OV",
+      "violation_id": "PRC-B-2023-OV-V01",
+      "question": "第二工程公司2023年度超预算使用问题专项审计案中，2023年度第二工程公司以超预算使用方式列支费用 20,559.77 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-B-2023-OV",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2023-OV"
+      ]
+    },
+    {
+      "qid": "V-PRC-B-2023-OV-V02",
+      "type": "version_sensitive",
+      "case_id": "PRC-B-2023-OV",
+      "violation_id": "PRC-B-2023-OV-V02",
+      "question": "第二工程公司2023年度超预算使用问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 20,559.77 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L04@2018-12-29",
+          "want": "L04@2018-12-29"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-B-2023-OV",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2023-OV"
+      ]
+    },
+    {
+      "qid": "L-PRC-B-2023-OV-V02",
+      "type": "factual",
+      "case_id": "PRC-B-2023-OV",
+      "violation_id": "PRC-B-2023-OV-V02",
+      "question": "第二工程公司2023年度超预算使用问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 20,559.77 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-B-2023-OV",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2023-OV"
+      ]
+    },
+    {
+      "qid": "D-PRC-B-2023-OV",
+      "type": "factual",
+      "case_id": "PRC-B-2023-OV",
+      "violation_id": "",
+      "question": "第二工程公司2023年度超预算使用问题专项审计的行政处罚决定书文号是什么？",
+      "ok": false,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 3",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 3"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": false,
+          "got": "内审字〔2022〕第 BCA 号",
+          "want": "内审字〔2023〕第 BOV 号"
+        }
+      ],
+      "top_hit": "PRC-B-2022-CA",
+      "target_rank": 3,
+      "hits": [
+        "PRC-B-2022-CA",
+        "PRC-B-2022-DP",
+        "PRC-B-2023-OV",
+        "PRC-B-2023-NB",
+        "PRC-B-2024-CA"
+      ]
+    },
+    {
+      "qid": "V-PRC-B-2023-NB-V01",
+      "type": "version_sensitive",
+      "case_id": "PRC-B-2023-NB",
+      "violation_id": "PRC-B-2023-NB-V01",
+      "question": "第二工程公司2023年度无预算支出问题专项审计案中，2023年度第二工程公司以无预算支出方式列支费用 15,139.58 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L02@2017-11-04",
+          "want": "L02@2017-11-04"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第三十七条"
+          ],
+          "want": [
+            "第三十七条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-B-2023-NB",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2023-NB"
+      ]
+    },
+    {
+      "qid": "L-PRC-B-2023-NB-V01",
+      "type": "factual",
+      "case_id": "PRC-B-2023-NB",
+      "violation_id": "PRC-B-2023-NB-V01",
+      "question": "第二工程公司2023年度无预算支出问题专项审计案中，2023年度第二工程公司以无预算支出方式列支费用 15,139.58 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-B-2023-NB",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2023-NB"
+      ]
+    },
+    {
+      "qid": "V-PRC-B-2023-NB-V02",
+      "type": "version_sensitive",
+      "case_id": "PRC-B-2023-NB",
+      "violation_id": "PRC-B-2023-NB-V02",
+      "question": "第二工程公司2023年度无预算支出问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 15,139.58 元这一行为，按当年应当适用的法规版本和条款来定性？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "给出当年有效版本",
+          "ok": true,
+          "got": "L04@2018-12-29",
+          "want": "L04@2018-12-29"
+        },
+        {
+          "item": "条号命中当年版条号",
+          "ok": true,
+          "got": [
+            "第十三条"
+          ],
+          "want": [
+            "第十三条"
+          ]
+        },
+        {
+          "item": "未误用现行版条号",
+          "ok": true,
+          "got": []
+        }
+      ],
+      "top_hit": "PRC-B-2023-NB",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2023-NB"
+      ]
+    },
+    {
+      "qid": "L-PRC-B-2023-NB-V02",
+      "type": "factual",
+      "case_id": "PRC-B-2023-NB",
+      "violation_id": "PRC-B-2023-NB-V02",
+      "question": "第二工程公司2023年度无预算支出问题专项审计案中，列支超出核定预算额度或在无预算条目的科目上直接列支 15,139.58 元这一行为被认定为什么性质？",
+      "ok": true,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 1",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": true,
+          "advisory": true,
+          "got": "排名 1"
+        },
+        {
+          "item": "定性关键词齐备",
+          "ok": true,
+          "missing": []
+        }
+      ],
+      "top_hit": "PRC-B-2023-NB",
+      "target_rank": 1,
+      "hits": [
+        "PRC-B-2023-NB"
+      ]
+    },
+    {
+      "qid": "D-PRC-B-2023-NB",
+      "type": "factual",
+      "case_id": "PRC-B-2023-NB",
+      "violation_id": "",
+      "question": "第二工程公司2023年度无预算支出问题专项审计的行政处罚决定书文号是什么？",
+      "ok": false,
+      "checks": [
+        {
+          "item": "检索命中目标案例",
+          "ok": true,
+          "got": "排名 4",
+          "want": "命中"
+        },
+        {
+          "item": "目标案例排首位",
+          "ok": false,
+          "advisory": true,
+          "got": "排名 4"
+        },
+        {
+          "item": "决定书文号正确",
+          "ok": false,
+          "got": "内审字〔2022〕第 BCA 号",
+          "want": "内审字〔2023〕第 BNB 号"
+        }
+      ],
+      "top_hit": "PRC-B-2022-CA",
+      "target_rank": 4,
+      "hits": [
+        "PRC-B-2022-CA",
+        "PRC-B-2022-DP",
+        "PRC-B-2023-OV",
+        "PRC-B-2023-NB",
+        "PRC-B-2024-CA"
+      ]
+    }
+  ]
+}

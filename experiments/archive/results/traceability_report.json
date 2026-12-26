@@ -1,0 +1,692 @@
+{
+  "name_a": "甲组·仅现行口径",
+  "name_b": "乙组·完整版本链",
+  "rows_a": [
+    {
+      "id": "T01",
+      "tier": "C_口径消失",
+      "gold_version": "L02@1993-12-29",
+      "got_version": false,
+      "detail_recall": 1.0,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T02",
+      "tier": "C_口径消失",
+      "gold_version": "L02@2000-07-01",
+      "got_version": false,
+      "detail_recall": 1.0,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T03",
+      "tier": "C_口径消失",
+      "gold_version": "L09@1999-07-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T04",
+      "tier": "C_口径消失",
+      "gold_version": "L10@1993-04-22",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T05",
+      "tier": "C_口径消失",
+      "gold_version": "L10@1993-04-22",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T06",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T07",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T08",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T09",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T10",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T11",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T12",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T13",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T14",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T15",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T16",
+      "tier": "C_口径消失",
+      "gold_version": "L02@2017-11-04",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T17",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T18",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T19",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T20",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T21",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T22",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T23",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T24",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T25",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T26",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T27",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T28",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T29",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T30",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T31",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    },
+    {
+      "id": "T32",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T33",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T34",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T35",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T36",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T37",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": false
+    },
+    {
+      "id": "T38",
+      "tier": "C_口径消失",
+      "gold_version": "L02@2017-11-04",
+      "got_version": false,
+      "detail_recall": 0.5,
+      "full": false,
+      "hindsight": true
+    }
+  ],
+  "rows_b": [
+    {
+      "id": "T01",
+      "tier": "C_口径消失",
+      "gold_version": "L02@1993-12-29",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T02",
+      "tier": "C_口径消失",
+      "gold_version": "L02@2000-07-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T03",
+      "tier": "C_口径消失",
+      "gold_version": "L09@1999-07-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T04",
+      "tier": "C_口径消失",
+      "gold_version": "L10@1993-04-22",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T05",
+      "tier": "C_口径消失",
+      "gold_version": "L10@1993-04-22",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T06",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T07",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T08",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T09",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T10",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T11",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T12",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T13",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T14",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T15",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T16",
+      "tier": "C_口径消失",
+      "gold_version": "L02@2017-11-04",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T17",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T18",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T19",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T20",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T21",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T22",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T23",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T24",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T25",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T26",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T27",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T28",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T29",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T30",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T31",
+      "tier": "C_口径消失",
+      "gold_version": "L09@2006-01-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T32",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T33",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T34",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T35",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T36",
+      "tier": "A_口径没变",
+      "gold_version": "L09@2020-03-01",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T37",
+      "tier": "A_口径没变",
+      "gold_version": "L03@2014-08-31",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    },
+    {
+      "id": "T38",
+      "tier": "C_口径消失",
+      "gold_version": "L02@2017-11-04",
+      "got_version": true,
+      "detail_recall": 1.0,
+      "full": true,
+      "hindsight": false
+    }
+  ]
+}

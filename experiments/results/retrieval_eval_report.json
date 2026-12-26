@@ -1,0 +1,566 @@
+{
+  "aggregate": {
+    "n_queries": 25,
+    "k": 8,
+    "hit_rate": 0.96,
+    "recall": 0.96,
+    "precision": 0.6777,
+    "mrr": 0.848,
+    "ndcg": 0.8752,
+    "avg_returned": 2.2,
+    "modes": {
+      "keywords": 24,
+      "empty": 1
+    }
+  },
+  "rows": [
+    {
+      "q": "康美药业虚增收入怎么处理的",
+      "gold": [
+        "RCA01"
+      ],
+      "retrieved": [
+        "RCA01",
+        "RCA03"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 2
+    },
+    {
+      "q": "银广夏虚构销售收入",
+      "gold": [
+        "RCA02"
+      ],
+      "retrieved": [
+        "RCA02"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "正中珠江审计未勤勉尽责",
+      "gold": [
+        "RCA03"
+      ],
+      "retrieved": [
+        "RCA03"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "中兴财光华斯太尔技术许可",
+      "gold": [
+        "RCA04"
+      ],
+      "retrieved": [
+        "RCA04"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "康得新虚增利润",
+      "gold": [
+        "RCA05"
+      ],
+      "retrieved": [
+        "RCA05"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "瑞幸咖啡虚构商品券",
+      "gold": [
+        "RCA06"
+      ],
+      "retrieved": [
+        "RCA06"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "乐视网欺诈发行",
+      "gold": [
+        "RCA07"
+      ],
+      "retrieved": [
+        "RCA07",
+        "RCA14",
+        "RCA17",
+        "RCA18",
+        "RCA21"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 5
+    },
+    {
+      "q": "獐子岛存货监盘",
+      "gold": [
+        "RCA08"
+      ],
+      "retrieved": [
+        "RCA08"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "尔康制药虚增净利",
+      "gold": [
+        "RCA09"
+      ],
+      "retrieved": [
+        "RCA09"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "万家文化控制权转让误导性陈述",
+      "gold": [
+        "RCA12"
+      ],
+      "retrieved": [
+        "RCA12"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "雅百特虚构海外工程",
+      "gold": [
+        "RCA10"
+      ],
+      "retrieved": [
+        "RCA10"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "大智慧提前确认收入",
+      "gold": [
+        "RCA11"
+      ],
+      "retrieved": [
+        "RCA11",
+        "RCA17",
+        "RCA19"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 3
+    },
+    {
+      "q": "紫晶存储欺诈发行",
+      "gold": [
+        "RCA17"
+      ],
+      "retrieved": [
+        "RCA17"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "金通灵伪造EPC进度确认表",
+      "gold": [
+        "RCA19"
+      ],
+      "retrieved": [
+        "RCA19"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "万福生科IPO造假",
+      "gold": [
+        "RCA14"
+      ],
+      "retrieved": [
+        "RCA14"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "新中基虚构购销",
+      "gold": [
+        "RCA15"
+      ],
+      "retrieved": [
+        "RCA05",
+        "RCA15",
+        "RCA20"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "n_returned": 3
+    },
+    {
+      "q": "绿大地IPO虚增资产",
+      "gold": [
+        "RCA13"
+      ],
+      "retrieved": [],
+      "mode": "empty",
+      "hit_rate": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "n_returned": 0
+    },
+    {
+      "q": "泽达易盛欺诈发行",
+      "gold": [
+        "RCA18"
+      ],
+      "retrieved": [
+        "RCA18"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "高德信欺诈发行",
+      "gold": [
+        "RCA21"
+      ],
+      "retrieved": [
+        "RCA07",
+        "RCA14",
+        "RCA17",
+        "RCA18",
+        "RCA21"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.2,
+      "ndcg": 0.38685280723454163,
+      "n_returned": 5
+    },
+    {
+      "q": "航天通信虚构收入",
+      "gold": [
+        "RCA20"
+      ],
+      "retrieved": [
+        "RCA20"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 1
+    },
+    {
+      "q": "风华高科应收账款假转让",
+      "gold": [
+        "RCA16"
+      ],
+      "retrieved": [
+        "RCA01",
+        "RCA03",
+        "RCA07",
+        "RCA16"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.25,
+      "mrr": 0.25,
+      "ndcg": 0.43067655807339306,
+      "n_returned": 4
+    },
+    {
+      "q": "第一工程公司超预算使用",
+      "gold": [
+        "PRC-A-2022-OV"
+      ],
+      "retrieved": [
+        "PRC-A-2022-OV",
+        "PRC-A-2024-OV"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 2
+    },
+    {
+      "q": "第二工程公司跨科目列支",
+      "gold": [
+        "PRC-B-2022-CA"
+      ],
+      "retrieved": [
+        "PRC-B-2022-CA",
+        "PRC-B-2022-DP",
+        "PRC-B-2023-OV",
+        "PRC-B-2023-NB",
+        "PRC-B-2024-CA",
+        "PRC-B-2024-DP"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.16666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 6
+    },
+    {
+      "q": "重复报销",
+      "gold": [
+        "PRC-A-2023-DP"
+      ],
+      "retrieved": [
+        "PRC-A-2022-OV",
+        "PRC-A-2022-NB",
+        "PRC-A-2023-CA",
+        "PRC-A-2023-DP",
+        "PRC-A-2024-OV",
+        "PRC-A-2024-NB",
+        "PRC-B-2022-CA",
+        "PRC-B-2022-DP"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.125,
+      "mrr": 0.25,
+      "ndcg": 0.43067655807339306,
+      "n_returned": 8
+    },
+    {
+      "q": "无预算支出",
+      "gold": [
+        "PRC-A-2022-NB"
+      ],
+      "retrieved": [
+        "PRC-A-2022-NB",
+        "PRC-A-2024-NB",
+        "PRC-B-2023-NB"
+      ],
+      "mode": "keywords",
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "n_returned": 3
+    }
+  ],
+  "ablation": {
+    "top_k": {
+      "k=1": {
+        "n_queries": 25,
+        "k": 1,
+        "hit_rate": 0.8,
+        "recall": 0.8,
+        "precision": 0.8,
+        "mrr": 0.8,
+        "ndcg": 0.8,
+        "avg_returned": 0.96,
+        "modes": {
+          "keywords": 24,
+          "empty": 1
+        }
+      },
+      "k=3": {
+        "n_queries": 25,
+        "k": 3,
+        "hit_rate": 0.84,
+        "recall": 0.84,
+        "precision": 0.6667,
+        "mrr": 0.82,
+        "ndcg": 0.8252,
+        "avg_returned": 1.68,
+        "modes": {
+          "keywords": 24,
+          "empty": 1
+        }
+      },
+      "k=5": {
+        "n_queries": 25,
+        "k": 5,
+        "hit_rate": 0.96,
+        "recall": 0.96,
+        "precision": 0.682,
+        "mrr": 0.848,
+        "ndcg": 0.8752,
+        "avg_returned": 2.04,
+        "modes": {
+          "keywords": 24,
+          "empty": 1
+        }
+      },
+      "k=8": {
+        "n_queries": 25,
+        "k": 8,
+        "hit_rate": 0.96,
+        "recall": 0.96,
+        "precision": 0.6777,
+        "mrr": 0.848,
+        "ndcg": 0.8752,
+        "avg_returned": 2.2,
+        "modes": {
+          "keywords": 24,
+          "empty": 1
+        }
+      },
+      "k=15": {
+        "n_queries": 25,
+        "k": 15,
+        "hit_rate": 0.96,
+        "recall": 0.96,
+        "precision": 0.676,
+        "mrr": 0.848,
+        "ndcg": 0.8752,
+        "avg_returned": 2.36,
+        "modes": {
+          "keywords": 24,
+          "empty": 1
+        }
+      }
+    },
+    "fragment_filter": {
+      "off": {
+        "n_queries": 25,
+        "k": 8,
+        "hit_rate": 0.76,
+        "recall": 0.76,
+        "precision": 0.5817,
+        "mrr": 0.7,
+        "ndcg": 0.7145,
+        "avg_returned": 1.68,
+        "modes": {
+          "keywords": 7,
+          "any-keyword": 12,
+          "empty": 6
+        }
+      },
+      "on": {
+        "n_queries": 25,
+        "k": 8,
+        "hit_rate": 0.96,
+        "recall": 0.96,
+        "precision": 0.6777,
+        "mrr": 0.848,
+        "ndcg": 0.8752,
+        "avg_returned": 2.2,
+        "modes": {
+          "keywords": 24,
+          "empty": 1
+        }
+      }
+    },
+    "by_mode": {
+      "keywords": {
+        "n": 24,
+        "hit_rate": 1.0,
+        "mrr": 0.8833,
+        "ndcg": 0.9116
+      },
+      "empty": {
+        "n": 1,
+        "hit_rate": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      }
+    }
+  }
+}

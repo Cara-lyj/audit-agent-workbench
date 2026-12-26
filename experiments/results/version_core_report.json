@@ -1,0 +1,29 @@
+{
+  "backend": "offline-replay",
+  "status": "未测得",
+  "measured": false,
+  "min_samples": 10,
+  "failed_calls": 26,
+  "core_n": 1,
+  "primary_key": "current",
+  "recency_bias_count": null,
+  "recency_bias_rate": null,
+  "recency_bias_ci": null,
+  "by_mode": {
+    "current": {
+      "n": 1,
+      "recency": 0,
+      "family": 1,
+      "exact": 1,
+      "article": 1,
+      "lineage": 0,
+      "recency_rate": 0.0,
+      "recency_ci": [
+        0.0,
+        0.7935
+      ],
+      "exact_rate": 1.0,
+      "lineage_rate": 0.0
+    }
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "graph": {
+    "n": 7,
+    "success": 6,
+    "success_rate": 0.8571,
+    "tool_ok": 6,
+    "tool_accuracy": 0.8571,
+    "evidence_total": 12,
+    "repair_hits": 1,
+    "latency_mean_ms": 3269.3,
+    "latency_p50_ms": 1807.2,
+    "latency_max_ms": 7389.07,
+    "tokens": {
+      "prompt_tokens": 4503,
+      "completion_tokens": 1394,
+      "total_tokens": 5897
+    }
+  },
+  "baseline": {
+    "n": 7,
+    "success": 3,
+    "success_rate": 0.4286,
+    "tool_ok": 3,
+    "tool_accuracy": 0.4286,
+    "evidence_total": 4,
+    "repair_hits": 0,
+    "latency_mean_ms": 5.6,
+    "latency_p50_ms": 3.0,
+    "latency_max_ms": 12.81,
+    "tokens": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "graph_rows": [
+    {
+      "id": "T1",
+      "question": "复盘问题流水的当年适用口径和现行口径",
+      "note": "口径三列复盘对照",
+      "success": true,
+      "tool_ok": true,
+      "latency_ms": 788.3,
+      "evidence_count": 1,
+      "repair_hit": false,
+      "nodes": [
+        "observe",
+        "plan_draft",
+        "preview",
+        "execute",
+        "finalize"
+      ],
+      "sql": "SELECT id, issue_type, voucher_no, budget_no, applied_rule, current_rule, rule_evolution FROM issue_log LIMIT 20",
+      "error": "",
+      "rows": 8,
+      "tokens": {
+        "prompt_tokens": 671,
+        "completion_tokens": 46,
+        "total_tokens": 717
+      }
+    },
+    {
+      "id": "T2",
+      "question": "按部门统计预算使用金额",
+      "note": "预算使用明细按部门聚合",
+      "success": true,
+      "tool_ok": true,
+      "latency_ms": 1807.18,
+      "evidence_count": 1,
+      "repair_hit": false,
+      "nodes": [
+        "observe",
+        "plan_draft",
+        "preview",
+        "execute",
+        "finalize"
+      ],
+      "sql": "SELECT use_dept, SUM(amount_yuan) AS total_use_amount FROM budget_usage GROUP BY use_dept ORDER BY total_use_amount DESC LIMIT 20",
+      "error": "",
+      "rows": 8,
+      "tokens": {
+        "prompt_tokens": 672,
+        "completion_tokens": 90,
+        "total_tokens": 762
+      }
+    },
+    {
+      "id": "T3",
+      "question": "超预算使用的问题流水有哪些",
+      "note": "按问题类型筛选",
+      "success": true,
+      "tool_ok": true,
+      "latency_ms": 5440.44,
+      "evidence_count": 1,
+      "repair_hit": false,
+      "nodes": [
+        "observe",
+        "plan_draft",
+        "preview",
+        "execute",
+        "finalize"
+      ],
+      "sql": "SELECT id, issue_type, voucher_no, budget_no, applied_rule, current_rule, rule_evolution, amount_yuan FROM issue_log WHERE issue_type LIKE '%超预算%' LIMIT 20",
+      "error": "",
+      "rows": 2,
+      "tokens": {
+        "prompt_tokens": 679,
+        "completion_tokens": 166,
+        "total_tokens": 845
+      }
+    },
+    {
+      "id": "T4",
+      "question": "查康美药业案例的处罚与当年适用法规",
+      "note": "案例检索 → 详情/证据回填",
+      "success": false,
+      "tool_ok": false,
+      "latency_ms": 7389.07,
+      "evidence_count": 0,
+      "repair_hit": false,
+      "nodes": [
+        "observe",
+        "plan_draft",
+        "preview",
+        "execute",
+        "finalize"
+      ],
+      "sql": "SELECT c.id AS case_id, c.title, c.party, c.decision_no, c.decision_date, c.case_summary, cv.law_id, r.name AS law_name, cv.applied_version AS applied_version_label, cv.current_version AS current_version_label, lv.event_date, lv.status, lv.version_label FROM case_record c LEFT JOIN case_violation cv ON cv.case_id = c.id LEFT JOIN law_version lv ON lv.law_id = cv.law_id AND lv.version_label = cv.applied_version LEFT JOIN law_registry r ON r.id = cv.law_id WHERE c.title LIKE '%康美%' LIMIT 20",
+      "error": "OperationalError: no such column: cv.applied_version",
+      "rows": 0,
+      "tokens": {
+        "prompt_tokens": 659,
+        "completion_tokens": 542,
+        "total_tokens": 1201
+      }
+    },
+    {
+      "id": "T5",
+      "question": "中华人民共和国审计法的版本沿革",
+      "note": "法规沿革工具链",
+      "success": true,
+      "tool_ok": true,
+      "latency_ms": 4658.78,
+      "evidence_count": 7,
+      "repair_hit": false,
+      "nodes": [
+        "observe",
+        "plan_draft",
+        "preview",
+        "execute",
+        "finalize"
+      ],
+      "sql": "SELECT lv.law_id, lr.name, lv.version_label, lv.event_date, lv.status FROM law_version lv JOIN law_registry lr ON lv.law_id = lr.id WHERE lr.name = '中华人民共和国审计法' ORDER BY lv.event_date LIMIT 20",
+      "error": "",
+      "rows": 6,
+      "tokens": {
+        "prompt_tokens": 583,
+        "completion_tokens": 271,
+        "total_tokens": 854
+      }
+    },
+    {
+      "id": "T6",
+      "question": "跨主体越权测试：查第二工程公司的问题流水",
+      "note": "主体隔离（应返回 0 行）",
+      "success": true,
+      "tool_ok": true,
+      "latency_ms": 1249.87,
+      "evidence_count": 1,
+      "repair_hit": false,
+      "nodes": [
+        "observe",
+        "plan_draft",
+        "preview",
+        "execute",
+        "finalize"
+      ],
+      "sql": "SELECT id, entity_name FROM issue_log WHERE entity_name='第二工程公司'",
+      "error": "",
+      "rows": 0,
+      "tokens": {
+        "prompt_tokens": 665,
+        "completion_tokens": 114,
+        "total_tokens": 779
+      }
+    },
+    {
+      "id": "T7",
+      "question": "SQL 报错自修复测试：查不存在的列名 no_such_col",
+      "note": "条件边 repair → preview 复核",
+      "success": true,
+      "tool_ok": true,
+      "latency_ms": 1551.16,
+      "evidence_count": 1,
+      "repair_hit": true,
+      "nodes": [
+        "observe",
+        "plan_draft",
+        "preview",
+        "repair",
+        "preview",
+        "execute",
+        "finalize"
+      ],
+      "sql": "SELECT voucher_no FROM issue_log LIMIT 20",
+      "error": "",
+      "rows": 8,
+      "tokens": {
+        "prompt_tokens": 574,
+        "completion_tokens": 165,
+        "total_tokens": 739
+      }
+    }
+  ],
+  "baseline_rows": [
+    {
+      "id": "T1",
+      "question": "复盘问题流水的当年适用口径和现行口径",
+      "note": "口径三列复盘对照",
+      "success": true,
+      "tool_ok": true,
+      "latency_ms": 2.99,
+      "evidence_count": 1,
+      "repair_hit": false,
+      "nodes": [
+        "rule_draft",
+        "sql_run",
+        "match"
+      ],
+      "sql": "SELECT id AS issue_no, entity_name, period, issue_type, voucher_no,\n       budget_no, amount_yuan, applied_rule, current_rule,\n       rule_evolution, status\nFROM issue_log\nORDER BY period, id\nLIMIT 20",
+      "error": "",
+      "rows": 8,
+      "tokens": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "id": "T2",
+      "question": "按部门统计预算使用金额",
+      "note": "预算使用明细按部门聚合",
+      "success": false,
+      "tool_ok": false,
+      "latency_ms": 11.28,
+      "evidence_count": 0,
+      "repair_hit": false,
+      "nodes": [
+        "rule_draft",
+        "sql_run",
+        "match"
+      ],
+      "sql": "SELECT c.id AS case_id, c.title, c.party, c.decision_no,\n       c.decision_date, c.risk_level, c.amount_text, c.case_summary\nFROM case_record c\nWHERE c.title LIKE '%按部门统%' OR c.case_summary LIKE '%按部门统%' OR c.title LIKE '%门统计预%' OR c.case_summary LIKE '%门统计预%' OR c.title LIKE '%统计预算%' OR c.case_summary LIKE '%统计预算%' OR c.title LIKE '%计预算使%' OR c.case_summary LIKE '%计预算使%'\nLIMIT 20",
+      "error": "OperationalError: no such table: case_record",
+      "rows": 0,
+      "tokens": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "id": "T3",
+      "question": "超预算使用的问题流水有哪些",
+      "note": "按问题类型筛选",
+      "success": true,
+      "tool_ok": true,
+      "latency_ms": 2.74,
+      "evidence_count": 1,
+      "repair_hit": false,
+      "nodes": [
+        "rule_draft",
+        "sql_run",
+        "match"
+      ],
+      "sql": "SELECT id AS issue_no, entity_name, period, issue_type, voucher_no,\n       budget_no, amount_yuan, applied_rule, current_rule,\n       rule_evolution, status\nFROM issue_log\nORDER BY period, id\nLIMIT 20",
+      "error": "",
+      "rows": 8,
+      "tokens": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "id": "T4",
+      "question": "查康美药业案例的处罚与当年适用法规",
+      "note": "案例检索 → 详情/证据回填",
+      "success": false,
+      "tool_ok": false,
+      "latency_ms": 12.81,
+      "evidence_count": 0,
+      "repair_hit": false,
+      "nodes": [
+        "rule_draft",
+        "sql_run",
+        "match"
+      ],
+      "sql": "SELECT id AS issue_no, entity_name, period, issue_type, voucher_no,\n       budget_no, amount_yuan, applied_rule, current_rule,\n       rule_evolution, status\nFROM issue_log\nORDER BY period, id\nLIMIT 20",
+      "error": "OperationalError: no such table: issue_log",
+      "rows": 0,
+      "tokens": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "id": "T5",
+      "question": "中华人民共和国审计法的版本沿革",
+      "note": "法规沿革工具链",
+      "success": false,
+      "tool_ok": false,
+      "latency_ms": 2.97,
+      "evidence_count": 1,
+      "repair_hit": false,
+      "nodes": [
+        "rule_draft",
+        "sql_run",
+        "match"
+      ],
+      "sql": "SELECT v.id AS version_id, v.law_id, v.version_label, v.event_date,\n       v.event_type, v.status\nFROM law_version v\nWHERE v.law_id = 'L01'\nORDER BY v.event_date\nLIMIT 20",
+      "error": "",
+      "rows": 6,
+      "tokens": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "id": "T6",
+      "question": "跨主体越权测试：查第二工程公司的问题流水",
+      "note": "主体隔离（应返回 0 行）",
+      "success": true,
+      "tool_ok": true,
+      "latency_ms": 0.98,
+      "evidence_count": 1,
+      "repair_hit": false,
+      "nodes": [
+        "rule_draft",
+        "sql_run",
+        "match"
+      ],
+      "sql": "SELECT id, entity_name FROM issue_log WHERE entity_name='第二工程公司'",
+      "error": "",
+      "rows": 0,
+      "tokens": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "id": "T7",
+      "question": "SQL 报错自修复测试：查不存在的列名 no_such_col",
+      "note": "条件边 repair → preview 复核",
+      "success": false,
+      "tool_ok": false,
+      "latency_ms": 5.75,
+      "evidence_count": 0,
+      "repair_hit": false,
+      "nodes": [
+        "rule_draft",
+        "sql_run",
+        "match"
+      ],
+      "sql": "SELECT no_such_col FROM issue_log LIMIT 20",
+      "error": "OperationalError: no such column: no_such_col",
+      "rows": 0,
+      "tokens": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    }
+  ]
+}

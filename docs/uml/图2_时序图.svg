@@ -1,0 +1,160 @@
+<svg viewBox="0 0 1000 940" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+<title>图 2 审计问答一次任务执行的时序图</title>
+<desc>依据 agent/graph.py 的 _compile() 与 web/app.py 的 /api/graph/draft、/api/graph/confirm 实际调用链绘制</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#3a4a5a"/>
+</marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#8a99a8"/>
+</marker>
+<style>
+.lif{stroke:#c5d0da;stroke-width:1;stroke-dasharray:5 4}
+.act{fill:#f2f6fa;stroke:#9fb0c0;stroke-width:1}
+.msg{stroke:#3a4a5a;stroke-width:1.2;fill:none;marker-end:url(#a)}
+.rmsg{stroke:#8a99a8;stroke-width:1.2;fill:none;stroke-dasharray:5 3;marker-end:url(#ar)}
+.hl{stroke:#4a5b6b;stroke-width:0.8;fill:none;stroke-dasharray:2 3}
+.t{font-size:11px;fill:#2a3a4a}
+.tb{font-size:11px;fill:#2a3a4a;font-weight:600}
+.nm{font-size:12px;fill:#1a2a3a;font-weight:600;text-anchor:middle}
+.fr{font-size:9px;fill:#7a8a9a;text-anchor:middle}
+.fr2{font-size:9px;fill:#8a5a2a;text-anchor:middle;font-style:italic}
+</style>
+</defs>
+
+<text x="20" y="24" style="font-size:13px;font-weight:600;fill:#2a3a4a">图 2　一次审计问答任务的对象消息时序（含循环与分支）</text>
+
+<!-- 生命线 -->
+<g class="lif">
+<line x1="60" y1="44" x2="60" y2="900"/>
+<line x1="195" y1="44" x2="195" y2="900"/>
+<line x1="330" y1="44" x2="330" y2="900"/>
+<line x1="465" y1="44" x2="465" y2="900"/>
+<line x1="600" y1="44" x2="600" y2="900"/>
+<line x1="735" y1="44" x2="735" y2="900"/>
+<line x1="870" y1="44" x2="870" y2="900"/>
+</g>
+
+<rect x="18" y="30" width="84" height="26" rx="6" class="act"/>
+<text x="60" y="47" class="nm">用户</text>
+<rect x="153" y="30" width="84" height="26" rx="6" class="act"/>
+<text x="195" y="47" class="nm">CaseHandler</text>
+<rect x="288" y="30" width="84" height="26" rx="6" class="act"/>
+<text x="330" y="47" class="nm">Agent</text>
+<rect x="423" y="30" width="84" height="26" rx="6" class="act"/>
+<text x="465" y="47" class="nm">Semantic</text>
+<rect x="558" y="30" width="84" height="26" rx="6" class="act"/>
+<text x="600" y="47" class="nm">LLM</text>
+<rect x="693" y="30" width="84" height="26" rx="6" class="act"/>
+<text x="735" y="47" class="nm">SqlFlow</text>
+<rect x="828" y="30" width="84" height="26" rx="6" class="act"/>
+<text x="870" y="47" class="nm">ToolRegistry</text>
+
+<!-- 1 -->
+<text x="24" y="76" class="tb">1</text>
+<line x1="60" y1="72" x2="192" y2="72" class="msg"/>
+<text x="196" y="68" class="t">GET /api/graph/draft?q=问题（会话已绑定主体）</text>
+
+<text x="24" y="106" class="tb">2</text>
+<line x1="195" y1="102" x2="327" y2="102" class="msg"/>
+<text x="331" y="98" class="t">draft(question, thread_id, owner_entity)</text>
+
+<text x="24" y="136" class="tb">3</text>
+<line x1="330" y1="132" x2="462" y2="132" class="msg"/>
+<text x="466" y="128" class="t">observe：resolve(question)</text>
+
+<text x="24" y="166" class="tb">4</text>
+<line x1="465" y1="162" x2="333" y2="162" class="rmsg"/>
+<text x="337" y="158" class="t">intent + schema_hint（命中表/字段片段）</text>
+
+<text x="24" y="196" class="tb">5</text>
+<line x1="330" y1="192" x2="732" y2="192" class="msg"/>
+<text x="470" y="188" class="t">plan_draft：_build_sql(q, plan, hint)</text>
+
+<!-- opt -->
+<rect x="600" y="210" width="130" height="106" rx="6" class="hl"/>
+<text x="665" y="226" class="fr2">opt 已配置 API key</text>
+<text x="615" y="252" class="tb">6</text>
+<line x1="735" y1="248" x2="603" y2="248" class="msg"/>
+<text x="520" y="244" class="t">complete(prompt, system=SQL_SYSTEM_PROMPT)</text>
+<text x="615" y="282" class="tb">7</text>
+<line x1="600" y1="278" x2="732" y2="278" class="rmsg"/>
+<text x="620" y="274" class="t">SELECT 草稿 + usage</text>
+<text x="665" y="302" class="fr2">end opt</text>
+
+<text x="24" y="342" class="tb">8</text>
+<line x1="735" y1="338" x2="333" y2="338" class="rmsg"/>
+<text x="337" y="334" class="t">account / draft_sql / match_key / note</text>
+
+<text x="24" y="372" class="tb">9</text>
+<line x1="330" y1="368" x2="732" y2="368" class="msg"/>
+<text x="520" y="364" class="t">preview：_execute(draft_sql, account)</text>
+
+<text x="24" y="402" class="tb">10</text>
+<line x1="735" y1="398" x2="867" y2="398" class="msg"/>
+<text x="740" y="394" class="t">注入主体隔离 + 只读白名单执行</text>
+
+<text x="24" y="432" class="tb">11</text>
+<line x1="870" y1="428" x2="738" y2="428" class="rmsg"/>
+<text x="742" y="424" class="t">预览行 / 执行错误</text>
+
+<!-- alt 分支 -->
+<rect x="540" y="446" width="300" height="96" rx="6" class="hl"/>
+<text x="690" y="462" class="fr2">alt 预览失败 且 有已验证候选 且 attempts &lt; max_repair</text>
+<text x="556" y="488" class="tb">12</text>
+<line x1="330" y1="484" x2="732" y2="484" class="msg"/>
+<text x="480" y="480" class="t">条件边 → repair → 回到 preview（循环，最多 2 次）</text>
+<text x="556" y="516" class="tb">13</text>
+<line x1="735" y1="512" x2="333" y2="512" class="rmsg"/>
+<text x="337" y="508" class="t">preview_error / repair 候选</text>
+<text x="690" y="536" class="fr2">end alt</text>
+
+<!-- 中断 -->
+<rect x="300" y="556" width="330" height="86" rx="6" class="hl"/>
+<text x="465" y="572" class="fr2">human-in-the-loop 中断（LangGraph interrupt）</text>
+<text x="316" y="598" class="tb">14</text>
+<line x1="330" y1="594" x2="198" y2="594" class="msg"/>
+<text x="205" y="590" class="t">草稿 + 预览 + thread_id + trace</text>
+<text x="316" y="624" class="tb">15</text>
+<line x1="195" y1="620" x2="57" y2="620" class="rmsg"/>
+<text x="62" y="616" class="t">展示可编辑 SQL（对话框内可改）</text>
+
+<text x="24" y="668" class="tb">16</text>
+<line x1="60" y1="664" x2="192" y2="664" class="msg"/>
+<text x="196" y="660" class="t">POST /api/graph/confirm(thread_id, sql)</text>
+
+<text x="24" y="698" class="tb">17</text>
+<line x1="195" y1="694" x2="327" y2="694" class="msg"/>
+<text x="331" y="690" class="t">confirm(thread_id, sql) → Command(resume=sql)</text>
+
+<text x="24" y="728" class="tb">18</text>
+<line x1="330" y1="724" x2="732" y2="724" class="msg"/>
+<text x="500" y="720" class="t">execute：run(q, sql, account, match_key, intent)</text>
+
+<text x="24" y="758" class="tb">19</text>
+<line x1="735" y1="754" x2="867" y2="754" class="msg"/>
+<text x="740" y="750" class="t">按确认 SQL 执行（再次强制主体隔离）</text>
+
+<!-- loop -->
+<rect x="760" y="772" width="180" height="86" rx="6" class="hl"/>
+<text x="850" y="788" class="fr2">loop 结果行中的 case_id / law_id</text>
+<text x="776" y="812" class="tb">20</text>
+<line x1="735" y1="808" x2="867" y2="808" class="msg"/>
+<text x="740" y="804" class="t">case_detail / law_timeline</text>
+<text x="776" y="838" class="tb">21</text>
+<line x1="870" y1="834" x2="738" y2="834" class="rmsg"/>
+<text x="742" y="830" class="t">案例详情、当年/现行版本、证据</text>
+<text x="850" y="852" class="fr2">end loop</text>
+
+<text x="24" y="884" class="tb">22</text>
+<line x1="735" y1="880" x2="333" y2="880" class="rmsg"/>
+<text x="337" y="876" class="t">SqlRunResult（答案 + tool_calls + evidence）</text>
+
+<text x="24" y="914" class="tb">23</text>
+<line x1="330" y1="910" x2="198" y2="910" class="msg"/>
+<text x="202" y="906" class="t">finalize：status=done，追加 trace</text>
+
+<text x="24" y="940" class="tb">24</text>
+<line x1="195" y1="936" x2="60" y2="936" class="rmsg"/>
+<text x="64" y="932" class="t">展示结论与证据链；可导出 Word（含 trace_id 留痕）</text>
+</svg>

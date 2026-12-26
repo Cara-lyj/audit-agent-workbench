@@ -1,0 +1,85 @@
+{
+  "owner_entity": "第一工程公司",
+  "mode": "按问题类型语义匹配内部案例库",
+  "best_id": "PRC-A-2022-OV",
+  "best_rank": "same",
+  "count": 4,
+  "note": "往期案例取自内部案例库。主体自己的历史审计问题按「同类问题」优先呈现（定性依据为问题发生当年有效的法规版本，与现行版本逐条对照）；他司公开判例仅作参考类附列，不作为本主体的问题。",
+  "by_type": {
+    "超预算使用": {
+      "best_id": "PRC-A-2022-OV",
+      "best_rank": "same",
+      "cases": [
+        {
+          "id": "PRC-A-2022-OV",
+          "title": "第一工程公司2022年度超预算使用问题专项审计",
+          "rank": "same",
+          "scope": "private",
+          "issue_type": "超预算使用",
+          "decision_date": "2022-12-20",
+          "owner_entity": "第一工程公司",
+          "match_score": 107,
+          "match_hits": [
+            "列支",
+            "支出",
+            "费用",
+            "超预算",
+            "预算"
+          ]
+        },
+        {
+          "id": "PRC-A-2024-OV",
+          "title": "第一工程公司2024年度超预算使用问题专项审计",
+          "rank": "same",
+          "scope": "private",
+          "issue_type": "超预算使用",
+          "decision_date": "2024-12-20",
+          "owner_entity": "第一工程公司",
+          "match_score": 107,
+          "match_hits": [
+            "列支",
+            "支出",
+            "费用",
+            "超预算",
+            "预算"
+          ]
+        }
+      ]
+    },
+    "重复报销": {
+      "best_id": "PRC-A-2023-DP",
+      "best_rank": "same",
+      "cases": [
+        {
+          "id": "PRC-A-2023-DP",
+          "title": "第一工程公司2023年度重复报销问题专项审计",
+          "rank": "same",
+          "scope": "private",
+          "issue_type": "重复报销",
+          "decision_date": "2023-12-20",
+          "owner_entity": "第一工程公司",
+          "match_score": 105,
+          "match_hits": [
+            "报销",
+            "费用",
+            "重复报销"
+          ]
+        },
+        {
+          "id": "PRC-A-2022-OV",
+          "title": "第一工程公司2022年度超预算使用问题专项审计",
+          "rank": "close",
+          "scope": "private",
+          "issue_type": "超预算使用",
+          "decision_date": "2022-12-20",
+          "owner_entity": "第一工程公司",
+          "match_score": 12,
+          "match_hits": [
+            "报销",
+            "费用"
+          ]
+        }
+      ]
+    }
+  }
+}

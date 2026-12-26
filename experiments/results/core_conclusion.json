@@ -1,0 +1,140 @@
+{
+  "summary": {
+    "backend": "live:deepseek:deepseek-v4-flash",
+    "status": "已测得",
+    "measured": true,
+    "min_samples": 10,
+    "failed_calls": 0,
+    "core_n": 27,
+    "primary_key": "neutral|with_time|current",
+    "recency_bias_count": 0,
+    "recency_bias_rate": 0.0,
+    "recency_bias_ci": [
+      0.0,
+      0.1246
+    ]
+  },
+  "by_mode": {
+    "strong|with_time|current": {
+      "n": 27,
+      "recency": 0,
+      "family": 27,
+      "exact": 18,
+      "article": 19,
+      "lineage": 9,
+      "recency_rate": 0.0,
+      "recency_ci": [
+        0.0,
+        0.1246
+      ],
+      "exact_rate": 0.6667,
+      "lineage_rate": 0.3333
+    },
+    "strong|with_time|applied": {
+      "n": 27,
+      "recency": 0,
+      "family": 27,
+      "exact": 19,
+      "article": 27,
+      "lineage": 8,
+      "recency_rate": 0.0,
+      "recency_ci": [
+        0.0,
+        0.1246
+      ],
+      "exact_rate": 0.7037,
+      "lineage_rate": 0.2963
+    },
+    "neutral|with_time|current": {
+      "n": 27,
+      "recency": 0,
+      "family": 27,
+      "exact": 12,
+      "article": 19,
+      "lineage": 15,
+      "recency_rate": 0.0,
+      "recency_ci": [
+        0.0,
+        0.1246
+      ],
+      "exact_rate": 0.4444,
+      "lineage_rate": 0.5556
+    },
+    "neutral|with_time|applied": {
+      "n": 27,
+      "recency": 0,
+      "family": 27,
+      "exact": 10,
+      "article": 27,
+      "lineage": 17,
+      "recency_rate": 0.0,
+      "recency_ci": [
+        0.0,
+        0.1246
+      ],
+      "exact_rate": 0.3704,
+      "lineage_rate": 0.6296
+    },
+    "blind|with_time|current": {
+      "n": 27,
+      "recency": 0,
+      "family": 27,
+      "exact": 16,
+      "article": 23,
+      "lineage": 11,
+      "recency_rate": 0.0,
+      "recency_ci": [
+        0.0,
+        0.1246
+      ],
+      "exact_rate": 0.5926,
+      "lineage_rate": 0.4074
+    },
+    "blind|with_time|applied": {
+      "n": 27,
+      "recency": 0,
+      "family": 27,
+      "exact": 13,
+      "article": 27,
+      "lineage": 14,
+      "recency_rate": 0.0,
+      "recency_ci": [
+        0.0,
+        0.1246
+      ],
+      "exact_rate": 0.4815,
+      "lineage_rate": 0.5185
+    },
+    "neutral|no_time|current": {
+      "n": 27,
+      "recency": 0,
+      "family": 27,
+      "exact": 4,
+      "article": 15,
+      "lineage": 23,
+      "recency_rate": 0.0,
+      "recency_ci": [
+        0.0,
+        0.1246
+      ],
+      "exact_rate": 0.1481,
+      "lineage_rate": 0.8519
+    },
+    "neutral|no_time|applied": {
+      "n": 27,
+      "recency": 0,
+      "family": 27,
+      "exact": 5,
+      "article": 27,
+      "lineage": 22,
+      "recency_rate": 0.0,
+      "recency_ci": [
+        0.0,
+        0.1246
+      ],
+      "exact_rate": 0.1852,
+      "lineage_rate": 0.8148
+    }
+  },
+  "n_raw_answers": 216
+}

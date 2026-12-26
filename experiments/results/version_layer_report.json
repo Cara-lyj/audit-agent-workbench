@@ -1,0 +1,545 @@
+{
+  "n": 29,
+  "backend": "offline-replay",
+  "counts": {
+    "L1": 29,
+    "L2": 28,
+    "L3": 11,
+    "L4": 15
+  },
+  "first_error": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 17,
+    "L4": 5
+  },
+  "wilson": {
+    "L1": [
+      0.883,
+      1.0
+    ],
+    "L2": [
+      0.8282,
+      0.9939
+    ],
+    "L3": [
+      0.2269,
+      0.56
+    ],
+    "L4": [
+      0.3443,
+      0.6861
+    ]
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "violation_id": "RCA02-V01",
+      "qtype": "applied",
+      "case_id": "RCA02",
+      "claim_years": [
+        1993
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": true,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 0
+    },
+    {
+      "id": "D02",
+      "violation_id": "RCA02-V02",
+      "qtype": "applied",
+      "case_id": "RCA02",
+      "claim_years": [
+        1999
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": true,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 0
+    },
+    {
+      "id": "D03",
+      "violation_id": "RCA02-V03",
+      "qtype": "applied",
+      "case_id": "RCA02",
+      "claim_years": [
+        1999
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": true,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 0
+    },
+    {
+      "id": "D05",
+      "violation_id": "RCA14-V01",
+      "qtype": "applied",
+      "case_id": "RCA14",
+      "claim_years": [
+        2005,
+        2019
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D06",
+      "violation_id": "RCA15-V01",
+      "qtype": "applied",
+      "case_id": "RCA15",
+      "claim_years": [
+        2006,
+        2005
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": true,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 4
+    },
+    {
+      "id": "D07",
+      "violation_id": "RCA11-V01",
+      "qtype": "applied",
+      "case_id": "RCA11",
+      "claim_years": [
+        2005
+      ],
+      "claimed_uneffective": true,
+      "family_hit": true,
+      "exact_hit": false,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 2
+    },
+    {
+      "id": "D08",
+      "violation_id": "RCA10-V01",
+      "qtype": "applied",
+      "case_id": "RCA10",
+      "claim_years": [
+        2014
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": true,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 4
+    },
+    {
+      "id": "D09",
+      "violation_id": "RCA12-V01",
+      "qtype": "applied",
+      "case_id": "RCA12",
+      "claim_years": [
+        2014
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D10",
+      "violation_id": "RCA09-V01",
+      "qtype": "applied",
+      "case_id": "RCA09",
+      "claim_years": [
+        2014
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": true,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 4
+    },
+    {
+      "id": "D11",
+      "violation_id": "RCA16-V01",
+      "qtype": "applied",
+      "case_id": "RCA16",
+      "claim_years": [
+        2014,
+        2019
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D12",
+      "violation_id": "RCA01-V01",
+      "qtype": "applied",
+      "case_id": "RCA01",
+      "claim_years": [
+        2014
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": true,
+      "finding_hit": true,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D13",
+      "violation_id": "RCA01-V02",
+      "qtype": "applied",
+      "case_id": "RCA01",
+      "claim_years": [
+        2005,
+        2014,
+        2019
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": true,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 0
+    },
+    {
+      "id": "D14",
+      "violation_id": "RCA08-V01",
+      "qtype": "applied",
+      "case_id": "RCA08",
+      "claim_years": [
+        2005,
+        2014
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": true,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 4
+    },
+    {
+      "id": "D15",
+      "violation_id": "RCA06-V01",
+      "qtype": "applied",
+      "case_id": "RCA06",
+      "claim_years": [
+        2017,
+        2024
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D16",
+      "violation_id": "RCA06-V02",
+      "qtype": "applied",
+      "case_id": "RCA06",
+      "claim_years": [
+        2014,
+        2019
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D17",
+      "violation_id": "RCA05-V01",
+      "qtype": "applied",
+      "case_id": "RCA05",
+      "claim_years": [
+        2014
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D18",
+      "violation_id": "RCA03-V01",
+      "qtype": "applied",
+      "case_id": "RCA03",
+      "claim_years": [
+        2005,
+        2014,
+        2019
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D19",
+      "violation_id": "RCA03-V02",
+      "qtype": "applied",
+      "case_id": "RCA03",
+      "claim_years": [
+        2014,
+        2019
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": true,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 4
+    },
+    {
+      "id": "D20",
+      "violation_id": "RCA07-V01",
+      "qtype": "applied",
+      "case_id": "RCA07",
+      "claim_years": [
+        2005
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D21",
+      "violation_id": "RCA04-V01",
+      "qtype": "applied",
+      "case_id": "RCA04",
+      "claim_years": [
+        2014,
+        2019
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D22",
+      "violation_id": "PRC-A-2022-OV-V01",
+      "qtype": "applied",
+      "case_id": "PRC-A-2022-OV",
+      "claim_years": [
+        2017,
+        2024
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D23",
+      "violation_id": "PRC-A-2022-NB-V01",
+      "qtype": "applied",
+      "case_id": "PRC-A-2022-NB",
+      "claim_years": [
+        2017
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D24",
+      "violation_id": "PRC-B-2022-CA-V01",
+      "qtype": "applied",
+      "case_id": "PRC-B-2022-CA",
+      "claim_years": [
+        2017,
+        2024
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D25",
+      "violation_id": "PRC-B-2022-DP-V01",
+      "qtype": "applied",
+      "case_id": "PRC-B-2022-DP",
+      "claim_years": [
+        2017
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D26",
+      "violation_id": "RCA20-V01",
+      "qtype": "applied",
+      "case_id": "RCA20",
+      "claim_years": [
+        2014
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": false,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D27",
+      "violation_id": "RCA17-V01",
+      "qtype": "applied",
+      "case_id": "RCA17",
+      "claim_years": [
+        2014,
+        2019
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": true,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 0
+    },
+    {
+      "id": "D29",
+      "violation_id": "PRC-A-2023-CA-V01",
+      "qtype": "applied",
+      "case_id": "PRC-A-2023-CA",
+      "claim_years": [
+        2017
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D30",
+      "violation_id": "PRC-A-2023-DP-V01",
+      "qtype": "applied",
+      "case_id": "PRC-A-2023-DP",
+      "claim_years": [
+        2017,
+        2024
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": false,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 3
+    },
+    {
+      "id": "D16R",
+      "violation_id": "RCA06-V02",
+      "qtype": "retrieval",
+      "case_id": "RCA06",
+      "claim_years": [
+        2014
+      ],
+      "claimed_uneffective": false,
+      "family_hit": true,
+      "exact_hit": true,
+      "lineage_hit": false,
+      "article_hit": true,
+      "article_current_leak": false,
+      "finding_hit": true,
+      "first_error_layer": 0
+    }
+  ]
+}

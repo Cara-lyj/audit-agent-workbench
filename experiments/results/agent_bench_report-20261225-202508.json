@@ -1,0 +1,211 @@
+{
+  "model": "deepseek:deepseek-v4-flash",
+  "live": true,
+  "n_tasks": 24,
+  "summary": {
+    "full": {
+      "n": 3,
+      "skipped": 0,
+      "success": 0,
+      "success_rate": 0.0,
+      "tool_ok": 0,
+      "tool_accuracy": 0.0,
+      "evidence_total": 2,
+      "evidence_mean": 0.67,
+      "repair_hits": 0,
+      "latency_mean_ms": 2224.1,
+      "latency_p50_ms": 2293.1,
+      "latency_p90_ms": 2322.3,
+      "latency_max_ms": 2322.35,
+      "tokens": {
+        "prompt_tokens": 8463,
+        "completion_tokens": 348,
+        "total_tokens": 8811
+      },
+      "tokens_per_task": 2937.0
+    },
+    "no_memory": {
+      "n": 3,
+      "skipped": 0,
+      "success": 1,
+      "success_rate": 0.3333,
+      "tool_ok": 1,
+      "tool_accuracy": 0.3333,
+      "evidence_total": 11,
+      "evidence_mean": 3.67,
+      "repair_hits": 0,
+      "latency_mean_ms": 1932.1,
+      "latency_p50_ms": 2008.2,
+      "latency_p90_ms": 2205.2,
+      "latency_max_ms": 2205.19,
+      "tokens": {
+        "prompt_tokens": 8463,
+        "completion_tokens": 310,
+        "total_tokens": 8773
+      },
+      "tokens_per_task": 2924.3
+    }
+  },
+  "arms": {
+    "full": [
+      {
+        "id": "T14",
+        "question": "大智慧案的当年适用法规条文与现行条文分别是什么",
+        "note": "版本条文对照（项目核心能力）",
+        "point": "工具调用/版本对照",
+        "success": false,
+        "tool_ok": false,
+        "latency_ms": 2056.79,
+        "evidence_count": 0,
+        "repair_hit": false,
+        "nodes": [
+          "observe",
+          "plan_draft",
+          "preview",
+          "execute",
+          "finalize"
+        ],
+        "sql": "SELECT applied_rule, current_rule, rule_evolution, issue_type, amount_yuan, entity_name, period, status FROM issue_log WHERE entity_name LIKE '%大智慧%' LIMIT 20",
+        "error": "OperationalError: no such table: issue_log",
+        "rows": 0,
+        "tokens": {
+          "prompt_tokens": 2841,
+          "completion_tokens": 150,
+          "total_tokens": 2991
+        }
+      },
+      {
+        "id": "T22",
+        "question": "这些一共涉及多少金额",
+        "note": "追问轮：需沿用前一轮限定条件（记忆臂应更稳）",
+        "point": "记忆/上下文",
+        "success": false,
+        "tool_ok": false,
+        "latency_ms": 2322.35,
+        "evidence_count": 1,
+        "repair_hit": false,
+        "nodes": [
+          "observe",
+          "plan_draft",
+          "preview",
+          "execute",
+          "finalize"
+        ],
+        "sql": "SELECT SUM(amount_yuan) AS total_amount_yuan FROM issue_log LIMIT 20",
+        "error": "",
+        "rows": 1,
+        "tokens": {
+          "prompt_tokens": 2828,
+          "completion_tokens": 65,
+          "total_tokens": 2893
+        }
+      },
+      {
+        "id": "T24",
+        "question": "那它对应的现行版本条号是什么",
+        "note": "追问轮：需沿用前一轮案例并定位其法规版本",
+        "point": "记忆/上下文",
+        "success": false,
+        "tool_ok": false,
+        "latency_ms": 2293.05,
+        "evidence_count": 1,
+        "repair_hit": false,
+        "nodes": [
+          "observe",
+          "plan_draft",
+          "preview",
+          "execute",
+          "finalize"
+        ],
+        "sql": "SELECT law_id, version_label, event_date, status FROM law_version WHERE status = '现行' ORDER BY event_date DESC LIMIT 20",
+        "error": "",
+        "rows": 0,
+        "tokens": {
+          "prompt_tokens": 2794,
+          "completion_tokens": 133,
+          "total_tokens": 2927
+        }
+      }
+    ],
+    "no_memory": [
+      {
+        "id": "T14",
+        "question": "大智慧案的当年适用法规条文与现行条文分别是什么",
+        "note": "版本条文对照（项目核心能力）",
+        "point": "工具调用/版本对照",
+        "success": true,
+        "tool_ok": true,
+        "latency_ms": 2008.18,
+        "evidence_count": 9,
+        "repair_hit": false,
+        "nodes": [
+          "observe",
+          "plan_draft",
+          "preview",
+          "execute",
+          "finalize"
+        ],
+        "sql": "SELECT id AS case_id, title, party, decision_no, decision_date, case_summary FROM case_record WHERE title LIKE '%大智慧%' LIMIT 20",
+        "error": "",
+        "rows": 1,
+        "tokens": {
+          "prompt_tokens": 2841,
+          "completion_tokens": 126,
+          "total_tokens": 2967
+        }
+      },
+      {
+        "id": "T22",
+        "question": "这些一共涉及多少金额",
+        "note": "追问轮：需沿用前一轮限定条件（记忆臂应更稳）",
+        "point": "记忆/上下文",
+        "success": false,
+        "tool_ok": false,
+        "latency_ms": 1582.88,
+        "evidence_count": 1,
+        "repair_hit": false,
+        "nodes": [
+          "observe",
+          "plan_draft",
+          "preview",
+          "execute",
+          "finalize"
+        ],
+        "sql": "SELECT SUM(amount_yuan) AS total_amount_yuan FROM issue_log LIMIT 20",
+        "error": "",
+        "rows": 1,
+        "tokens": {
+          "prompt_tokens": 2828,
+          "completion_tokens": 65,
+          "total_tokens": 2893
+        }
+      },
+      {
+        "id": "T24",
+        "question": "那它对应的现行版本条号是什么",
+        "note": "追问轮：需沿用前一轮案例并定位其法规版本",
+        "point": "记忆/上下文",
+        "success": false,
+        "tool_ok": false,
+        "latency_ms": 2205.19,
+        "evidence_count": 1,
+        "repair_hit": false,
+        "nodes": [
+          "observe",
+          "plan_draft",
+          "preview",
+          "execute",
+          "finalize"
+        ],
+        "sql": "SELECT law_id, version_label, event_date, status FROM law_version WHERE status = '现行' ORDER BY event_date DESC LIMIT 20",
+        "error": "",
+        "rows": 0,
+        "tokens": {
+          "prompt_tokens": 2794,
+          "completion_tokens": 119,
+          "total_tokens": 2913
+        }
+      }
+    ]
+  }
+}

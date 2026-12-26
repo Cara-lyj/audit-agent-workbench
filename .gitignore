@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 运行时生成的本地数据库与审计日志（由 scripts/build_db.py 生成）
+db/*.db
+db/*.db-journal
+data/*.jsonl
+
+# 本地 LLM 凭据（填写后勿提交）
+.env
+
+# 调试与临时产物
+.dom_check.html
+.layers_check.html
+*.tmp
+*.bak
+experiments/results/*.html
+experiments/results/*.png
+experiments/results/*.miora
+experiments/archive/results/*.html
+experiments/archive/results/*.png
+experiments/archive/results/*.miora
+
+# 归档压缩包（历史快照 / 整目录备份，体积大，不入库）
+*.tar.gz
+*.tar
+*.zip
+
+# 本地历史快照目录（.workbuddy/backup_* 已改为压缩留档，不再保留展开目录）
+.workbuddy/backup_*/

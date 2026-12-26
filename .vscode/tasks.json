@@ -1,0 +1,71 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "启动内审工作台服务",
+            "type": "process",
+            "command": "C:\\Users\\Cara\\anaconda3\\envs\\audit\\python.exe",
+            "args": ["scripts/serve.py"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "python",
+                "pattern": {
+                    "regexp": "^.*$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^.*$",
+                    "endsPattern": "^.*$"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "重建两个数据库",
+            "type": "process",
+            "command": "C:\\Users\\Cara\\anaconda3\\envs\\audit\\python.exe",
+            "args": ["scripts/build_db.py"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "运行全部测试",
+            "type": "process",
+            "command": "C:\\Users\\Cara\\anaconda3\\envs\\audit\\python.exe",
+            "args": ["scripts/run_tests.py"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "运行溯源实验",
+            "type": "process",
+            "command": "C:\\Users\\Cara\\anaconda3\\envs\\audit\\python.exe",
+            "args": ["experiments/archive/run_experiment.py"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "命令行问答",
+            "type": "process",
+            "command": "C:\\Users\\Cara\\anaconda3\\envs\\audit\\python.exe",
+            "args": ["-m", "agent.ask", "康美药业当时依据哪一版证券法？"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+[project]
+name = "audit-workbench"
+version = "0.3.0"
+description = "审计案例库与 SQL 透明化 Agent 工作台（本地只读、人在回路、可复现评测）"
+requires-python = ">=3.10"
+# 运行时零第三方依赖：HTTP 服务、SQLite 访问、Word 导出均用 Python 标准库实现。
+dependencies = []
+
+[project.optional-dependencies]
+oracle = ["oracledb>=2.0"]
+dameng = ["dmPython>=2.4"]
+agent = [
+    "langgraph==1.2.25",
+    "langgraph-checkpoint==4.3.2",
+    "langchain-core==1.7.7",
+    "pydantic==2.14.4",
+]
+test = ["pytest>=7.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.setuptools]
+packages = [
+    "agent", "cases", "cases.seed", "client", "db",
+    "laws", "web", "evaluation", "experiments", "experiments.archive",
+]

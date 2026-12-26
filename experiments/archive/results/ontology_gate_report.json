@@ -1,0 +1,153 @@
+{
+  "generated_at": "2026-12-08T17:58:40+08:00",
+  "gold_set": {
+    "tasks": 50,
+    "note": "基线饱和，晋升靠探针严格增益 + 回归零退化"
+  },
+  "evaluated": 4,
+  "promoted": [
+    "财务报告审计"
+  ],
+  "records": [
+    {
+      "term": "财务报告审计",
+      "kind": "case_term",
+      "count": 18,
+      "examples": [
+        "RCA01",
+        "RCA02",
+        "RCA05"
+      ],
+      "target": "T_AUDIT",
+      "probe": "说说「财务报告审计」的具体情况",
+      "expected_intent": "case_facts",
+      "decision": "PROMOTE",
+      "reason": "回归集 44/44 零退化，探针由 FAIL → PASS",
+      "baseline_passed": 44,
+      "patched_passed": 44,
+      "baseline_probe": {
+        "question": "说说「财务报告审计」的具体情况",
+        "intent": "general",
+        "expected_intent": "case_facts",
+        "tools": [
+          "case_search"
+        ],
+        "passed": false
+      },
+      "patched_probe": {
+        "question": "说说「财务报告审计」的具体情况",
+        "intent": "case_facts",
+        "expected_intent": "case_facts",
+        "tools": [
+          "case_search"
+        ],
+        "passed": true
+      }
+    },
+    {
+      "term": "审计执业质量",
+      "kind": "case_term",
+      "count": 5,
+      "examples": [
+        "RCA03",
+        "RCA04",
+        "RCA22"
+      ],
+      "target": "T_AUDIT",
+      "probe": "说说「审计执业质量」的具体情况",
+      "expected_intent": "case_facts",
+      "decision": "REJECT",
+      "reason": "探针未通过：候选未能把问题路由到目标意图",
+      "baseline_passed": 44,
+      "patched_passed": 44,
+      "baseline_probe": {
+        "question": "说说「审计执业质量」的具体情况",
+        "intent": "case_attr",
+        "expected_intent": "case_facts",
+        "tools": [
+          "case_tag_filter"
+        ],
+        "passed": false
+      },
+      "patched_probe": {
+        "question": "说说「审计执业质量」的具体情况",
+        "intent": "case_attr",
+        "expected_intent": "case_facts",
+        "tools": [
+          "case_tag_filter"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "term": "审计证据",
+      "kind": "case_term",
+      "count": 3,
+      "examples": [
+        "RCA22",
+        "RCA23",
+        "RCA24"
+      ],
+      "target": "T_AUDIT",
+      "probe": "说说「审计证据」的具体情况",
+      "expected_intent": "case_facts",
+      "decision": "REJECT",
+      "reason": "探针未通过：候选未能把问题路由到目标意图",
+      "baseline_passed": 44,
+      "patched_passed": 44,
+      "baseline_probe": {
+        "question": "说说「审计证据」的具体情况",
+        "intent": "evidence",
+        "expected_intent": "case_facts",
+        "tools": [
+          "case_search"
+        ],
+        "passed": false
+      },
+      "patched_probe": {
+        "question": "说说「审计证据」的具体情况",
+        "intent": "evidence",
+        "expected_intent": "case_facts",
+        "tools": [
+          "case_search"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "term": "没收违法所得",
+      "kind": "case_term",
+      "count": 3,
+      "examples": [
+        "RCA22",
+        "RCA23",
+        "RCA24"
+      ],
+      "target": "T_SANCTION",
+      "probe": "说说「没收违法所得」的具体情况",
+      "expected_intent": "sanction",
+      "decision": "REJECT",
+      "reason": "基线已能正确路由，候选无增益",
+      "baseline_passed": 44,
+      "patched_passed": 44,
+      "baseline_probe": {
+        "question": "说说「没收违法所得」的具体情况",
+        "intent": "sanction",
+        "expected_intent": "sanction",
+        "tools": [
+          "case_search"
+        ],
+        "passed": true
+      },
+      "patched_probe": {
+        "question": "说说「没收违法所得」的具体情况",
+        "intent": "sanction",
+        "expected_intent": "sanction",
+        "tools": [
+          "case_search"
+        ],
+        "passed": true
+      }
+    }
+  ]
+}

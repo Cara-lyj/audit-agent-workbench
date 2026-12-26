@@ -1,0 +1,194 @@
+<svg viewBox="0 0 1000 790" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+<title>图 1 审计类案检索智能体类图</title>
+<desc>依据 agent/graph.py、agent/sql_flow.py、agent/tools.py、agent/semantic.py 实际代码绘制</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5b6b7c"/>
+</marker>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+<path d="M0,0 L12,6 L0,12 z" fill="#5b6b7c"/>
+</marker>
+<style>
+.cls{fill:#ffffff;stroke:#4a5b6b;stroke-width:1}
+.name{fill:#e8eef4;stroke:#4a5b6b;stroke-width:1;font-weight:600;font-size:12px}
+.ctr{font-size:10px;fill:#3a4a5a}
+.mth{font-size:10px;fill:#2a3a4a}
+.stereo{font-size:9px;fill:#7a8a9a;font-style:italic}
+.lay{font-size:13px;font-weight:600;fill:#2a3a4a}
+.lbl{font-size:10px;fill:#3a4a5a}
+.rel{stroke:#5b6b7c;stroke-width:1;fill:none}
+</style>
+</defs>
+
+<text x="20" y="24" class="lay">图 1　审计类案检索智能体类图（与代码一致）</text>
+
+<!-- 图层标注 -->
+<rect x="18" y="40" width="196" height="640" rx="10" fill="#f7f9fb" stroke="#d5dde5" stroke-dasharray="4 3"/>
+<text x="30" y="58" class="lbl">交互层</text>
+<rect x="30" y="66" width="172" height="52" rx="6" class="cls"/>
+<rect x="30" y="66" width="172" height="20" rx="6" class="name"/>
+<text x="40" y="80" class="name">CaseHandler</text>
+<text x="40" y="100" class="ctr">«HTTPServer»</text>
+<text x="40" y="112" class="mth">+_registry() : ToolRegistry</text>
+
+<rect x="228" y="40" width="300" height="640" rx="10" fill="#f7f9fb" stroke="#d5dde5" stroke-dasharray="4 3"/>
+<text x="240" y="58" class="lbl">Agent 核心层</text>
+
+<!-- AuditState：21 个字段，与 agent/graph.py::AuditState 逐条对齐 -->
+<rect x="240" y="66" width="276" height="296" rx="6" class="cls"/>
+<rect x="240" y="66" width="276" height="24" rx="6" class="name"/>
+<text x="250" y="82" class="name">AuditState</text>
+<text x="250" y="96" class="stereo">«TypedDict, total=False»  —— State</text>
+<text x="250" y="110" class="mth">+question : str</text>
+<text x="250" y="122" class="mth">+intent : str</text>
+<text x="250" y="134" class="mth">+owner_entity : str</text>
+<text x="250" y="146" class="mth">+semantics : List[Dict]</text>
+<text x="250" y="158" class="mth">+schema_hint : str</text>
+<text x="250" y="170" class="mth">+account : str</text>
+<text x="250" y="182" class="mth">+draft_sql : str</text>
+<text x="250" y="194" class="mth">+confirmed_sql : str</text>
+<text x="250" y="206" class="mth">+match_key : str</text>
+<text x="250" y="218" class="mth">+note : str</text>
+<text x="250" y="230" class="mth">+sql : str</text>
+<text x="250" y="242" class="mth">+preview_columns : List[str]</text>
+<text x="250" y="254" class="mth">+preview : List[Dict]</text>
+<text x="250" y="266" class="mth">+preview_count : int</text>
+<text x="250" y="278" class="mth">+preview_error : str</text>
+<text x="250" y="290" class="mth">+repair : Optional[Dict]</text>
+<text x="250" y="302" class="mth">+repair_attempts : int</text>
+<text x="250" y="314" class="mth">+result : Optional[Dict]</text>
+<text x="250" y="326" class="mth">+trace : List[Dict]</text>
+<text x="250" y="338" class="mth">+status : str</text>
+<text x="250" y="350" class="mth">+history : List[Dict]</text>
+
+<!-- LangGraphAuditAgent -->
+<rect x="240" y="372" width="276" height="190" rx="6" class="cls"/>
+<rect x="240" y="372" width="276" height="24" rx="6" class="name"/>
+<text x="250" y="388" class="name">LangGraphAuditAgent</text>
+<text x="250" y="406" class="stereo">«Agent»</text>
+<text x="250" y="420" class="mth">+registry : ToolRegistry</text>
+<text x="250" y="433" class="mth">+flow : SqlFlow</text>
+<text x="250" y="446" class="mth">+_semantic : SemanticIndex</text>
+<text x="250" y="459" class="mth">+checkpointer : InMemorySaver</text>
+<text x="250" y="472" class="mth">+graph : CompiledGraph</text>
+<text x="250" y="485" class="mth">+auto_graph : CompiledGraph</text>
+<text x="250" y="498" class="mth">+max_repair : int</text>
+<text x="250" y="512" class="mth">-_observe(state) : Dict</text>
+<text x="250" y="525" class="mth">-_plan_draft(state) : Dict</text>
+<text x="250" y="538" class="mth">-_preview(state) : Dict</text>
+<text x="250" y="551" class="mth">-_repair(state) : Dict</text>
+
+<!-- InMemorySaver -->
+<rect x="240" y="572" width="276" height="108" rx="6" class="cls"/>
+<rect x="240" y="572" width="276" height="24" rx="6" class="name"/>
+<text x="250" y="588" class="name">InMemorySaver</text>
+<text x="250" y="606" class="stereo">«langgraph.checkpoint»  —— Memory（长期）</text>
+<text x="250" y="622" class="mth">+get_tuple(config) : CheckpointTuple</text>
+<text x="250" y="636" class="mth">+put(config, checkpoint) : None</text>
+<text x="250" y="652" class="ctr">按 thread_id 持久化 AuditState</text>
+<text x="250" y="666" class="ctr">支撑中断与恢复</text>
+
+<!-- 工具层 -->
+<rect x="548" y="40" width="230" height="640" rx="10" fill="#f7f9fb" stroke="#d5dde5" stroke-dasharray="4 3"/>
+<text x="560" y="58" class="lbl">工具层</text>
+
+<rect x="560" y="66" width="206" height="106" rx="6" class="cls"/>
+<rect x="560" y="66" width="206" height="20" rx="6" class="name"/>
+<text x="570" y="82" class="name">ToolRegistry</text>
+<text x="570" y="100" class="stereo">«Tool 集合»</text>
+<text x="570" y="114" class="mth">+owner_entity : str</text>
+<text x="570" y="128" class="mth">+_tools : Dict[str, Tool]</text>
+<text x="570" y="142" class="mth">+add(tool) : None</text>
+<text x="570" y="156" class="mth">+call(name, **kw) : ToolResult</text>
+
+<rect x="560" y="182" width="206" height="80" rx="6" class="cls"/>
+<rect x="560" y="182" width="206" height="20" rx="6" class="name"/>
+<text x="570" y="198" class="name">Tool</text>
+<text x="570" y="216" class="ctr">«function-calling schema»</text>
+<text x="570" y="230" class="mth">+name : str</text>
+<text x="570" y="244" class="mth">+description : str</text>
+<text x="570" y="258" class="mth">+func : Callable</text>
+
+<rect x="560" y="272" width="206" height="150" rx="6" class="cls"/>
+<rect x="560" y="272" width="206" height="20" rx="6" class="name"/>
+<text x="570" y="288" class="name">SqlFlow</text>
+<text x="570" y="306" class="stereo">«Executor / 人在回路»</text>
+<text x="570" y="322" class="mth">+registry : ToolRegistry</text>
+<text x="570" y="336" class="mth">+llm_sql : Callable</text>
+<text x="570" y="350" class="mth">+router : Any</text>
+<text x="570" y="364" class="mth">+draft(question) : SqlDraft</text>
+<text x="570" y="378" class="mth">+run(question, sql, ...)</text>
+<text x="570" y="392" class="mth">-_build_sql(q, plan, hint)</text>
+<text x="570" y="406" class="mth">-_execute(sql, account)</text>
+
+<!-- 外部资源层 -->
+<rect x="798" y="40" width="186" height="640" rx="10" fill="#f7f9fb" stroke="#d5dde5" stroke-dasharray="4 3"/>
+<text x="810" y="58" class="lbl">外部资源层</text>
+
+<rect x="810" y="66" width="162" height="94" rx="6" class="cls"/>
+<rect x="810" y="66" width="162" height="20" rx="6" class="name"/>
+<text x="820" y="82" class="name">SemanticIndex</text>
+<text x="820" y="100" class="mth">+resolve(q, top_k)</text>
+<text x="820" y="114" class="mth">+compact_hint(hits)</text>
+<text x="820" y="134" class="ctr">按需检索表/字段</text>
+<text x="820" y="148" class="ctr">（Observer 模式）</text>
+
+<rect x="810" y="168" width="162" height="80" rx="6" class="cls"/>
+<rect x="810" y="168" width="162" height="20" rx="6" class="name"/>
+<text x="820" y="184" class="name">LLMClient</text>
+<text x="820" y="202" class="stereo">«Protocol»</text>
+<text x="820" y="218" class="mth">+plan(question, schemas)</text>
+<text x="820" y="232" class="mth">+complete(prompt, system)</text>
+
+<rect x="810" y="258" width="162" height="120" rx="6" class="cls"/>
+<rect x="810" y="258" width="162" height="20" rx="6" class="name"/>
+<text x="820" y="274" class="name">OpenAICompatible</text>
+<text x="820" y="290" class="name">RouterLLM</text>
+<text x="820" y="308" class="stereo">«Planner（模型侧）»</text>
+<text x="820" y="324" class="mth">+base_url / api_key</text>
+<text x="820" y="338" class="mth">+model : str</text>
+<text x="820" y="352" class="mth">+last_usage : Dict</text>
+<text x="820" y="368" class="ctr">tools + tool_choice=auto</text>
+
+<rect x="810" y="390" width="162" height="80" rx="6" class="cls"/>
+<rect x="810" y="390" width="162" height="20" rx="6" class="name"/>
+<text x="820" y="406" class="name">SQLite 双库</text>
+<text x="820" y="424" class="mth">audit_internal.db</text>
+<text x="820" y="438" class="mth">audit_client.db</text>
+<text x="820" y="456" class="ctr">只读执行 + FTS5</text>
+
+<!-- 关系线 -->
+<line x1="202" y1="92" x2="240" y2="400" class="rel" marker-end="url(#arrow)"/>
+<text x="206" y="250" class="lbl">调用</text>
+
+<line x1="516" y1="400" x2="560" y2="330" class="rel" marker-end="url(#arrow)"/>
+<text x="522" y="368" class="lbl">组合</text>
+
+<line x1="516" y1="430" x2="810" y2="120" class="rel" marker-end="url(#arrow)"/>
+<text x="640" y="260" class="lbl">observe 节点检索</text>
+
+<line x1="516" y1="490" x2="378" y2="572" class="rel"/>
+<text x="398" y="525" class="lbl">checkpointer</text>
+
+<line x1="516" y1="360" x2="560" y2="120" class="rel" stroke-dasharray="4 3" marker-end="url(#tri)"/>
+<text x="520" y="232" class="lbl">工具调用</text>
+
+<line x1="663" y1="172" x2="663" y2="182" class="rel"/>
+<text x="672" y="186" class="lbl">聚合</text>
+
+<line x1="663" y1="272" x2="663" y2="262" class="rel" marker-end="url(#arrow)"/>
+<text x="600" y="268" class="lbl">调用</text>
+
+<line x1="766" y1="400" x2="810" y2="320" class="rel" stroke-dasharray="4 3" marker-end="url(#tri)"/>
+<text x="742" y="360" class="lbl">llm_sql</text>
+
+<line x1="891" y1="404" x2="891" y2="390" class="rel"/>
+<text x="898" y="400" class="lbl">查询</text>
+
+<!-- 角色映射图例 -->
+<rect x="18" y="694" width="966" height="84" rx="8" fill="#f7f9fb" stroke="#d5dde5" stroke-dasharray="4 3"/>
+<text x="30" y="714" class="lay">评分标准 §4.2 角色映射（Agent / Tool / State / Memory / Planner / Executor）</text>
+<text x="30" y="734" class="lbl">Agent = LangGraphAuditAgent（编排与状态机）　Planner = _plan_draft 节点 + RouterLLM（意图判定与工具选择，function-calling）</text>
+<text x="30" y="752" class="lbl">Tool = ToolRegistry + Tool（10 个只读工具，各带 parameters schema）　State = AuditState（21 字段）</text>
+<text x="30" y="770" class="lbl">Memory = AuditState.history（短期，跨轮指代消解）+ InMemorySaver（长期，按 thread_id 持久化）　Executor = SqlFlow（只读执行 + 人在回路）</text>
+</svg>

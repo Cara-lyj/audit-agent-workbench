@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 工作台 · 内审工作台</title>
+<style>
+  :root{
+    --bg:#f4f6fa;--card:#fff;--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;
+    --brand:#1d4ed8;--brandbg:#eff6ff;--ok:#047857;--okbg:#ecfdf5;
+    --bad:#dc2626;--badbg:#fef2f2;--warn:#b45309;--warnbg:#fffbeb;
+    --user:#1d4ed8;--code:#0f172a;--codebg:#0b1220;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+
+  /* 顶部：返回工作台 + 页签 */
+  .top{position:sticky;top:0;z-index:20;height:56px;background:#fff;border-bottom:1px solid var(--line);
+       display:flex;align-items:center;gap:8px;padding:0 20px}
+  .back{color:var(--sub);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:7px}
+  .back:hover{background:var(--bg);color:var(--brand)}
+  .brand{font-weight:800;color:var(--brand);font-size:16px;margin-right:10px}
+  .tab{border:0;background:transparent;color:var(--sub);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px}
+  .tab:hover{background:var(--bg)}
+  .tab.on{background:var(--brandbg);color:var(--brand);font-weight:700}
+  .spacer{flex:1}
+  .entity-pick{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+  .entity-pick select{max-width:190px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;
+                      background:#fff;color:var(--fg,#0f172a);font-size:12px}
+  .entity-pick .bind-hint{color:#b45309}
+  .dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1;display:inline-block;margin-right:6px}
+  .dot.on{background:#16a34a;box-shadow:0 0 0 3px #dcfce7}
+  .dot.off{background:var(--bad)}
+  .status{font-size:12px;color:var(--sub)}
+
+  /* 主区三视图 */
+  .view{display:none}
+  .view.on{display:block}
+
+  /* ---- 对话视图 ---- */
+  /* display 只在 .on 时声明：ID 选择器优先级高于 .view{display:none}，
+     若在这里写 display:flex 会导致切页签时对话视图无法隐藏 */
+  #chatView{height:calc(100vh - 56px);flex-direction:column}
+  #chatView.on{display:flex}
+  .chat{flex:1;overflow:auto;padding:22px 20px 8px}
+  .chat-inner{max-width:860px;margin:0 auto}
+  .msg{margin-bottom:18px}
+  .msg.user{display:flex;justify-content:flex-end}
+  .msg.user .bubble{background:var(--user);color:#fff;border-radius:14px 14px 4px 14px;
+                    padding:10px 14px;max-width:78%;box-shadow:0 2px 8px rgba(29,78,216,.18)}
+  .msg.ai .bubble{background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;
+                  padding:16px 18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+  .who{font-size:12px;color:var(--sub);margin-bottom:6px}
+  .answer{white-space:pre-wrap;line-height:1.85;font-size:14px}
+  .answer b{color:var(--ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:12px;color:var(--sub)}
+  .tag{background:var(--brandbg);color:var(--brand);border-radius:10px;padding:2px 9px;font-weight:600}
+  .tag.g{background:var(--okbg);color:var(--ok)}
+  .tag.r{background:var(--badbg);color:var(--bad)}
+  .tag.a{background:var(--warnbg);color:var(--warn)}
+  details{border:1px solid var(--line);border-radius:9px;margin-top:12px;overflow:hidden}
+  details>summary{cursor:pointer;padding:9px 13px;background:#f8fafc;font-size:13px;font-weight:600;
+                  list-style:none;display:flex;align-items:center;gap:7px}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary:before{content:"▸";color:var(--sub);transition:.15s}
+  details[open]>summary:before{content:"▾"}
+  details .body{padding:12px 14px}
+  .sqlbox{position:relative}
+  .sqlbox textarea{width:100%;min-height:120px;background:var(--codebg);color:#e2e8f0;border:1px solid #1e293b;
+                   border-radius:8px;padding:12px;font-family:ui-monospace,Consolas,monospace;
+                   font-size:12px;line-height:1.6;resize:vertical}
+  .sqlbar{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:12px}
+  .btn:hover{border-color:var(--brand);color:var(--brand)}
+  .btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.pri:hover{opacity:.9;color:#fff}
+  .btn.sm{padding:5px 9px;font-size:11px}
+  .call{padding:9px 0;border-bottom:1px dashed var(--line)}
+  .call:last-child{border-bottom:0}
+  .call .t{font-weight:700;font-size:13px}
+  .call .st{font-size:11px;margin-left:8px}
+  .ok{color:var(--ok)}.bad{color:var(--bad)}
+  .call code{display:block;background:#f8fafc;border-radius:6px;padding:7px 9px;margin-top:6px;
+             font-size:11px;color:#475569;white-space:pre-wrap;word-break:break-all}
+  .ev{padding:5px 0;font-size:12px;color:#475569;border-bottom:1px dashed var(--line)}
+  .ev:last-child{border-bottom:0}
+  .ev a{color:var(--brand);text-decoration:none;margin-left:6px}
+  .ev a:hover{text-decoration:underline}
+  .limit{background:var(--warnbg);border:1px solid #fde68a;color:#92400e;border-radius:8px;
+         padding:9px 11px;font-size:12px;margin-top:10px}
+  .boundary{background:var(--okbg);border-left:3px solid var(--ok);border-radius:4px;
+            padding:9px 11px;font-size:12px;color:#065f46;margin-top:10px}
+  .result-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+  .result-table th,.result-table td{border:1px solid var(--line);padding:5px 8px;text-align:left;
+                                    max-width:260px;overflow:auto;white-space:nowrap}
+  .result-table th{background:#f8fafc;color:var(--sub)}
+  .empty-tip{color:var(--sub);text-align:center;padding:40px 0;font-size:13px}
+  .loading{color:var(--sub);padding:12px}
+
+  /* SQL 草稿卡片（流程第一步） */
+  .draftcard{border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;
+             background:#fff;padding:14px 16px;margin-top:4px}
+  .step{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--brand);
+        border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:middle}
+  .draft-note{font-size:12px;color:var(--sub);margin:8px 0 10px;line-height:1.6}
+  .preview-wrap{margin-top:10px}
+  .preview-bar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);margin-bottom:6px}
+  .stage{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub);margin-top:8px;flex-wrap:wrap}
+  .stage .s{padding:3px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+  .stage .s.done{background:var(--okbg);border-color:#a7f3d0;color:var(--ok)}
+  .stage .arrow{color:var(--sub)}
+  .matched{border:1px solid var(--line);border-radius:9px;margin-top:10px;overflow:hidden}
+  .matched .mh{background:var(--okbg);color:#065f46;padding:8px 12px;font-size:12px;font-weight:700}
+  .matched .mb{padding:6px 12px;font-size:13px}
+  .matched .mb .t{font-weight:700}
+  .matched .mb .l{color:#475569;font-size:12px;line-height:1.7}
+
+  /* 按需语义检索命中（Observer）：只展示命中的表/字段，不是整份字典 */
+  .semantic-hits{margin:2px 0 10px;font-size:12px}
+  .semantic-hits .sh-head{color:var(--sub);margin-bottom:4px;cursor:pointer}
+  .semantic-hits .sh-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .semantic-hits .sh{padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+  .semantic-hits .sh b{color:var(--brand)}
+  .semantic-hits .sh span{color:var(--sub);font-size:11px}
+
+  /* SQL 报错自修复：候选可一键应用，绝不静默替换 */
+  .repairbox{margin-top:10px;border:1px solid #fde68a;background:var(--warnbg);
+             border-radius:9px;padding:10px 12px;font-size:12px;color:#92400e}
+  .repairbox .rb-head{font-weight:700;margin-bottom:6px}
+  .repairbox .rb-note{margin-top:6px;font-size:11px;line-height:1.6}
+  .repairbox .cand{margin:6px 0;padding:7px 9px;background:#fff;border:1px solid #fde68a;
+                   border-radius:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .repairbox .cand code{flex:1;min-width:180px;font-family:var(--font-mono);font-size:11px;
+                        color:#334155;word-break:break-all}
+  .repairbox .cand .why{color:#92400e;font-size:11px;width:100%}
+
+  /* 底部输入区（固定在对话视图底部） */
+  .composer{border-top:1px solid var(--line);background:#fff;padding:14px 20px 18px}
+  .composer-inner{max-width:860px;margin:0 auto}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px;font-size:11px;
+        color:var(--sub);cursor:pointer}
+  .chip:hover{border-color:var(--brand);color:var(--brand)}
+  .inputrow{display:flex;gap:9px;align-items:flex-end}
+  .inputrow textarea{flex:1;min-height:46px;max-height:140px;border:1px solid var(--line);border-radius:10px;
+                     padding:11px 13px;resize:vertical;outline:none;background:#fff;font-size:14px}
+  .inputrow textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brandbg)}
+  .send{background:var(--brand);border:0;color:#fff;border-radius:10px;padding:0 20px;height:46px;
+        cursor:pointer;font-weight:700;font-size:14px}
+  .send:hover{opacity:.92}
+  .send:disabled{opacity:.5;cursor:not-allowed}
+  .review-btn{height:46px;border-radius:10px;padding:0 14px;font-size:13px;font-weight:700;white-space:nowrap;
+              border:1px solid #b45309;background:#fffbeb;color:#92400e}
+  .review-btn:hover{background:#fef3c7;border-color:#92400e;color:#78350f}
+  .sqlcheck{font-size:12px;line-height:1.6;border-radius:8px;padding:8px 11px;margin-top:8px}
+  .sqlcheck.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+  .rv-wrap{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+  .rv-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .rv-title{font-size:16px;font-weight:800;color:var(--ink)}
+  .rv-stat{font-size:12px;color:var(--sub);background:var(--bg);border-radius:6px;padding:4px 9px}
+  .rv-stat.hot{background:#fff1f2;color:#be123c;font-weight:700}
+  .rv-badge{display:inline-block;font-size:10px;font-weight:800;border-radius:4px;padding:1px 6px;
+    background:#fee2e2;color:#be123c;vertical-align:middle;margin-left:4px}
+  .rv-card{border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden;background:#fff}
+  .rv-card-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 14px;background:#f8fafc;border-bottom:1px solid var(--line)}
+  .rv-card-h b{font-size:14px}
+  .rv-card-b{padding:12px 14px}
+  .rv-sec{font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.3px;margin:10px 0 6px}
+  .rv-laws{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:8px}
+  .rv-law{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.65}
+  .rv-law.past{background:#fffbeb;border-color:#fde68a}
+  .rv-law.now{background:#eff6ff;border-color:#bfdbfe}
+  .rv-law.one{background:#f8fafc;border-color:var(--line)}
+  .rv-law .lb{display:inline-block;font-size:10px;font-weight:800;border-radius:4px;padding:1px 6px;margin-bottom:5px}
+  .rv-law.past .lb{background:#fde68a;color:#92400e}
+  .rv-law.now .lb{background:#bfdbfe;color:#1d4ed8}
+  .rv-law.one .lb{background:#e2e8f0;color:#334155}
+  .rv-law .ver{font-weight:800;color:var(--ink);margin-bottom:3px}
+  .rv-law .art{color:#475569;margin-top:4px}
+  .rv-same{font-size:11px;color:#b45309;background:#fffbeb;border-radius:5px;padding:2px 7px;display:inline-block;margin-bottom:5px}
+  .rv-table{width:100%;border-collapse:collapse;font-size:12px}
+  .rv-table th,.rv-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  .rv-table th{background:#f8fafc;color:var(--sub);font-weight:700}
+  .rv-ext{border:1px dashed #93c5fd;background:#f8fbff;border-radius:8px;padding:10px 12px;margin-top:7px;font-size:12px}
+  .rv-ext a{color:var(--brand);text-decoration:none}
+  .rv-quote{color:#334155;margin:5px 0;line-height:1.6}
+  .rv-meta{font-size:11px;color:var(--sub)}
+  .rv-years{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .rv-year{display:flex;flex-direction:column;gap:2px;padding:6px 11px;border-radius:8px;
+    background:var(--bg);border:1px solid var(--line)}
+  .rv-year b{font-size:13px;color:var(--ink)}
+  .rv-year span{font-size:11px;color:var(--sub)}
+  .hint{font-size:11px;color:var(--sub);margin-top:7px}
+
+  /* ---- 数据字典 / SQL 文档视图 ---- */
+  /* 左右两栏各自独立滚动：左侧翻字典时右侧 SQL 编辑区保持不动 */
+  #dictView{height:calc(100vh - 56px)}
+  #dictView.on{display:flex;gap:16px;padding:16px 20px;overflow:hidden}
+  .pane{height:100%;overflow-y:auto;background:#fff;border:1px solid var(--line);
+        border-radius:12px;padding:16px 20px;min-width:0}
+  .dict-pane{flex:1.15}
+  .sql-pane{flex:0.85}
+  .pane h1{font-size:17px;margin:0 0 4px}
+  .pane .sub{font-size:12px;color:var(--sub);margin:0 0 14px;line-height:1.6}
+  /* 窄屏退回上下排列，避免两栏挤成一条 */
+  @media(max-width:900px){#dictView{height:auto}#dictView.on{display:block;overflow:visible}
+    .pane{height:auto;overflow-y:visible;margin-bottom:16px}}
+  .layer{margin-bottom:18px}
+  .layer-head{background:#fff;border:1px solid var(--line);border-radius:11px 11px 0 0;
+              padding:13px 16px;display:flex;align-items:center;gap:12px}
+  .layer-head h3{margin:0;font-size:15px}
+  .layer-head .cnt{font-size:12px;color:var(--sub)}
+  .layer-head .pill{margin-left:auto;font-size:11px;border-radius:99px;padding:3px 9px}
+  .pill.phys{background:var(--okbg);color:var(--ok)}
+  .pill.virt{background:var(--warnbg);color:var(--warn)}
+  .layer-desc{background:#fbfcfe;border:1px solid var(--line);border-top:0;border-radius:0 0 11px 11px;
+              padding:12px 16px;color:var(--sub);font-size:12px}
+  .table{background:#fff;border:1px solid var(--line);border-radius:9px;margin-top:9px;overflow:hidden}
+  .table summary{padding:10px 13px;cursor:pointer;display:flex;gap:10px;align-items:center;list-style:none;font-size:13px}
+  .table summary::-webkit-details-marker{display:none}
+  .table summary:before{content:"▸";color:var(--sub)}
+  .table[open] summary:before{content:"▾"}
+  .table .tn{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:var(--brand)}
+  .table .use{color:var(--sub);font-size:12px}
+  .table .rows{margin-left:auto;font-size:11px;color:var(--sub)}
+  .table .tbody{padding:12px 14px}
+  .cols{width:100%;border-collapse:collapse;font-size:12px}
+  .cols th,.cols td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+  .cols th{background:#f8fafc;color:var(--sub)}
+  .cols .pk{color:var(--brand);font-weight:700}
+  .ddl{background:var(--codebg);color:#cbd5e1;border-radius:7px;padding:10px 12px;margin-top:10px;
+       font-family:ui-monospace,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-break:break-all}
+  .tpl{background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px;margin-bottom:12px}
+  .tpl h3{margin:0 0 3px;font-size:15px}
+  .tpl p{margin:0 0 11px;color:var(--sub);font-size:12px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;
+         padding:10px 18px;border-radius:9px;font-size:13px;z-index:60;opacity:0;transition:.2s;pointer-events:none}
+  .toast.show{opacity:1}
+  @media(max-width:760px){.top{padding:0 10px}.brand{display:none}.chat{padding:14px 10px 6px}
+    .composer{padding:10px}.send{padding:0 13px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="back" href="/">← 工作台</a>
+  <span class="brand">Agent 工作台</span>
+  <button class="tab on" data-view="chatView">对话</button>
+  <button class="tab" data-view="dictView">数据字典 · 查询台</button>
+  <div class="entity-pick">
+    <label for="entitySel">被审计主体</label>
+    <select id="entitySel" title="选择后所有查询只在该主体范围内">
+      <option value="">加载中…</option>
+    </select>
+    <span id="entityHint" class="bind-hint"></span>
+  </div>
+  <div class="spacer"></div>
+  <span class="status"><span class="dot" id="dot"></span><span id="statusText">检测服务…</span></span>
+</header>
+
+<!-- 对话视图 -->
+<div class="view on" id="chatView">
+  <div class="chat" id="chat">
+    <div class="chat-inner" id="chatInner">
+      <div class="empty-tip" id="emptyTip">
+        <div style="font-size:28px;margin-bottom:8px">◍</div>
+        用一句话描述你要查的问题<br>
+        <b style="color:var(--brand)">第一步</b> 先生成可编辑 SQL 草稿 → <b style="color:var(--brand)">第二步</b> 改完按 SQL 查案例库/法规库<br>
+        SQL 改了，匹配的案例跟着重新查；确认后可导出 Word<br>
+        <span style="font-size:12px">——审计后复盘 / 质量复核用 · 以当时口径为准 · 只读本地库、不构成审计定性——</span>
+      </div>
+    </div>
+  </div>
+  <div class="composer">
+    <div class="composer-inner">
+      <div class="chips" id="chips"></div>
+      <div class="inputrow">
+        <textarea id="q" placeholder="例如：现在数据里面有什么问题？当年法规和现在法规有什么区别？或：查一下虚增收入的手法" rows="1"></textarea>
+        <button class="send" id="send">发送</button>
+      </div>
+      <div class="hint">Enter 发送 · Shift+Enter 换行。发送后系统先生成并自检 SQL 草稿，你确认无误点「按此 SQL 检索」，随后一次给出：我司目前的问题、往期案例、审计署外部检索。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 数据字典 + SQL 查询台视图：左字典、右查询台，各自独立滚动 -->
+<div class="view" id="dictView">
+  <!-- 左栏：数据字典（滚动不影响右侧 SQL 窗口） -->
+  <div class="pane dict-pane">
+    <h1>数据字典</h1>
+    <div class="sub">按用途分组展示全部可查表：点表展开字段，点「填入查询台」把标准 SELECT 送到右侧。表名、字段、DDL、行数均从本地库实时读取。</div>
+    <div id="layersBox"><div class="loading">加载表结构…</div></div>
+
+    <!-- 数据架构：分层是给想看血缘/数仓结构的人，默认折叠 -->
+    <details id="archBox" style="margin-top:20px">
+      <summary style="padding:11px 14px;background:#fff;border:1px solid var(--line);border-radius:11px;
+                      font-size:14px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px">
+        数据架构 · 数仓分层视图（ODS / DWD / DIM / ADS）
+        <span style="font-size:11px;font-weight:400;color:var(--sub)">想看血缘与分层逻辑再展开</span>
+      </summary>
+      <div style="padding:14px 2px 0" id="archBody"><div class="loading">加载分层视图…</div></div>
+    </details>
+  </div>
+
+  <!-- 右栏：SQL 查询台（左侧翻字典时这里保持不动） -->
+  <div class="pane sql-pane">
+    <h1>SQL 查询台</h1>
+    <div class="sub">在此写 SELECT，或点左侧字段卡片的「填入查询台」。只读白名单 · 最多 200 行。</div>
+    <div class="tpl sqlbox">
+      <textarea id="sqleditor" placeholder="输入 SELECT 查询，例如：
+SELECT id, title, decision_no FROM case_record WHERE risk_level='重大' LIMIT 10"></textarea>
+      <div class="sqlbar">
+        <select id="sqleditora" class="btn">
+          <option value="internal">内部库</option>
+          <option value="client">客户库</option>
+        </select>
+        <button class="btn pri sm" data-run="sqleditor">运行</button>
+        <span id="rulesCompact" style="font-size:11px;color:var(--sub)">只读白名单 · 最多 200 行</span>
+      </div>
+      <div id="sqleditorr"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var lastAnswer=null;                 // 最近一次问答，供 Word 导出
+  var currentTrace=null;               // 本次链路 ID：draft → 改 SQL → execute → export 贯穿
+  var currentDraft=null;               // 本次草稿 SQL，供导出报告带出"改前"
+  var cache={catalog:null,arch:null};   // catalog=业务分组目录 arch=分层视图（按需加载）
+  var currentEntity='';                // 当前绑定的被审计主体（与服务端会话一致）
+
+  // 客户库查询自动带上被审计主体条件：服务端已强制隔离，这里让用户可见的 SQL 也体现该条件
+  function sqlQuote(s){return String(s==null?'':s).replace(/'/g,"''")}
+  function withEntity(sql,entity){
+    sql=(sql||'').trim();
+    if(!sql||!entity)return sql;
+    var lit="'"+sqlQuote(entity)+"'";
+    if(/\bentity_name\s*=/i.test(sql))
+      return sql.replace(/(\bentity_name\s*=\s*)'[^']*'/i,'$1'+lit);
+    if(/\bwhere\b/i.test(sql))
+      return sql.replace(/(\bwhere\b)/i,'$1 entity_name = '+lit+' AND ');
+    if(/\blimit\b/i.test(sql))
+      return sql.replace(/(\blimit\b)/i,'WHERE entity_name = '+lit+' $1');
+    return sql+' WHERE entity_name = '+lit;
+  }
+  // 切换主体后同步到查询台；空编辑器填入一条带条件的客户库标准查询，已有客户库查询则更新条件
+  function syncEditorEntity(entity){
+    var ta=$('sqleditor'), acct=$('sqleditora').value, sql=(ta.value||'').trim();
+    if(!sql){
+      if(entity){
+        ta.value=withEntity('SELECT id, entity_name, period, biz_date, account, amount_yuan, biz_type, voucher_no FROM dwd_transaction LIMIT 10',entity);
+        $('sqleditora').value='client';
+      }
+      return;
+    }
+    if(acct==='client'||/\bdwd_transaction\b/i.test(sql))ta.value=withEntity(sql,entity);
+  }
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  // 答案里 Agent 用 ** 标记小标题，渲染成粗体（先转义再替换，防注入）
+  function answerHtml(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}
+  function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');
+    clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},2200)}
+
+  // ---- 页签 ----
+  document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b)});
+    document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id===b.dataset.view)});
+    if(b.dataset.view==='dictView'&&!cache.catalog)loadCatalog();
+  }});
+
+  // ---- 被审计主体绑定：所有查询只在该主体范围内 ----
+  function loadEntities(){
+    Promise.all([
+      fetch('/api/client/entities').then(function(r){return r.json()}),
+      fetch('/api/session').then(function(r){return r.json()})
+    ]).then(function(arr){
+      var list=arr[0].entities||[], bound=(arr[1].entity||'');
+      var sel=$('entitySel'); sel.innerHTML='';
+      var opt0=document.createElement('option'); opt0.value=''; opt0.textContent='— 未绑定（客户账不可用）—';
+      sel.appendChild(opt0);
+      list.forEach(function(e){
+        var o=document.createElement('option');
+        o.value=e.entity_name;
+        o.textContent=e.entity_name+(e.row_count?('（'+e.row_count+' 笔）'):'');
+        sel.appendChild(o);
+      });
+      sel.value=bound; currentEntity=bound;
+      $('entityHint').textContent=bound?('已锁定：'+bound):'';
+      sel.onchange=function(){
+        var v=sel.value;
+        fetch('/api/session/entity',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(v?{entity:v}:{clear:true})})
+          .then(function(r){return r.json()}).then(function(d){
+            currentEntity=d.entity||'';
+            $('entityHint').textContent=currentEntity?('已锁定：'+currentEntity):'';
+            syncEditorEntity(currentEntity);
+            toast(v?('已切换主体：'+v+'，查询已自动带上主体条件'):'已清除主体绑定');
+          });
+      };
+    }).catch(function(){ $('entitySel').innerHTML='<option value="">主体列表加载失败</option>' });
+  }
+  loadEntities();
+
+  // ---- 服务状态 / 示例问题 ----
+  fetch('/api/health').then(function(r){return r.json()}).then(function(d){
+    $('dot').classList.add(d.ok?'on':'off');
+    $('statusText').textContent=d.ok?'本地库已连接':'服务异常';
+  }).catch(function(){$('dot').classList.add('off');$('statusText').textContent='服务不可用'});
+
+  fetch('/api/examples').then(function(r){return r.json()}).then(function(d){
+    (d.questions||[]).slice(0,6).forEach(function(q){
+      var c=document.createElement('span');c.className='chip';c.textContent=q;
+      c.onclick=function(){$('q').value=q;ask()};$('chips').appendChild(c);
+    });
+  }).catch(function(){});
+
+  // ---- 对话 ----
+  function addMsg(who,text){
+    $('emptyTip')&&$('emptyTip').remove();
+    var wrap=document.createElement('div');wrap.className='msg '+who;
+    var b=document.createElement('div');b.className='bubble';
+    if(who==='user'){b.textContent=text}
+    else{b.innerHTML='<div class="loading">检索中 · 正在执行只读工具…</div>'}
+    wrap.appendChild(b);$('chatInner').appendChild(wrap);
+    $('chat').scrollTop=$('chat').scrollHeight;
+    return b;
+  }
+
+  function uid(){return 'sql'+Math.random().toString(36).slice(2,8)}
+  function stageHtml(active){
+    var s=[['1','生成SQL'],['2','按SQL检索'],['3','导出Word']];
+    var h='<div class="stage">';
+    s.forEach(function(x,i){
+      var done=i<active;
+      h+=(i?'<span class="arrow">→</span>':'')+'<span class="s'+(done?' done':'')+'">'+
+         (done?'✓ ':'')+x[1]+'</span>';
+    });
+    return h+'</div>';
+  }
+  // SQL 草稿卡片：textarea 可直接编辑，点"按此SQL检索"走完整匹配流程。
+  function semanticHtml(d){
+    if(!(d.semantics||[]).length)return '';
+    var h='<div class="semantic-hits"><details><summary class="sh-head">'+
+      '按需语义检索：命中 '+d.semantics.length+' 张表 / '+d.semantics.length+
+      ' 处（展开看检索依据）</summary><div class="sh-list">';
+    d.semantics.forEach(function(s){
+      h+='<span class="sh"><b>'+esc(s.name)+'</b> '+
+         (s.matched_columns||[]).slice(0,4).map(esc).join(', ')+
+         ' <span>· '+esc(s.why||'')+'</span></span>';
+    });
+    h+='</div></details></div>';
+    return h;
+  }
+  function repairHtml(rp,targetUid){
+    if(!rp)return '';
+    var h='<div class="repairbox"><div class="rb-head">SQL 报错自修复 · '+esc(rp.category||'')+'</div>'+
+      '<div>'+esc(rp.diagnosis||'')+'</div>';
+    (rp.candidates||[]).forEach(function(c,i){
+      h+='<div class="cand"><code>'+esc(c.sql)+'</code>'+
+         '<button class="btn pri sm" data-apply="'+targetUid+'" data-ci="'+i+'">应用并重跑</button>'+
+         '<div class="why">'+esc(c.why||'')+'</div></div>';
+    });
+    h+='<div class="rb-note">'+esc(rp.note||'')+'</div></div>';
+    return h;
+  }
+  function draftCard(d){
+    var u=uid();
+    var h='<div class="draftcard"><div><span class="step">STEP 1</span>'+
+      '<b>已生成 SQL 草稿，可直接修改</b></div>'+
+      semanticHtml(d)+
+      '<div class="draft-note">'+esc(d.note||'')+'</div>'+
+      '<div class="sqlbox"><textarea id="'+u+'">'+esc(d.sql||'')+'</textarea>'+
+      '<div class="sqlbar"><select id="'+u+'a" class="btn">'+
+      '<option value="internal"'+(d.account==='internal'?' selected':'')+'>内部库</option>'+
+      '<option value="client"'+(d.account==='client'?' selected':'')+'>客户库</option></select>'+
+      '<select id="'+u+'m" class="btn">'+
+      '<option value="case_id"'+(d.match_key==='case_id'?' selected':'')+'>按案例ID匹配</option>'+
+      '<option value="law_id"'+(d.match_key==='law_id'?' selected':'')+'>按法规ID匹配</option>'+
+      '<option value="none"'+(d.match_key==='none'?' selected':'')+'>只查表不匹配</option></select>'+
+      '<button class="btn pri sm" id="'+u+'go">▶ 按此 SQL 检索</button>'+
+      '<span style="font-size:11px;color:var(--sub)">只读白名单 · 最多 200 行</span></div></div>';
+    window.__repairs=window.__repairs||{};
+    if(d.repair)window.__repairs[u]=d.repair;
+    if(d.preview_error){
+      if(String(d.preview_error).indexOf('未绑定被审计主体')>=0){
+        h+='<div class="limit" style="margin-top:8px">请先在顶部「被审计主体」下拉框选择一家单位，再点「按此 SQL 检索」。客户账按主体强制隔离，未绑定时不能查询。</div>';
+      }else{
+        h+='<div class="limit" style="margin-top:8px">系统自检未通过：'+esc(d.preview_error)+'</div>';
+        h+=repairHtml(d.repair,u);
+      }
+    }else if((d.preview||[]).length){
+      h+='<div class="sqlcheck ok">✓ 系统自检通过 · 只读白名单校验 · 预览 '+d.count+' 行'+
+         (d.truncated?'（已截断）':'')+'，可核对后点「按此 SQL 检索」</div>';
+      h+='<div class="preview-wrap"><div class="preview-bar">预览：共 '+d.count+' 行'+
+         (d.truncated?'（已截断）':'')+'，先显示前 '+d.preview.length+' 行</div>'+
+         resultTable(d.columns,d.preview)+'</div>';
+    }else{
+      h+='<div class="sqlcheck ok">✓ 系统自检通过 · 只读白名单校验 · SQL 执行成功，0 行结果。可放宽 WHERE 条件后重试。</div>';
+    }
+    h+=stageHtml(1)+'</div>';
+    return {html:h,uid:u};
+  }
+  function resultTable(cols,rows){
+    cols=cols||[];rows=rows||[];
+    if(!cols.length)return '';
+    var h='<table class="result-table"><thead><tr>'+
+      cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>';
+    rows.forEach(function(row){
+      h+='<tr>'+cols.map(function(c){
+        var v=row[c];return '<td>'+esc(v==null?'':(typeof v==='object'?JSON.stringify(v):v))+'</td>';
+      }).join('')+'</tr>';
+    });
+    return h+'</tbody></table>';
+  }
+
+  function renderAnswer(d){
+    var h='<div class="meta"><span class="tag">'+esc(d.intent||'')+'</span>'+
+      ((d.matched_cases||[]).length?'<span>匹配案例：'+esc(d.matched_cases.join('、'))+'</span>':'')+
+      ((d.matched_laws||[]).length?'<span>匹配法规：'+esc(d.matched_laws.join('、'))+'</span>':'')+
+      '<span class="tag '+(d.verified?'g':'a')+'">证据 '+((d.evidence||[]).length)+
+       ' 条 · '+(d.verified?'已核实':'未完全核实')+'</span></div>';
+    h+='<div class="answer">'+answerHtml(d.answer||'')+'</div>';
+
+    // 重新匹配的案例（醒目卡片）
+    if((d.matched_cases||[]).length){
+      h+='<details class="matched" open><div class="mh">✓ 按新 SQL 重新匹配的往期案例（'+
+         d.matched_cases.length+' 条）</div><div class="mb">'+
+         d.matched_cases.map(function(cid){return '<div class="t">'+esc(cid)+'</div>'}).join('')+
+         '</div></details>';
+    }
+
+    // SQL 执行结果表
+    h+='<details><summary>SQL 结果表 · '+d.count+' 行（就是你确认的那条 SQL）</summary><div class="body">'+
+       '<div class="sqlbox"><textarea readonly>'+esc(d.sql||'')+'</textarea></div>'+
+       resultTable(d.columns,d.rows.slice(0,20))+
+       (d.truncated?'<div style="font-size:11px;color:var(--sub);margin-top:6px">已截断，仅显示前 20 行</div>':'')+
+       '</div></details>';
+
+    // 工具调用链（含下游重新展开时执行的所有 SQL）
+    h+='<details><summary>工具调用 · '+((d.tool_calls||[]).length)+' 步</summary><div class="body">';
+    (d.tool_calls||[]).forEach(function(c){
+      h+='<div class="call"><span class="t">'+esc(c.tool)+'</span>'+
+         '<span class="st '+(c.ok?'ok':'bad')+'">'+(c.ok?'成功':'失败'+(c.error?'：'+esc(c.error):''))+'</span>'+
+         '<code>'+esc(JSON.stringify(c.args||{}))+'</code>';
+      if(c.sql)h+='<code>'+esc(c.sql)+'</code>';
+      h+='</div>';
+    });
+    h+='</div></details>';
+
+    // 证据链
+    h+='<details><summary>证据链 · '+((d.evidence||[]).length)+' 条（可回溯原文）</summary><div class="body">';
+    (d.evidence||[]).slice(0,20).forEach(function(e){
+      h+='<div class="ev">['+esc(e.kind)+'] '+esc(e.ref_id)+'｜'+esc(e.detail)+
+         (e.url?' <a href="'+esc(e.url)+'" target="_blank" rel="noopener">原文 ↗</a>':'')+'</div>';
+    });
+    if(!(d.evidence||[]).length)h+='<div class="ev">无可挂接证据</div>';
+    h+='</div></details>';
+
+    if((d.limitations||[]).length)
+      h+='<div class="limit">'+d.limitations.map(esc).join('<br>')+'</div>';
+    h+=stageHtml(2);
+    h+='<div class="sqlbar" style="margin-top:12px"><button class="btn pri sm" id="expWord">↑ 确认并导出 Word 报告</button>'+
+       '<span style="font-size:11px;color:var(--sub)">确认后生成 .docx，含 SQL/结果/匹配案例/证据/边界声明</span></div>';
+    return h;
+  }
+
+  function bindRun(root){
+    root.querySelectorAll('[data-run]').forEach(function(btn){btn.onclick=function(){
+      var uid=btn.dataset.run;
+      var sql=$(uid).value, acct=$(uid+'a').value, out=$(uid+'r');
+      out.innerHTML='<div class="loading">执行中…</div>';
+      fetch('/api/sql/run',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({sql:sql,account:acct})}).then(function(r){return r.json()}).then(function(d){
+        if(!d.ok){out.innerHTML='<div class="limit">被拒绝：'+esc(d.error)+'</div>';return}
+        if(!(d.rows||[]).length){out.innerHTML='<div class="ev">执行成功，0 行结果</div>';return}
+        var cols=d.columns||[], h='<table class="result-table"><thead><tr>'+
+          cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>';
+        d.rows.slice(0,20).forEach(function(row){
+          h+='<tr>'+cols.map(function(c){return '<td>'+esc(row[c])+'</td>'}).join('')+'</tr>';
+        });
+        h+='</tbody></table><div style="font-size:11px;color:var(--sub);margin-top:6px">返回 '+
+           d.count+' 行'+(d.truncated?'（已截断）':'')+'</div>';
+        out.innerHTML=h;
+      }).catch(function(e){out.innerHTML='<div class="limit">请求失败：'+esc(e.message||e)+'</div>'});
+    }});
+  }
+
+  // ---- 往期案例（内部案例库）+ 当年法规 vs 现行法规 ----
+  // 当年版本与现行版本**一致**时，双栏左右逐字相同，是 100% 冗余 ——
+  // 全库 43.5% 的违规引用属此类（② 本主体历史问题里高达 66.7%）。
+  // 这时折叠成单栏「适用法规」，把版面让给真正有差异的对照。
+  // 反过来，版本真变了时对照必有新信息：实测 35 条版本差异引用中
+  // **条号移动率 100%**（如 2014 版第六十三条 → 2019 版第七十八条），
+  // 引用要更新，必须展开。
+  function lawPairHtml(s){
+    var art=function(a){return (a||[]).map(function(x){
+      return '<div class="art"><b>'+esc(x.article_no||'')+'</b> '+esc(x.text||'')+'</div>'}).join('')};
+    var head='<div style="font-weight:700;font-size:12px;margin-bottom:5px">'+
+      esc(s.law_name)+' <span style="font-size:11px;color:var(--sub)">'+esc(s.law_id||'')+'</span></div>';
+    if(s.same){
+      // 两侧条文合并去重：同一版本下条号与原文本就一致，
+      // 但 seed 里偶有只登记了一侧的情况，合并可避免丢内容。
+      var merged=[],seen={};
+      (s.applied.articles||[]).concat(s.current.articles||[]).forEach(function(x){
+        if(!x.article_no && !x.text)return;
+        var k=(x.article_no||'')+'|'+(x.text||'').slice(0,40);
+        if(seen[k])return;seen[k]=1;merged.push(x);
+      });
+      return '<div style="margin-bottom:10px">'+head+
+        '<span class="rv-same">当年与现行同为该版本（该期间未修订）</span>'+
+        '<div class="rv-law one"><span class="lb">适用法规</span><div class="ver">'+
+        esc(s.applied.version_label)+
+        (s.applied.effective_on?'（'+esc(s.applied.effective_on)+'施行）':'')+'</div>'+
+        (art(merged)||'<div class="art">未登记条文原文</div>')+'</div></div>';
+    }
+    return '<div style="margin-bottom:10px">'+head+
+      '<div class="rv-laws">'+
+      '<div class="rv-law past"><span class="lb">当年有效法规</span><div class="ver">'+esc(s.applied.version_label)+
+      (s.applied.effective_on?'（'+esc(s.applied.effective_on)+'施行）':'')+'</div>'+
+      (art(s.applied.articles)||'<div class="art">未登记当年条文原文</div>')+'</div>'+
+      '<div class="rv-law now"><span class="lb">现行有效法规</span><div class="ver">'+esc(s.current.version_label)+
+      (s.current.effective_on?'（'+esc(s.current.effective_on)+'施行）':'')+'</div>'+
+      (art(s.current.articles)||'<div class="art">未登记现行条文原文</div>')+'</div>'+
+      '</div></div>';
+  }
+  var _REL_TEXT={strong:'同类违规手法',related:'同类审计责任',similar:'语义相近'};
+  var _RANK_TEXT={same:'同类问题',close:'本主体其他类型',reference:'他司公开案例（仅参考）'};
+  var _RANK_ORDER={same:0,close:1,reference:2};
+  // 单条案例的完整渲染（定性依据 + 当年法规 vs 现在法规）
+  function caseHtml(c,tag){
+    var rel=_REL_TEXT[c.relevance]||'语义相近';
+    var scope=c.scope==='private'?'本主体历史审计问题':'他司公开案例';
+    var h='<div class="rv-ext"><div><b>'+esc(c.title)+'</b>'+
+      (tag?' <span class="rv-badge">'+esc(tag)+'</span>':'')+'</div>'+
+      '<div class="rv-meta" style="margin:4px 0">'+esc(c.party||'')+' · '+esc(c.authority||'')+' · '+
+      esc(c.decision_no||'')+' · '+esc(c.decision_date||'')+' · 期间 '+esc(c.period||'')+'</div>'+
+      '<div class="rv-meta" style="margin:4px 0">匹配度：'+esc(_RANK_TEXT[c.rank]||rel)+
+      (c.match_hits&&c.match_hits.length?'（命中：'+esc(c.match_hits.join('、'))+'）':'')+
+      ' · '+esc(scope)+'</div>'+
+      '<div class="rv-quote">'+esc(c.case_summary||'')+'</div>'+
+      (c.verdict?'<div class="rv-meta" style="margin:4px 0"><b>处理结果：</b>'+esc(c.verdict)+'</div>':'')+
+      (c.sanctions&&c.sanctions.length?'<div class="rv-meta" style="margin:4px 0"><b>处理/处罚：</b>'+
+        esc(c.sanctions.map(function(s){return (s.subject||'')+' '+(s.action||'')+(s.amount?' '+s.amount:'')}).join('；'))+'</div>':'');
+    (c.violations||[]).forEach(function(v){
+      h+='<div class="rv-sec" style="margin:6px 0 4px">定性依据 · '+esc(v.conduct||'')+' — '+esc(v.legal_finding||'')+'</div>';
+      h+=lawPairHtml(v);
+      if(v.evolution_note)h+='<div class="rv-meta" style="margin-bottom:8px">口径演变：'+esc(v.evolution_note)+'</div>';
+    });
+    h+='</div>';
+    return h;
+  }
+  // ② 往年的问题：按问题类型分组，每组只主推「匹配度最高」的一条，其余折叠
+  function historyHtml(h,focus){
+    if(!h)return '';
+    focus=focus||[];
+    var byType=h.by_type||{};
+    var typeKeys=Object.keys(byType);
+    var h2='<div class="rv-sec">② 往年的问题（本主体历史审计问题 · 按问题类型取匹配度最高者 · '+esc(h.mode||'')+'）</div>';
+    if(!typeKeys.length){
+      var cs0=h.cases||[];
+      if(!cs0.length){
+        return h2+'<div class="limit">未匹配到往期案例。</div>';
+      }
+      cs0.forEach(function(c){h2+=caseHtml(c,'')});
+      return h2;
+    }
+    typeKeys.forEach(function(tk){
+      var res=byType[tk]||{};
+      var cases=(res.cases||[]).slice().sort(function(a,b){
+        var d=(_RANK_ORDER[a.rank]||9)-(_RANK_ORDER[b.rank]||9);
+        if(d)return d;
+        return (b.match_score||0)-(a.match_score||0);
+      });
+      if(!cases.length){
+        h2+='<details class="rv-card"><summary class="rv-card-h" style="cursor:pointer;list-style:none">'+
+          '<b>'+esc(tk)+'</b><span class="rv-stat">无同类往期案例</span></summary></details>';
+        return;
+      }
+      var best=cases[0];
+      var rest=cases.slice(1);
+      var isSame=best.rank==='same';
+      // 只有本次提问命中的问题类型默认展开，其余折叠，避免一屏铺满
+      var isFocus=focus.indexOf(tk)>=0;
+      var head='<div class="rv-card-h"><b>'+esc(tk)+'</b>'+
+        (isFocus?'<span class="rv-stat hot">本次提问命中</span>':'')+
+        '<span class="rv-stat">'+esc(_RANK_TEXT[best.rank]||'')+'</span>'+
+        '<span class="rv-stat">'+esc(best.decision_date||'')+'</span></div>';
+      if(isFocus){
+        h2+='<div class="rv-card">'+head+'<div class="rv-card-b">';
+        h2+=caseHtml(best,isSame?'匹配度最高 · 同类问题':'匹配度最高');
+        if(rest.length){
+          h2+='<details style="margin-top:6px"><summary class="rv-sec" style="cursor:pointer">'+
+            '其余 '+rest.length+' 条（匹配度更低，点击展开）</summary>'+
+            rest.map(function(c){return caseHtml(c,_RANK_TEXT[c.rank]||'')}).join('')+
+            '</details>';
+        }
+        h2+='</div></div>';
+      }else{
+        h2+='<details class="rv-card"><summary style="cursor:pointer;list-style:none">'+head+'</summary>'+
+          '<div class="rv-card-b">'+caseHtml(best,_RANK_TEXT[best.rank]||'')+'</div></details>';
+      }
+    });
+    return h2;
+  }
+
+  function externalHtml(ex){
+    if(!ex)return '';
+    var keys=Object.keys(ex);
+    if(!keys.length)return '';
+    var h2='<div class="rv-sec">③ 外部网络案例检索（审计署官网 · 不入库 · 官方原文可回溯）</div>';
+    keys.forEach(function(k){
+      var e=ex[k]||{};
+      h2+='<div class="rv-card"><div class="rv-card-h"><b>'+esc(k)+'</b>'+
+        '<span class="rv-stat">'+(e.live_ok?'实时联网命中官网页面':'官网实时页暂不可用')+'</span></div>';
+      (e.cases||[]).slice(0,2).forEach(function(cs){
+        h2+='<div class="rv-ext"><div><b>'+esc(cs.title)+'</b> <span class="rv-meta">'+esc(cs.published||cs.year)+' · '+esc(cs.unit||'')+'</span></div>'+
+          '<div class="rv-quote">'+esc(cs.quote)+' <a href="'+esc(cs.url)+'" target="_blank" rel="noopener">审计署原文 ↗</a></div>'+
+          '<div class="rv-sec" style="margin:6px 0 4px">该外部案例的当年法规 vs 现在法规</div>';
+        (cs.statutes||[]).slice(0,2).forEach(function(st){h2+=lawPairHtml(st)});
+        h2+='</div>';
+      });
+      h2+='</div>';
+    });
+    return h2;
+  }
+
+  // 三块复盘：公司目前的问题 / 往年的问题 / 外部网络案例
+  function reviewHtml(d){
+    var c=(d&&d.company)||{}, ex=(d&&d.external)||{}, hist=(d&&d.history)||{};
+    if(!c.bound)return '<div class="limit">未绑定被审计主体，客户账不可用。请先在顶部「被审计主体」选择一家单位。</div>';
+    var s=c.summary||{}, money=function(v){return '¥'+Number(v||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})};
+    // 焦点：本次提问/确认 SQL 命中的问题类型与年度
+    var focus=(d&&d.focus_types)||[];
+    var fyears=(d&&d.focus_years)||[];
+    var h='<div class="rv-head"><span class="rv-title">① '+esc(c.entity)+' · 我司目前的问题</span>'+
+      '<span class="rv-stat">问题 '+esc(s.issue_count||0)+' 条</span>'+
+      '<span class="rv-stat">合计 '+money(s.total_amount)+'</span>'+
+      '<span class="rv-stat">'+esc(s.type_count||0)+' 类</span>'+
+      '<span class="rv-stat">'+esc(s.year_count||0)+' 个年度</span></div>';
+    // 年度概览：一眼看清哪几年问题多、金额多少
+    if((s.years||[]).length){
+      h+='<div class="rv-years">'+s.years.map(function(y){
+        return '<span class="rv-year"><b>'+esc(y.year)+'</b><span>'+esc(y.count)+' 条 / '+esc(y.types)+' 类</span><span>'+money(y.amount)+'</span></span>';
+      }).join('')+'</div>';
+    }
+    h+='<div class="rv-meta">'+esc(c.note||'')+'</div>';
+    // 焦点判定：类型命中且年度命中 → 完全命中；类型命中但年度未命中 → 同类，
+    // 该类型只展开最近的一个年度，其余折叠。
+    var groups=(c.groups||[]).slice();
+    var typeHit={};
+    groups.forEach(function(g){ if(focus.indexOf(g.issue_type)>=0) typeHit[g.issue_type]=1; });
+    var newestByType={};
+    groups.forEach(function(g){
+      var y=String(g.year||'');
+      if(!(g.issue_type in newestByType) || y>newestByType[g.issue_type]) newestByType[g.issue_type]=y;
+    });
+    var focusKey={};
+    groups.forEach(function(g){
+      var t=g.issue_type, y=String(g.year||'');
+      if(focus.indexOf(t)<0) return;
+      var exact=fyears.length? (fyears.indexOf(y)>=0) : (y===newestByType[t]);
+      if(exact && !(t in focusKey)) focusKey[t]=y;
+    });
+    var isFocusOf=function(g){
+      var t=g.issue_type, y=String(g.year||'');
+      return focusKey[t]===y;
+    };
+    // 排序：焦点组置顶；同类型内年度新的在前；其余按金额降序
+    groups.sort(function(a,b){
+      var fa=isFocusOf(a)?0:1, fb=isFocusOf(b)?0:1;
+      if(fa!==fb)return fa-fb;
+      if(typeHit[a.issue_type]&&typeHit[b.issue_type]){
+        var ya=String(a.year||''), yb=String(b.year||'');
+        if(ya!==yb)return yb.localeCompare(ya);
+      }
+      return (b.amount||0)-(a.amount||0);
+    });
+    var bodyOf=function(g){
+      var b='<div class="rv-sec">'+esc(g.year||'')+' 年当年制度口径 vs 现在制度口径（客户内部制度）</div><div class="rv-laws">'+
+        '<div class="rv-law past"><span class="lb">'+esc(g.year||'')+' 年当年适用口径</span><div>'+esc(g.rule.applied)+'</div></div>'+
+        '<div class="rv-law now"><span class="lb">现行口径</span><div>'+esc(g.rule.current)+'</div></div></div>'+
+        '<div class="rv-meta" style="margin-bottom:10px">演变：'+esc(g.rule.evolution)+'</div>';
+      b+='<div class="rv-sec">'+esc(g.year||'')+' 年当年法规 vs 现在法规（国家法律 · 按发生日期匹配真实版本）</div>';
+      (g.statutes||[]).forEach(function(st){b+=lawPairHtml(st)});
+      b+='<details><summary class="rv-sec" style="cursor:pointer">该年度问题明细与复算依据（'+(g.items||[]).length+' 条）</summary>'+
+        '<table class="rv-table"><thead><tr><th>问题编号</th><th>期间</th><th>凭证号</th><th>预算编号</th><th>问题金额</th>'+
+        '<th>凭证金额</th><th>核定额度</th><th>状态</th><th>问题描述与复算依据</th></tr></thead><tbody>'+
+        (g.items||[]).map(function(it){return '<tr><td>'+esc(it.issue_id)+'</td><td>'+esc(it.period)+'</td><td>'+esc(it.voucher_no)+
+          '</td><td>'+esc(it.budget_no||'—')+'</td><td>'+money(it.amount_yuan)+
+          '</td><td>'+money(it.voucher_amount)+
+          '</td><td>'+(it.budget_amount==null?'—':money(it.budget_amount))+
+          '</td><td>'+esc(it.status)+'</td><td>'+esc(it.description||'')+'</td></tr>'}).join('')+
+        '</tbody></table></details>';
+      return b;
+    };
+    groups.forEach(function(g){
+      var isFocus=isFocusOf(g);
+      h+='<div class="rv-card"><div class="rv-card-h"><b>'+esc(g.issue_type)+'</b>'+
+        (isFocus?'<span class="rv-stat hot">本次提问命中</span>':'')+
+        '<span class="rv-stat">'+esc(g.year||'')+' 年度</span>'+
+        '<span class="rv-stat">'+g.count+' 条 · '+money(g.amount)+'</span>'+
+        '<span class="rv-stat">'+esc((g.periods||[]).join(' / '))+'</span></div>';
+      if(isFocus){
+        h+='<div class="rv-card-b">'+bodyOf(g)+'</div></div>';
+      }else{
+        h+='<details class="rv-card"><summary class="rv-card-h" style="cursor:pointer;list-style:none">'+
+          '<b>'+esc(g.issue_type)+'</b>'+
+          '<span class="rv-stat">'+esc(g.year||'')+' 年度</span>'+
+          '<span class="rv-stat">'+g.count+' 条 · '+money(g.amount)+'</span>'+
+          '<span class="rv-stat">点击展开</span></summary>'+
+          '<div class="rv-card-b">'+bodyOf(g)+'</div></details>';
+      }
+    });
+    h+=historyHtml(hist,focus);
+    h+=externalHtml(ex);
+    if(d&&d.boundary)h+='<div class="limit" style="margin-top:10px">'+esc(d.boundary)+'</div>';
+    return h;
+  }
+
+  // STEP 1：提问 → 系统生成 SQL 草稿并自检（唯一入口，不再按关键词分流）
+  function ask(){
+    var q=$('q').value.trim();if(!q)return;
+    $('q').value='';
+    addMsg('user',q);
+    var box=addMsg('ai','<div class="loading">正在生成 SQL 草稿并自检…</div>');
+    $('send').disabled=true;
+    currentTrace=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+    fetch('/api/agent/draft?q='+encodeURIComponent(q)+'&trace='+encodeURIComponent(currentTrace)).then(function(r){return r.json()}).then(function(d){
+      if(d.error){box.innerHTML='<div class="limit">'+esc(d.error)+'</div>';return}
+      d.trace_id=d.trace_id||currentTrace;currentTrace=d.trace_id;
+      currentDraft=d.sql||'';
+      var card=draftCard(d);
+      box.innerHTML=card.html;
+      var go=$(card.uid+'go');
+      if(go)go.onclick=function(){executeSql(box,d,card.uid,q)};
+      bindApply(box,d,card.uid,q);
+      $('chat').scrollTop=$('chat').scrollHeight;
+    }).catch(function(e){
+      box.innerHTML='<div class="limit">请求失败：'+esc(e.message||e)+'。请确认服务在运行，且从 http 地址进入。</div>';
+    }).finally(function(){$('send').disabled=false});
+  }
+
+  // 应用修复候选：直接用候选 SQL 发请求（失败时原草稿 textarea 已被替换，不能依赖 DOM）
+  function bindApply(box,draft,uid,question){
+    box.querySelectorAll('[data-apply]').forEach(function(btn){btn.onclick=function(){
+      var rp=window.__repairs&&window.__repairs[btn.dataset.apply];
+      var c=rp&&rp.candidates&&rp.candidates[parseInt(btn.dataset.ci,10)];
+      if(!c)return;
+      toast('已应用候选修正，正在按新 SQL 检索');
+      runSql(box,draft,uid,question,c.sql,draft.account||'internal',draft.match_key||'case_id');
+    }});
+  }
+
+  // STEP 2：按用户确认/修改后的 SQL 执行 → 重新匹配案例 → 出答案
+  function executeSql(box,draft,uid,question){
+    var sql=$(uid).value, account=$(uid+'a').value, matchKey=$(uid+'m').value;
+    runSql(box,draft,uid,question,sql,account,matchKey);
+  }
+  function runSql(box,draft,uid,question,sql,account,matchKey){
+    box.innerHTML='<div class="loading">正在按这条 SQL 检索并重新匹配案例…</div>';
+    fetch('/api/agent/execute',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:question,sql:sql,account:account,
+                           match_key:matchKey,intent:draft.intent,
+                           draft_sql:currentDraft||draft.sql||'',
+                           trace_id:currentTrace||''})})
+      .then(function(r){return r.json()}).then(function(d){
+        if(d.error){
+          var h='<div class="limit">执行失败：'+esc(d.error)+'</div>';
+          h+=repairHtml(d.repair,uid);
+          box.innerHTML=h;
+          if(d.repair){window.__repairs=window.__repairs||{};window.__repairs[uid]=d.repair;
+            bindApply(box,draft,uid,question)}
+          $('chat').scrollTop=$('chat').scrollHeight;
+          return;
+        }
+        // 保留草稿与口径：导出报告要能显示"改前 → 改后 → 依据"
+        d.draft_sql=d.draft_sql||currentDraft||'';
+        d.semantics=d.semantics||draft.semantics||[];
+        lastAnswer=d;
+        var h2=renderAnswer(d);
+        h2+=repairHtml(d.repair,uid);
+        // 追加三块复盘：我司目前的问题 / 往年的问题 / 外部网络案例
+        h2+='<div id="reviewBox" class="rv-wrap"><div class="loading">正在汇总：我司目前的问题、往期案例、审计署外部检索…</div></div>';
+        box.innerHTML=h2;
+        if(d.repair){window.__repairs=window.__repairs||{};window.__repairs[uid]=d.repair;
+          bindApply(box,draft,uid,question)}
+        var e=$('expWord');if(e)e.onclick=function(){exportWord()};
+        $('chat').scrollTop=$('chat').scrollHeight;
+        loadReview(box,d);
+      }).catch(function(e){
+        box.innerHTML='<div class="limit">请求失败：'+esc(e.message||e)+'</div>';
+      });
+  }
+
+  // 拉取三块复盘内容：问题类型来自 SQL 结果，往期案例优先用命中的 case_id 精确匹配
+  function loadReview(box,d){
+    var types=[],seen={},years=[],yseen={};
+    (d.rows||[]).forEach(function(r){
+      var t=r.issue_type||r['问题类型'];
+      if(t&&!seen[t]){seen[t]=1;types.push(t);}
+      // 从期间/业务日期里取年份，让「本次提问命中」精确到年度
+      var p=r.period||r['期间']||r.biz_date||r['业务日期']||r['记账日期']||'';
+      var y=String(p).slice(0,4);
+      if(/^\d{4}$/.test(y)&&!yseen[y]){yseen[y]=1;years.push(y);}
+    });
+    var cases=(d.matched_cases||[]).join(',');
+    var url='/api/review/full?types='+encodeURIComponent(types.join(','))+
+            '&years='+encodeURIComponent(years.join(','))+
+            '&cases='+encodeURIComponent(cases);
+    fetch(url).then(function(r){return r.json()}).then(function(rd){
+      var rb=$('reviewBox');if(!rb)return;
+      if(rd.error){rb.innerHTML='<div class="limit">'+esc(rd.error)+'</div>';return}
+      rb.innerHTML=reviewHtml(rd);
+      rb.classList.add('ready');
+      // 供导出 Word 时随报告一并带出三块内容
+      if(lastAnswer){lastAnswer.review=rd;}
+      $('chat').scrollTop=$('chat').scrollHeight;
+    }).catch(function(e){
+      var rb=$('reviewBox');if(!rb)return;
+      rb.innerHTML='<div class="limit">复盘汇总失败：'+esc(e.message||e)+'</div>';
+    });
+  }
+
+  function exportWord(){
+    if(!lastAnswer){toast('请先完成一次检索');return}
+    if(!window.confirm('确认把本次问答导出为 Word 文档？\n包含：问题、草稿与编辑说明、执行 SQL、口径依据、证据链、操作轨迹、边界声明。'))return;
+    fetch('/api/report/word',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({answer:lastAnswer,
+                           trace_id:lastAnswer.trace_id||currentTrace||''})}).then(function(r){
+      if(!r.ok)throw new Error('导出失败');
+      return r.blob().then(function(blob){
+        var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+        a.download=(lastAnswer.question||'检索报告').replace(/[^\w\u4e00-\u9fff]+/g,'_').slice(0,24)+'.docx';
+        document.body.appendChild(a);a.click();document.body.removeChild(a);
+        setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+        toast('Word 报告已生成');
+      });
+    }).catch(function(e){toast('导出失败：'+(e.message||e))});
+  }
+
+  $('send').onclick=ask;
+  $('q').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
+
+  // 支持 /agent?q=问题 直接提问；/agent?view=dict|sql 直达页签（分享链接即可复现）
+  try{
+    var _params=new URLSearchParams(location.search);
+    var _v=_params.get('view');
+    if(_v==='sqlView')_v='dictView';   // 旧链接兼容：SQL 文档已并入数据字典
+    if(_v){var _tab=document.querySelector('.tab[data-view="'+_v+'"]');if(_tab)_tab.click()}
+    var _pq=_params.get('q');
+    if(_pq){$('q').value=_pq;ask()}
+  }catch(e){}
+
+  // 查询台的"运行"按钮是静态 DOM，初始化时绑定一次（数据字典与查询台已合并为一页）
+  bindRun(document);
+
+  // ---- 数据字典 ----
+  // 把某张表的标准 SELECT 填进查询台（带对库），供字典表卡和旧链接共用
+  function fillEditor(name,acct,columns){
+    var cols=(columns||[]).slice(0,6).map(function(c){return c.name});
+    if(!cols.length)return;
+    var ta=$('sqleditor');
+    var sql='SELECT '+cols.join(', ')+' FROM '+name+' LIMIT 10';
+    if(acct==='client'&&currentEntity)sql=withEntity(sql,currentEntity);
+    ta.value=sql;
+    $('sqleditora').value=acct||'internal';
+    // 只聚焦输入框，不 scrollIntoView——后者会滚动整页，破坏左字典/右查询台各自独立滚动。
+    ta.focus();
+    toast('已填入 '+name+'，可直接运行或改条件');
+  }
+
+  // 组/层块渲染：业务分组与数仓分层共用同一套表卡
+  function groupHtml(G){
+    var h='<div class="layer"><div class="layer-head"><h3>'+esc(G.name)+'</h3>'+
+       '<span class="cnt">'+((G.tables||[]).length)+' 张表</span>';
+    if(G.physical!==undefined)
+      h+='<span class="pill '+(G.physical?'phys':'virt')+'">'+
+         (G.physical?'物理表':'查询时生成 · 无物理表')+'</span>';
+    h+='</div><div class="layer-desc">'+esc(G.desc)+'</div>';
+    (G.tables||[]).forEach(function(t){
+      h+='<details class="table"><summary><span class="tn">'+esc(t.name)+'</span>'+
+         '<span class="use">'+esc(t.use)+'</span></summary><div class="tbody">'+
+         '<table class="cols"><thead><tr><th>字段</th><th>类型</th><th>主键</th><th>非空</th></tr></thead><tbody>';
+      (t.columns||[]).forEach(function(c){
+        h+='<tr><td'+(c.pk?' class="pk"':'')+'>'+esc(c.name)+'</td><td>'+esc(c.type)+'</td>'+
+           '<td>'+(c.pk?'✔':'')+'</td><td>'+(c.notnull?'✔':'')+'</td></tr>';
+      });
+      h+='</tbody></table><div class="ddl">'+esc(t.ddl)+'</div>'+
+         '<div class="sqlbar" style="margin-top:10px">'+
+         '<button class="btn pri sm" data-fill="'+esc(t.name)+'" data-acct="'+esc(t.account)+'">填入查询台</button>'+
+         '<span style="font-size:11px;color:var(--sub)">生成标准 SELECT，可改条件后运行</span></div>'+
+         '</div></details>';
+    });
+    return h+'</div>';
+  }
+
+  // 统一绑定"填入查询台"：从缓存里按表名找列定义
+  function bindFill(scope,source){
+    scope.querySelectorAll('[data-fill]').forEach(function(btn){
+      btn.onclick=function(){
+        var cols=null;
+        source.forEach(function(G){(G.tables||[]).forEach(function(t){
+          if(t.name===btn.dataset.fill)cols=t.columns})});
+        fillEditor(btn.dataset.fill,btn.dataset.acct,cols);
+      };
+    });
+  }
+
+  // 业务分组目录：页面默认视角（按用途归组，每张表只出现一次）
+  function loadCatalog(){
+    fetch('/api/data/catalog').then(function(r){return r.json()}).then(function(d){
+      cache.catalog=d.groups||[];
+      $('layersBox').innerHTML=cache.catalog.map(groupHtml).join('');
+      bindFill($('layersBox'),cache.catalog);
+    }).catch(function(e){$('layersBox').innerHTML='<div class="limit">加载失败：'+esc(e.message||e)+'</div>'});
+    // 安全约束：紧凑展示在查询台旁（同一 API，只取约束）
+    fetch('/api/sql/document').then(function(r){return r.json()}).then(function(d){
+      if(d.constraints&&d.constraints.length)
+        $('rulesCompact').textContent=d.constraints.join('；');
+    }).catch(function(){});
+  }
+
+  // 数据架构折叠区：分层视图按需加载（第一次展开才请求）
+  function loadArch(){
+    if(cache.arch){bindFill($('archBody'),cache.arch);return}
+    fetch('/api/data/layers').then(function(r){return r.json()}).then(function(d){
+      cache.arch=d.layers||[];
+      $('archBody').innerHTML=cache.arch.map(groupHtml).join('');
+      bindFill($('archBody'),cache.arch);
+    }).catch(function(e){$('archBody').innerHTML='<div class="limit">加载失败：'+esc(e.message||e)+'</div>'});
+  }
+
+  $('archBox').addEventListener('toggle',function(){
+    if($('archBox').open)loadArch();
+  });
+  if(cache.catalog)loadCatalog();
+})();
+</script>
+</body>
+</html>

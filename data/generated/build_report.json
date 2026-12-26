@@ -1,0 +1,122 @@
+{
+  "laws": 10,
+  "categories": [
+    "企业治理",
+    "内部控制",
+    "审计核心",
+    "财政审计",
+    "财税合规",
+    "资本市场",
+    "采购工程"
+  ],
+  "versions": 15,
+  "events": 55,
+  "articles": 1660,
+  "detail": [
+    {
+      "id": "L01",
+      "name": "中华人民共和国审计法",
+      "category": "审计核心",
+      "events": 6,
+      "full_versions": [
+        "2022-01-01"
+      ],
+      "articles": 60
+    },
+    {
+      "id": "L02",
+      "name": "中华人民共和国会计法",
+      "category": "审计核心",
+      "events": 8,
+      "full_versions": [
+        "2024-07-01",
+        "2017-11-04",
+        "2000-07-01",
+        "1993-12-29"
+      ],
+      "articles": 185
+    },
+    {
+      "id": "L03",
+      "name": "中华人民共和国注册会计师法",
+      "category": "审计核心",
+      "events": 4,
+      "full_versions": [
+        "2014-08-31"
+      ],
+      "articles": 46
+    },
+    {
+      "id": "L04",
+      "name": "中华人民共和国预算法",
+      "category": "财政审计",
+      "events": 5,
+      "full_versions": [
+        "2018-12-29"
+      ],
+      "articles": 101
+    },
+    {
+      "id": "L05",
+      "name": "中华人民共和国公司法",
+      "category": "企业治理",
+      "events": 9,
+      "full_versions": [
+        "2024-07-01"
+      ],
+      "articles": 266
+    },
+    {
+      "id": "L06",
+      "name": "中华人民共和国招标投标法",
+      "category": "采购工程",
+      "events": 4,
+      "full_versions": [
+        "2017-12-28"
+      ],
+      "articles": 68
+    },
+    {
+      "id": "L07",
+      "name": "中华人民共和国税收征收管理法",
+      "category": "财税合规",
+      "events": 7,
+      "full_versions": [
+        "2015-04-24"
+      ],
+      "articles": 94
+    },
+    {
+      "id": "L08",
+      "name": "企业内部控制基本规范",
+      "category": "内部控制",
+      "events": 2,
+      "full_versions": [
+        "2009-07-01"
+      ],
+      "articles": 50
+    },
+    {
+      "id": "L09",
+      "name": "中华人民共和国证券法",
+      "category": "资本市场",
+      "events": 9,
+      "full_versions": [
+        "2020-03-01",
+        "2014-08-31",
+        "2006-01-01"
+      ],
+      "articles": 706
+    },
+    {
+      "id": "L10",
+      "name": "股票发行与交易管理暂行条例",
+      "category": "资本市场",
+      "events": 1,
+      "full_versions": [
+        "1993-04-22"
+      ],
+      "articles": 84
+    }
+  ]
+}

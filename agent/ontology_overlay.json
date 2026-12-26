@@ -1,0 +1,5 @@
+{
+  "_note": "配对门控晋升的别名覆盖层。只有 experiments/ontology_gate.py 判定通过并经 --apply 晋升的候选才能写入；不要手工塞未评测的词。",
+  "terms": {},
+  "tag_aliases": {}
+}

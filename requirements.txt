@@ -1,0 +1,9 @@
+# 运行时零第三方依赖：HTTP / SQLite / Word 导出全部使用 Python 标准库。
+# 仅在接入对应企业数据库时按需安装：
+#   pip install oracledb          # Oracle（Thin 模式无需 Oracle 客户端）
+#   pip install dmPython          # 达梦 DM8
+# 智能体路径（选题三）依赖；仅跑检索/端到端/生成评估时不需要：
+#   pip install "langgraph==1.2.25" "langgraph-checkpoint==4.3.2" "langchain-core==1.7.7" "pydantic==2.14.4"
+
+# 仅在运行 pytest 而非内置 unittest 时安装：
+#   pip install pytest

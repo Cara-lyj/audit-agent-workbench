@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>内审工作台 · 法规库 / 案例库</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--brand:#1d4ed8;--brandbg:#eff6ff;--ok:#047857;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--warn:#b45309;--warnbg:#fffbeb;--purple:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.6;font-size:14px}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.hide{display:none!important}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:0 22px;display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:30;height:58px}
+.logo{font-weight:800;font-size:17px;margin-right:18px;color:var(--brand);white-space:nowrap}
+.nav{border:0;background:transparent;padding:8px 13px;border-radius:8px;cursor:pointer;color:var(--sub);white-space:nowrap}
+.nav:hover{background:var(--bg);color:var(--brand)}
+.nav.on{background:var(--brandbg);color:var(--brand);font-weight:700}
+.spacer{flex:1}
+main{max-width:1240px;margin:22px auto;padding:0 18px 60px}
+.page h1{font-size:23px;margin:0 0 4px}
+.page .sub{color:var(--sub);margin-bottom:18px;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,23,42,.03)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.dircard{cursor:pointer;transition:.15s}
+.dircard:hover{border-color:var(--brand);transform:translateY(-2px)}
+.dircard h3{margin:2px 0 8px;font-size:17px}
+.dircard p{color:var(--sub);margin:0;font-size:13px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;outline:none}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--brand)}
+.toolbar input[type=text]{flex:1;min-width:220px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;cursor:pointer}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{opacity:.9;color:#fff}
+.btn.sm{padding:5px 10px;font-size:12px}
+.tagbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:12px;color:var(--sub);cursor:pointer}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 15px;cursor:pointer;transition:.13s}
+.item:hover{border-color:#93c5fd;box-shadow:0 4px 14px rgba(29,78,216,.08)}
+.item h3{margin:0 0 6px;font-size:15px;line-height:1.45}
+.item .meta{font-size:12px;color:var(--sub);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.item .desc{font-size:13px;color:#475569;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badge{display:inline-block;border-radius:5px;padding:1px 7px;font-size:11px;font-weight:600}
+.b-blue{background:var(--brandbg);color:var(--brand)}
+.b-green{background:var(--okbg);color:var(--ok)}
+.b-red{background:var(--badbg);color:var(--bad)}
+.b-amber{background:var(--warnbg);color:var(--warn)}
+.b-purple{background:#f5f3ff;color:var(--purple)}
+.b-gray{background:#f1f5f9;color:var(--sub)}
+.empty{text-align:center;color:var(--sub);padding:50px 10px}
+.mhead{display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.mhead h2{margin:0;font-size:20px;flex:1}
+.mclose{border:0;background:#f1f5f9;border-radius:7px;width:30px;height:30px;cursor:pointer;color:var(--sub)}
+.kv{margin-bottom:14px}
+.kv b{display:block;font-size:12px;color:var(--sub);margin-bottom:3px;letter-spacing:.3px}
+.sec{border-left:3px solid var(--brand);padding-left:12px;margin:16px 0 8px;font-weight:700}
+.secline{margin:5px 0;color:#334155}
+textarea{width:100%;min-height:240px;border:1px solid var(--line);border-radius:9px;padding:12px;font-family:Consolas,Monaco,monospace;font-size:12px;line-height:1.55}
+.link{color:var(--brand);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.note{background:var(--warnbg);border:1px solid #fde68a;color:#92400e;border-radius:9px;padding:11px 13px;font-size:13px;margin-bottom:14px}
+
+/* quiz */
+.score{font-size:42px;font-weight:800;color:var(--brand)}
+.res{border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0;background:#fff}
+.res .ok{color:var(--ok)}
+.res .bad{color:var(--bad)}
+@media(max-width:820px){.qbody{grid-template-columns:1fr}.top{height:auto;flex-wrap:wrap;padding:8px 12px}.logo{margin-right:6px}}
+
+/* ===== 真实案例查库（SQLite 数据源） ===== */
+.cs-store{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin-bottom:20px}
+.cs-banner{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cs-dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1;flex:0 0 auto}
+.cs-dot.on{background:#16a34a;box-shadow:0 0 0 3px #dcfce7}
+.cs-dot.off{background:#dc2626;box-shadow:0 0 0 3px #fee2e2}
+.cs-query{display:flex;gap:9px;margin:13px 0 9px}
+.cs-query input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;outline:none}
+.cs-query input:focus{border-color:var(--brand)}
+.cs-examples{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.cs-examples .chip{font-size:11px}
+.cs-hit{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px;cursor:pointer;transition:.12s}
+.cs-hit:hover{border-color:var(--brand);background:#f8faff}
+.cs-hit h3{margin:0 0 6px;font-size:15px}
+.cs-hit .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.cs-hit .desc{font-size:13px;color:#475569;margin-top:6px;line-height:1.6}
+.cs-empty{color:var(--sub);font-size:13px;padding:16px 0;text-align:center}
+.cs-sql{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#64748b;background:#f8fafc;border-radius:6px;padding:7px 9px;margin-top:10px;word-break:break-all}
+.cs-sec{border-left:3px solid var(--brand);padding-left:11px;margin:18px 0 8px;font-weight:700;font-size:14px}
+.cs-line{margin:5px 0;color:#334155;line-height:1.8;font-size:13px}
+.cs-table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13px}
+.cs-table th,.cs-table td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;line-height:1.6}
+.cs-table th{background:#f8fafc;color:var(--sub);font-weight:600;white-space:nowrap}
+.cs-tl{border-left:2px solid #cbd5e1;margin:8px 0 8px 6px;padding-left:16px}
+.cs-tl-node{position:relative;padding:7px 0 11px}
+.cs-tl-node:before{content:"";position:absolute;left:-22px;top:12px;width:9px;height:9px;border-radius:50%;background:#cbd5e1}
+.cs-tl-node.now:before{background:#16a34a}.cs-tl-node.then:before{background:var(--brand)}.cs-tl-node.future:before{background:#f59e0b}
+.cs-tl-node b{font-size:13px}.cs-tl-node p{margin:4px 0;font-size:12px;color:var(--sub);line-height:1.7}
+.cs-art{background:#f8fafc;border:1px solid var(--line);border-radius:7px;padding:9px 11px;margin:6px 0;font-size:12px;line-height:1.8;white-space:pre-line;color:#334155}
+.cs-art b{color:var(--brand)}
+.cs-src{display:block;color:var(--brand);word-break:break-all;font-size:12px;line-height:1.7;text-decoration:none}
+.cs-src:hover{text-decoration:underline}
+.cs-warn{background:var(--warnbg);border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:9px 11px;font-size:12px;margin:10px 0}
+.cs-law-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;background:#fff}
+.cs-law-title{font-weight:700;font-size:14px;margin-bottom:7px}
+.cs-applied{margin:8px 0 4px;font-weight:700;color:#b91c1c}
+.cs-muted{color:var(--sub);font-size:12px}
+.cs-law-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cs-law-btn{white-space:nowrap}
+/* 案例分类导航：大类 → 主题 → 案例，默认不摊开全部案例 */
+.cs-catbar{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 12px}
+.cs-catcard{flex:1;min-width:190px;border:1px solid var(--line);border-radius:11px;padding:13px 15px;cursor:pointer;background:#fff;transition:.14s}
+.cs-catcard:hover{border-color:var(--brand);background:#f8faff;transform:translateY(-1px)}
+.cs-catcard.on{border-color:var(--brand);background:var(--brandbg)}
+.cs-catcard h4{margin:0 0 5px;font-size:15px;display:flex;align-items:center;gap:7px}
+.cs-catcard .cnt{font-size:12px;color:var(--sub);font-weight:400}
+.cs-catcard p{margin:0;font-size:12px;color:var(--sub);line-height:1.6}
+.cs-topicbar{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.cs-topchip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer;color:var(--sub)}
+.cs-topchip:hover{border-color:var(--brand);color:var(--brand)}
+.cs-topchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.cs-crumb{font-size:12px;color:var(--sub);margin-bottom:10px}
+.cs-crumb a{color:var(--brand);cursor:pointer;text-decoration:none}
+.cs-crumb a:hover{text-decoration:underline}
+.cs-emptycat{color:var(--sub);font-size:13px;padding:12px 0}
+
+/* ===== 卡片式法规库（生命周期视图） ===== */
+.lw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:15px}
+.lw-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 19px;cursor:pointer;transition:.15s;box-shadow:0 1px 3px rgba(15,23,42,.03)}
+.lw-card:hover{border-color:var(--brand);box-shadow:0 8px 22px rgba(29,78,216,.10);transform:translateY(-2px)}
+.lw-tag{display:inline-block;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:600;background:var(--brandbg);color:var(--brand)}
+.lw-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
+.lw-issued{color:var(--sub);font-size:12px}
+.lw-purpose{color:#475569;font-size:13px;margin:10px 0 14px;min-height:42px}
+.lw-latest{border-top:1px dashed var(--line);padding-top:11px;font-size:12px;color:var(--sub)}
+.lw-latest b{color:var(--brand);font-size:13px}
+.lw-modal{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:34px 16px;overflow:auto}
+.lw-box{background:#fff;border-radius:15px;max-width:860px;width:100%;padding:0 0 26px;box-shadow:0 24px 70px rgba(15,23,42,.25);overflow:hidden}
+.lw-head{padding:22px 26px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.lw-head h2{margin:0;font-size:21px;flex:1;line-height:1.4}
+.lw-head .lw-sub{color:var(--sub);font-size:12px;margin-top:5px;font-weight:400}
+.lw-close{border:0;background:#f1f5f9;border-radius:7px;width:32px;height:32px;cursor:pointer;color:var(--sub);font-size:17px;flex:0 0 auto}
+.lw-body{padding:20px 26px 0}
+.lw-kicker{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:.6px;margin-bottom:12px}
+.lw-timeline{position:relative;padding-left:22px}
+.lw-timeline:before{content:"";position:absolute;left:6px;top:6px;bottom:8px;width:2px;background:var(--line)}
+.lw-ev{position:relative;margin-bottom:13px;border:1px solid var(--line);border-radius:10px;padding:12px 15px;cursor:pointer;background:#fff;transition:.13s}
+.lw-ev:hover{border-color:var(--brand);background:var(--brandbg)}
+.lw-ev:before{content:"";position:absolute;left:-20px;top:18px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
+.lw-ev .lw-top{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.lw-ev .lw-date{font-weight:800;color:var(--ink);font-size:15px}
+.lw-ev .lw-type{border-radius:5px;padding:1px 7px;font-size:11px;font-weight:600;background:var(--brandbg);color:var(--brand)}
+.lw-ev .lw-type.t-施行{background:var(--okbg);color:var(--ok)}
+.lw-ev .lw-type.t-发布{background:#f5f3ff;color:var(--purple)}
+.lw-ev .lw-type.t-修订{background:#fff7ed;color:#c2410c}
+.lw-ev .lw-label{font-weight:600}
+.lw-ev .lw-summary{color:var(--sub);font-size:12px;margin-top:5px}
+.lw-ev .lw-go{color:var(--brand);font-size:12px;margin-top:7px}
+.lw-rel{margin-top:22px;border-top:1px solid var(--line);padding-top:17px}
+.lw-rel .lw-relcard{border:1px solid var(--line);border-radius:9px;padding:11px 14px;margin-bottom:9px;background:#fff}
+.lw-rel .lw-relcard .r1{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.lw-rel .lw-relcard .rdate{font-weight:800;font-size:14px;color:var(--ink)}
+.lw-rel .lw-relcard .rtitle{font-weight:600;font-size:13px}
+.lw-rel .lw-relcard .r2{color:var(--sub);font-size:12px;margin-top:5px;line-height:1.6}
+.lw-rel .lw-relcard .r2 b{color:var(--brand)}
+.lw-rel .lw-relcard a{color:var(--brand);font-size:12px;text-decoration:none}
+.lw-dochead{margin-bottom:16px}
+.lw-dochead h3{margin:0 0 4px;font-size:20px}
+.lw-dochead .lw-meta{color:var(--sub);font-size:13px}
+.lw-docsec{margin-bottom:15px}
+.lw-docsec h4{margin:0 0 5px;font-size:15px;color:var(--brand);border-left:3px solid var(--brand);padding-left:10px}
+.lw-docsec p{margin:0;color:#334155;line-height:1.85;text-align:justify}
+.lw-art{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lw-art:last-child{border-bottom:0}
+.lw-art b{color:var(--brand);font-size:13px;line-height:1.9}
+.lw-art span{color:#334155;font-size:14px;line-height:1.9;text-align:justify;white-space:pre-line}
+.lw-fullnote{background:var(--brandbg);border-radius:8px;padding:10px 13px;color:var(--sub);font-size:12px;margin:4px 0 18px;word-break:break-all}
+.lw-back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;color:var(--sub);font-size:13px;margin-bottom:16px}
+.lw-back:hover{border-color:var(--brand);color:var(--brand)}
+@media(max-width:640px){.lw-head,.lw-body{padding-left:17px;padding-right:17px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">内审工作台</div>
+  <button class="nav on" data-page="home">概览</button>
+  <button class="nav" data-page="regs">法规库</button>
+  <button class="nav" data-page="cases">往期案例库</button>
+  <button class="nav" data-href="/agent" style="border-color:#85b7eb;color:#185fa5">Agent 问答</button>
+</header>
+
+<main>
+<section class="page" id="page-home">
+  <h1>内审工作台</h1>
+  <div class="sub">法规库与往期案例库是两套只读事实源；自然语言问答把它们串起来，用于审计结束后的复盘与质量复核——以当时适用口径评价过去的处理，避免拿现行标准倒推。所有结论挂官方原文出处，不构成审计定性。</div>
+  <div class="grid">
+    <div class="panel dircard" data-go="regs"><h3>① 法规库</h3><p>按生效日期、废止提示、适用业务、关联审计要点检索，解决「旧文件还在用」的定性风险。</p></div>
+    <div class="panel dircard" data-go="cases"><h3>② 往期案例库</h3><p>24 项往期处罚案例，事实、证据、财务数据、违规定性与处罚结构化存储；按问题查库或按领域/等级/年份筛选，可溯源到处罚决定书与法规版本演变。</p></div>
+    <div class="panel dircard" onclick="location.href='/agent'" style="cursor:pointer"><h3>③ Agent 问答</h3><p>自然语言提问，自动识别案例/法规/处罚/证据/预算异常意图，只读取本地库，每条结论挂官方原文出处。不构成审计定性。</p></div>
+  </div>
+</section>
+
+<section class="page hide" id="page-regs">
+  <h1>法规库 · 生命周期</h1>
+  <div class="sub">10 部审计相关法规（含真实案例涉及的证券法、股票条例与会计法历史版本）· 卡片 → 弹框生命周期（时间倒序）→ 完整文稿。</div>
+  <div class="toolbar">
+    <input type="text" id="lawQ" placeholder="检索法规名称，如：审计法 / 内控 / 招投标…">
+    <select id="lawCat"><option value="">全部类别</option></select>
+  </div>
+  <div class="lw-grid" id="lawGrid"></div>
+</section>
+
+<section class="page hide" id="page-cases">
+  <h1>往期案例库</h1>
+  <div class="sub">24 项往期处罚案例。按「业务大类 → 主题」浏览或用一句话查库。点案例卡片查看主体、事实、影响、证据、定性依据与处罚，并可溯源处罚决定书与法规版本演变。</div>
+
+  <div class="cs-store">
+    <div class="cs-query"><input type="text" id="fmQ" placeholder="用一句话查库，例如：康得新虚增利润的舞弊信号 或 瑞幸咖啡收入造假整改"><button class="btn pri" id="fmSearch">按问题查库</button></div>
+    <div class="cs-examples" id="fmExamples"></div>
+    <div id="fmResult"><div class="cs-empty">案例加载中…</div></div>
+  </div>
+</section>
+
+<div class="lw-modal hide" id="lwModal"><div class="lw-box" id="lwBox"></div></div>
+
+<script id="lawsData" type="application/json">__LAWS_DATA__</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function go(page){
+    ['home','regs','cases'].forEach(function(p){$('page-'+p).classList.toggle('hide',p!==page)});
+    document.querySelectorAll('.nav').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-page')===page)});
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.nav').forEach(function(b){
+    b.onclick=function(){
+      var href=b.getAttribute('data-href');
+      if(href){location.href=href;return;}
+      go(b.getAttribute('data-page'));
+    };
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-go'))}});
+})();
+</script>
+
+<script>
+(function(){
+  var DATA;
+  try{DATA=JSON.parse(document.getElementById('lawsData').textContent)}catch(e){return}
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+  var modal=$('lwModal'),box=$('lwBox');
+  function close(){modal.classList.add('hide')}
+  modal.onclick=function(e){if(e.target===modal)close()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.classList.contains('hide'))close()});
+  function head(title,sub){
+    return '<div class="lw-head"><div style="flex:1"><h2>'+esc(title)+'</h2>'+(sub?'<div class="lw-sub">'+esc(sub)+'</div>':'')+'</div><button class="lw-close" id="lwClose">✕</button></div>';
+  }
+  function bindClose(){var b=$('lwClose');if(b)b.onclick=close}
+  function render(){
+    var q=($('lawQ').value||'').trim().toLowerCase(),cat=$('lawCat').value;
+    var list=DATA.filter(function(l){
+      if(cat&&l.category!==cat)return false;
+      if(!q)return true;
+      return (l.name+' '+l.short+' '+l.purpose+' '+l.category).toLowerCase().indexOf(q)>=0;
+    });
+    $('lawGrid').innerHTML=list.length?list.map(function(l){
+      return '<div class="lw-card" data-id="'+esc(l.id)+'"><span class="lw-tag">'+esc(l.category)+'</span>'+
+        '<h3>'+esc(l.name)+'</h3>'+
+        '<div class="lw-issued">首次发布：'+esc(l.issue)+'</div>'+
+        '<div class="lw-purpose">'+esc(l.purpose)+'</div>'+
+        '<div class="lw-latest">最新修订 / 施行：<br><b>'+esc(l.latest)+'</b>　·　共 '+l.events.length+' 个生命周期节点</div></div>';
+    }).join(''):'<div class="empty">未找到匹配法规</div>';
+    $('lawGrid').querySelectorAll('.lw-card').forEach(function(el){el.onclick=function(){openLaw(el.getAttribute('data-id'))}});
+  }
+  function openLaw(id){
+    var l=null;DATA.forEach(function(x){if(x.id===id)l=x});
+    if(!l)return;
+    modal.classList.remove('hide');
+    var evs=l.events.slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+    var body='<div class="lw-body"><div class="lw-kicker">生命周期 · 按时间倒序</div><div class="lw-timeline">'+
+      evs.map(function(e,i){
+        return '<div class="lw-ev" data-i="'+i+'"><div class="lw-top">'+
+          '<span class="lw-date">'+esc(e.date)+'</span><span class="lw-type t-'+esc(e.type)+'">'+esc(e.type)+'</span>'+
+          '<span class="lw-label">'+esc(e.label)+'</span></div>'+
+          '<div class="lw-summary">'+esc(e.summary)+'</div>'+
+          '<div class="lw-go">'+(e.full_text?'阅读该版本完整原文 ›':'查看节点说明 ›')+'</div></div>';
+      }).join('')+'</div>'+
+      '<div class="lw-rel" id="lwRel"><div class="lw-kicker">关联案例 · 本案库哪些案件引用过这部法规</div>'+
+      '<div class="lw-muted" style="font-size:12px;color:var(--sub)">加载中…</div></div>'+
+      '<div class="note" style="margin-top:18px">首次发布 '+esc(l.issue)+'　|　'+esc(l.purpose)+'</div></div>';
+    box.innerHTML=head(l.name,l.short+' · '+evs.length+' 个生命周期节点')+body;
+    bindClose();
+    box.querySelectorAll('.lw-ev').forEach(function(el){el.onclick=function(){
+      openDoc(l,evs[parseInt(el.getAttribute('data-i'),10)]);
+    }});
+    loadRelatedCases(l.id);
+    modal.scrollTop=0;
+  }
+  function loadRelatedCases(lawId){
+    var host=$('lwRel');
+    if(!host)return;
+    fetch('/api/law/'+encodeURIComponent(lawId)+'/cases').then(function(r){
+      if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+    }).then(function(d){
+      if(!$('lwRel'))return;
+      if(!d.found||!d.cases.length){
+        host.innerHTML='<div class="lw-kicker">关联案例 · 本案库哪些案件引用过这部法规</div>'+
+          '<div style="font-size:12px;color:var(--sub)">本案库暂无案例引用这部法规。</div>';
+        return;
+      }
+      var vn=0,sn=0;
+      d.cases.forEach(function(c){vn+=c.violations.length;sn+=c.sanctions.length});
+      var html='<div class="lw-kicker">关联案例 · '+d.count+' 个案例 / '+vn+' 条违规 / '+sn+' 条处罚</div>';
+      html+=d.cases.map(function(c){
+        var v=c.violations[0]||{};
+        var amts=c.sanctions.map(function(s){return s.amount}).filter(Boolean).join('；');
+        return '<div class="lw-relcard"><div class="r1">'+
+          '<span class="rdate">'+esc(c.decision_date)+'</span>'+
+          '<span class="rtitle">'+esc(c.title)+'</span></div>'+
+          '<div class="r2">当事人：'+esc(c.party)+'　|　决定机关：'+esc(c.authority)+'</div>'+
+          '<div class="r2">当年适用：<b>'+esc(v.applied_version||'—')+'</b>　|　现行：'+esc(v.current_version||'—')+'</div>'+
+          '<div class="r2">涉及条款：'+esc(v.article_no||'—')+'　|　本案库记录 '+c.violations.length+' 条违规、'+c.sanctions.length+' 条处罚'+
+          (amts?'　|　'+esc(amts):'')+'</div>'+
+          (c.source_url?'<div class="r2"><a href="'+esc(c.source_url)+'" target="_blank" rel="noopener">查看官方处罚决定书 ›</a></div>':'')+
+          '</div>';
+      }).join('');
+      host.innerHTML=html;
+    }).catch(function(e){
+      if(!$('lwRel'))return;
+      host.innerHTML='<div class="lw-kicker">关联案例 · 本案库哪些案件引用过这部法规</div>'+
+        '<div style="font-size:12px;color:var(--sub)">关联查询失败：'+esc(e.message)+'。请在 VSCode 中启动服务任务后重试。</div>';
+    });
+  }
+  function articleCount(d){
+    var n=0;
+    (d.chapters||[]).forEach(function(c){n+=(c.articles||[]).length});
+    return n;
+  }
+  function findFullText(evs){
+    for(var i=0;i<evs.length;i++){if(evs[i].full_text)return evs[i]}
+    return null;
+  }
+  function openDoc(l,e){
+    var evs=l.events.slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+    var d=e.full_text;
+    var title=d?d.title:(e.label+' · 节点说明');
+    var body='<div class="lw-body"><button class="lw-back" id="lwBack">‹ 返回生命周期</button>'+
+      '<div class="lw-dochead"><h3>'+esc(title)+'</h3>'+
+      (d?'<div class="lw-meta">'+esc(d.promulgation)+'</div><div class="lw-meta">施行：'+esc(d.effective)+'　·　共 '+d.chapters.length+' 章 / '+articleCount(d)+' 条</div>':'')+
+      '<div class="lw-meta">版本节点：'+esc(e.date)+' · '+esc(e.type)+' · '+esc(e.label)+'</div></div>';
+    if(d){
+      body+='<div class="lw-fullnote">以下为该节点对应的完整逐条原文，来源：'+esc(d.source||'未标注')+'</div>';
+      body+=d.chapters.map(function(ch){
+        return '<div class="lw-docsec"><h4>'+esc(ch.title)+'</h4>'+
+          ch.articles.map(function(a){return '<div class="lw-art"><b>'+esc(a.no)+'</b><span>'+esc(a.text)+'</span></div>'}).join('')+'</div>';
+      }).join('');
+    }else{
+      body+='<div class="lw-fullnote">该节点为程序性修正、发布或施行记录，未单独收录此节点对应的完整修改决定全文。'+
+        '如需查阅可适用的完整法律文本，请打开生命周期中带有完整原文的版本节点。</div>';
+      var nearest=findFullText(evs);
+      if(nearest){body+='<button class="lw-back" id="lwJumpFull">打开最近完整版本（'+esc(nearest.date)+'）›</button>'}
+    }
+    body+='</div>';
+    box.innerHTML=head(title,'对应节点：'+e.date+' · '+e.type)+body;
+    bindClose();
+    $('lwBack').onclick=function(){openLaw(l.id)};
+    if(!d&&$('lwJumpFull')){$('lwJumpFull').onclick=function(){openDoc(l,findFullText(evs))}}
+    modal.scrollTop=0;
+  }
+  // 供案例库调用：按法规库 ID 与版本节点日期直接打开完整原文。
+  window.__lawLibraryOpen=function(id,date){
+    var nav=document.querySelector('.nav[data-page="regs"]');
+    if(nav&&nav.onclick)nav.onclick();
+    var law=null;DATA.forEach(function(x){if(x.id===id)law=x});
+    if(!law){alert('法规库中暂未收录该法规：'+id);return}
+    if(date){
+      var target=null;
+      law.events.forEach(function(e){if(e.date===date)target=e});
+      if(target){openDoc(law,target);return}
+    }
+    openLaw(id);
+  };
+  var cats=[];DATA.forEach(function(l){if(cats.indexOf(l.category)<0)cats.push(l.category)});
+  $('lawCat').innerHTML='<option value="">全部类别</option>'+cats.map(function(c){return '<option>'+esc(c)+'</option>'}).join('');
+  $('lawQ').oninput=render;
+  $('lawCat').onchange=render;
+  render();
+})();
+</script>
+
+
+<script>__FIRM_STORE_JS__</script>
+
+</body>
+</html>
